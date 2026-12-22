@@ -1,0 +1,10 @@
+item,value
+sceptical_sd,0.1356616465
+vague_sd,2.0000000000
+turner_log_tau2_mu,-3.7100000000
+turner_log_tau2_sigma,1.7400000000
+turner_log_tau_mu,-1.8550000000
+turner_log_tau_sigma,0.8700000000
+turner_tau_prior_median,0.1564529427
+halfnormal_scale,0.5000000000
+halfnormal_tau_prior_median,0.3372448751

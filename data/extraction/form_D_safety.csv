@@ -1,0 +1,838 @@
+trial,form,item,field,status,value,extraction_1_status,extraction_1_value,extraction_2_status,extraction_2_value,extractions_identical,source_document,pdf_page,printed_page,table_or_figure,row_label_as_printed,column_header_as_printed
+ILLUMINATE,D,Cancer,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,ILLUMINATE_17984165_primary.pdf,12,2120,"text, Results, Adverse Events",,
+ILLUMINATE,D,Cancer,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Methods, Statistical Analysis",,
+ILLUMINATE,D,Cancer,definition_as_reported,VALUE,Reported neoplasms,VALUE,Reported neoplasms,AMBIGUOUS,Cancer,FALSE,ILLUMINATE_17984165_primary.pdf,12,2120,"text, Results, Adverse Events",,
+ILLUMINATE,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,"Neoplasms, All",p-value
+ILLUMINATE,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,"Neoplasms, All",p-value
+ILLUMINATE,D,Cancer,events_cetp,VALUE,128,VALUE,128,AMBIGUOUS,24,FALSE,ILLUMINATE_17984165_primary.pdf,12,2120,"text, Results, Adverse Events",,
+ILLUMINATE,D,Cancer,events_control,VALUE,136,VALUE,136,AMBIGUOUS,14,FALSE,ILLUMINATE_17984165_primary.pdf,12,2120,"text, Results, Adverse Events",,
+ILLUMINATE,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,"Neoplasms, All",p-value
+ILLUMINATE,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,"Neoplasms, All",p-value
+ILLUMINATE,D,Cancer,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Torcetrapib plus Atorvastatin (N = 7533)
+ILLUMINATE,D,Cancer,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Atorvastatin Only (N = 7534)
+ILLUMINATE,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,7,2115,Table 2,,
+ILLUMINATE,D,Change in systolic blood pressure,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Methods, Statistical Analysis",,
+ILLUMINATE,D,Change in systolic blood pressure,definition_as_reported,VALUE,mean increase in systolic blood pressure from baseline to month 12,VALUE,mean increase in systolic blood pressure from baseline to month 12,VALUE,The mean increase in systolic blood pressure from baseline to month 12,FALSE,ILLUMINATE_17984165_primary.pdf,10,2118,"text, Results, Baseline and Follow-up Laboratory and Clinical Assessments",,
+ILLUMINATE,D,Change in systolic blood pressure,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,"text, Results, Baseline and Follow-up Laboratory and Clinical Assessments",,
+ILLUMINATE,D,Change in systolic blood pressure,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,"text, Results, Baseline and Follow-up Laboratory and Clinical Assessments",,
+ILLUMINATE,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,7,2115,Table 2,,
+ILLUMINATE,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,7,2115,Table 2,,
+ILLUMINATE,D,Change in systolic blood pressure,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,"text, Results, Baseline and Follow-up Laboratory and Clinical Assessments",,
+ILLUMINATE,D,Change in systolic blood pressure,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,"text, Results, Baseline and Follow-up Laboratory and Clinical Assessments",,
+ILLUMINATE,D,Change in systolic blood pressure,mean_cetp,VALUE,5.4,VALUE,5.4,VALUE,5.4,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Systolic,Change at 12 Months Torcetrapib plus Atorvastatin
+ILLUMINATE,D,Change in systolic blood pressure,mean_control,VALUE,0.9,VALUE,0.9,VALUE,0.9,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Systolic,Change at 12 Months Atorvastatin Only
+ILLUMINATE,D,Change in systolic blood pressure,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Torcetrapib plus Atorvastatin (N = 7533)
+ILLUMINATE,D,Change in systolic blood pressure,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Atorvastatin Only (N = 7534)
+ILLUMINATE,D,Change in systolic blood pressure,sd_cetp,VALUE,13.2,VALUE,13.2,VALUE,13.2,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Systolic,Change at 12 Months Torcetrapib plus Atorvastatin
+ILLUMINATE,D,Change in systolic blood pressure,sd_control,VALUE,11.5,VALUE,11.5,VALUE,11.5,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Systolic,Change at 12 Months Atorvastatin Only
+ILLUMINATE,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Blood pressure,Change at 12 Months
+ILLUMINATE,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,D,Discontinuation due to adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Methods, Statistical Analysis",,
+ILLUMINATE,D,Discontinuation due to adverse events,definition_as_reported,VALUE,discontinuation owing to nonfatal adverse events,VALUE,discontinuation owing to nonfatal adverse events,VALUE,discontinuation owing to nonfatal adverse events,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,D,Discontinuation due to adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,D,Discontinuation due to adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,D,Discontinuation due to adverse events,events_cetp,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,ILLUMINATE_17984165_primary.pdf,3,2111,Figure 1,,
+ILLUMINATE,D,Discontinuation due to adverse events,events_control,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,ILLUMINATE_17984165_primary.pdf,3,2111,Figure 1,,
+ILLUMINATE,D,Discontinuation due to adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,D,Discontinuation due to adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,D,Discontinuation due to adverse events,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Torcetrapib plus Atorvastatin (N = 7533)
+ILLUMINATE,D,Discontinuation due to adverse events,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Atorvastatin Only (N = 7534)
+ILLUMINATE,D,Hepatic adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,n (%),n (%)
+ILLUMINATE,D,Hepatic adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Methods, Statistical Analysis",,
+ILLUMINATE,D,Hepatic adverse events,definition_as_reported,VALUE,Hepatobiliary,VALUE,Hepatobiliary,VALUE,Hepatobiliary,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Hepatobiliary,"Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Hepatic adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Hepatobiliary,p-value
+ILLUMINATE,D,Hepatic adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Hepatobiliary,p-value
+ILLUMINATE,D,Hepatic adverse events,events_cetp,VALUE,40,VALUE,40,VALUE,40,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Hepatobiliary,"Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Hepatic adverse events,events_control,VALUE,42,VALUE,42,VALUE,42,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Hepatobiliary,"Atorvastatin (n=7,534)"
+ILLUMINATE,D,Hepatic adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Hepatobiliary,p-value
+ILLUMINATE,D,Hepatic adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Hepatobiliary,p-value
+ILLUMINATE,D,Hepatic adverse events,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,"(n=7,533)","Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Hepatic adverse events,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Organ System,"Atorvastatin (n=7,534)"
+ILLUMINATE,D,New-onset diabetes,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,events_control,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,New-onset diabetes,n_control,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,History of diabetes,P Value
+ILLUMINATE,D,Non-cardiovascular death,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,no. of patients,no. of patients
+ILLUMINATE,D,Non-cardiovascular death,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Methods, Statistical Analysis",,
+ILLUMINATE,D,Non-cardiovascular death,definition_as_reported,VALUE,Any noncardiovascular cause,VALUE,Any noncardiovascular cause,VALUE,Any noncardiovascular cause,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,Any noncardiovascular cause,Torcetrapib plus Atorvastatin (N = 93)
+ILLUMINATE,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,Any noncardiovascular cause,Torcetrapib plus Atorvastatin (N = 93)
+ILLUMINATE,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,Any noncardiovascular cause,Torcetrapib plus Atorvastatin (N = 93)
+ILLUMINATE,D,Non-cardiovascular death,events_cetp,VALUE,40,VALUE,40,VALUE,40,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,Any noncardiovascular cause,Torcetrapib plus Atorvastatin (N = 93)
+ILLUMINATE,D,Non-cardiovascular death,events_control,VALUE,20,VALUE,20,VALUE,20,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,Any noncardiovascular cause,Atorvastatin Only (N = 59)
+ILLUMINATE,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,Any noncardiovascular cause,Torcetrapib plus Atorvastatin (N = 93)
+ILLUMINATE,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,10,2118,Table 4,Any noncardiovascular cause,Torcetrapib plus Atorvastatin (N = 93)
+ILLUMINATE,D,Non-cardiovascular death,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Torcetrapib plus Atorvastatin (N = 7533)
+ILLUMINATE,D,Non-cardiovascular death,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,Variable,Atorvastatin Only (N = 7534)
+ILLUMINATE,D,Renal adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,n (%),n (%)
+ILLUMINATE,D,Renal adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Methods, Statistical Analysis",,
+ILLUMINATE,D,Renal adverse events,definition_as_reported,VALUE,Renal / Urinary,VALUE,Renal / Urinary,VALUE,Renal / Urinary,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Renal / Urinary,"Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Renal / Urinary,p-value
+ILLUMINATE,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Renal / Urinary,p-value
+ILLUMINATE,D,Renal adverse events,events_cetp,VALUE,58,VALUE,58,VALUE,58,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Renal / Urinary,"Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Renal adverse events,events_control,VALUE,54,VALUE,54,VALUE,54,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Renal / Urinary,"Atorvastatin (n=7,534)"
+ILLUMINATE,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Renal / Urinary,p-value
+ILLUMINATE,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Renal / Urinary,p-value
+ILLUMINATE,D,Renal adverse events,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,"(n=7,533)","Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Renal adverse events,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Organ System,"Atorvastatin (n=7,534)"
+ILLUMINATE,D,Serious infection,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,n (%),n (%)
+ILLUMINATE,D,Serious infection,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Methods, Statistical Analysis",,
+ILLUMINATE,D,Serious infection,definition_as_reported,VALUE,Infections / Infestations,VALUE,Infections / Infestations,VALUE,Infections / Infestations,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Infections / Infestations,"Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Infections / Infestations,p-value
+ILLUMINATE,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Infections / Infestations,p-value
+ILLUMINATE,D,Serious infection,events_cetp,VALUE,182,VALUE,182,VALUE,182,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Infections / Infestations,"Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Serious infection,events_control,VALUE,177,VALUE,177,VALUE,177,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Infections / Infestations,"Atorvastatin (n=7,534)"
+ILLUMINATE,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Infections / Infestations,p-value
+ILLUMINATE,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Infections / Infestations,p-value
+ILLUMINATE,D,Serious infection,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,"(n=7,533)","Torcetrapib/ Atorvastatin (n=7,533)"
+ILLUMINATE,D,Serious infection,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_supplement.pdf,4,pdf p. 4,Web Table 3,Organ System,"Atorvastatin (n=7,534)"
+dal-GenE,D,Cancer,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,Table 3 Proportions of patients,Adverse event
+dal-GenE,D,Cancer,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,(N = 3071),Dalcetrapib (N = 3071)
+dal-GenE,D,Cancer,definition_as_reported,UNRESOLVED,,VALUE,Neoplasm AE,AMBIGUOUS,"Neoplasm AE, n (%)",FALSE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Neoplasm AE, n (%)",Adverse event
+dal-GenE,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Neoplasm AE, n (%)",P-value
+dal-GenE,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Neoplasm AE, n (%)",P-value
+dal-GenE,D,Cancer,events_cetp,UNRESOLVED,,VALUE,206,AMBIGUOUS,206,FALSE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Neoplasm AE, n (%)",Dalcetrapib (N = 3071)
+dal-GenE,D,Cancer,events_control,UNRESOLVED,,VALUE,215,AMBIGUOUS,215,FALSE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Neoplasm AE, n (%)",Placebo (N = 3076)
+dal-GenE,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Neoplasm AE, n (%)",P-value
+dal-GenE,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Neoplasm AE, n (%)",P-value
+dal-GenE,D,Cancer,n_cetp,VALUE,3071,VALUE,3071,VALUE,3071,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,(N = 3071),Dalcetrapib (N = 3071)
+dal-GenE,D,Cancer,n_control,VALUE,3076,VALUE,3076,VALUE,3076,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,(N = 3071),Placebo (N = 3076)
+dal-GenE,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Dalcetrapib (N=3071)
+dal-GenE,D,Change in systolic blood pressure,ROW.population,VALUE,OTHER,VALUE,OTHER,VALUE,OTHER,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Endpoint
+dal-GenE,D,Change in systolic blood pressure,definition_as_reported,VALUE,Adjusted mean change from baseline to 6 months with 95% confidence interval,VALUE,Adjusted mean change from baseline to 6 months with 95% confidence interval,VALUE,Adjusted mean change from baseline to 6 months with 95% confidence interval,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,D,Change in systolic blood pressure,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,P-value
+dal-GenE,D,Change in systolic blood pressure,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,P-value
+dal-GenE,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Dalcetrapib (N=3071)
+dal-GenE,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Placebo (N=3076)
+dal-GenE,D,Change in systolic blood pressure,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,P-value
+dal-GenE,D,Change in systolic blood pressure,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,P-value
+dal-GenE,D,Change in systolic blood pressure,mean_cetp,VALUE,1.5,VALUE,1.5,VALUE,1.5,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Dalcetrapib (N=3071)
+dal-GenE,D,Change in systolic blood pressure,mean_control,VALUE,1.4,VALUE,1.4,VALUE,1.4,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Placebo (N=3076)
+dal-GenE,D,Change in systolic blood pressure,n_cetp,VALUE,2843,VALUE,2843,VALUE,2843,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Dalcetrapib (N=3071)
+dal-GenE,D,Change in systolic blood pressure,n_control,VALUE,2892,VALUE,2892,VALUE,2892,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Placebo (N=3076)
+dal-GenE,D,Change in systolic blood pressure,sd_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Dalcetrapib (N=3071)
+dal-GenE,D,Change in systolic blood pressure,sd_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Placebo (N=3076)
+dal-GenE,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in systolic blood,Endpoint
+dal-GenE,D,Discontinuation due to adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Discontinuation due to adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,D,Hepatic adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Hepatic adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,New-onset diabetes,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),Endpoint
+dal-GenE,D,New-onset diabetes,ROW.population,VALUE,OTHER,VALUE,OTHER,VALUE,OTHER,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,D,New-onset diabetes,definition_as_reported,VALUE,"[condensed] In participants without diabetes at randomization: hemoglobin A1c of 6.5% or more at 6 months, a diabetes-related adverse event, or use of hypoglycemic medication after randomization (prespecified in the statistical analysis plan)",VALUE,"[condensed] In participants without diabetes at randomization: hemoglobin A1c of 6.5% or more at 6 months, a diabetes-related adverse event, or use of hypoglycemic medication after randomization (prespecified in the statistical analysis plan)",VALUE,"[condensed] In participants without diabetes at randomization: hemoglobin A1c of 6.5% or more at 6 months, a diabetes-related adverse event, or use of hypoglycemic medication after randomization (prespecified in the statistical analysis plan)",TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),P-value
+dal-GenE,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),P-value
+dal-GenE,D,New-onset diabetes,events_cetp,VALUE,118,VALUE,118,VALUE,118,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),Dalcetrapib (N=3071)
+dal-GenE,D,New-onset diabetes,events_control,VALUE,147,VALUE,147,VALUE,147,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),Placebo (N=3076)
+dal-GenE,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),P-value
+dal-GenE,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),P-value
+dal-GenE,D,New-onset diabetes,n_cetp,VALUE,1971,VALUE,1971,VALUE,1971,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),Dalcetrapib (N=3071)
+dal-GenE,D,New-onset diabetes,n_control,VALUE,1993,VALUE,1993,VALUE,1993,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,New-onset diabetes[c] - no. (%),Placebo (N=3076)
+dal-GenE,D,Non-cardiovascular death,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Non-cardiovascular death,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,,
+dal-GenE,D,Renal adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Renal adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,,
+dal-GenE,D,Serious infection,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,Table 3 Proportions of patients,Adverse event
+dal-GenE,D,Serious infection,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,(N = 3071),Dalcetrapib (N = 3071)
+dal-GenE,D,Serious infection,definition_as_reported,VALUE,"Infection SAE, n (%)",VALUE,Infection SAE,VALUE,"Infection SAE, n (%)",FALSE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Infection SAE, n (%)",Adverse event
+dal-GenE,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Infection SAE, n (%)",P-value
+dal-GenE,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Infection SAE, n (%)",P-value
+dal-GenE,D,Serious infection,events_cetp,VALUE,204,VALUE,204,VALUE,204,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Infection SAE, n (%)",Dalcetrapib (N = 3071)
+dal-GenE,D,Serious infection,events_control,VALUE,211,VALUE,211,VALUE,211,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Infection SAE, n (%)",Placebo (N = 3076)
+dal-GenE,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Infection SAE, n (%)",P-value
+dal-GenE,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,"Infection SAE, n (%)",P-value
+dal-GenE,D,Serious infection,n_cetp,VALUE,3071,VALUE,3071,VALUE,3071,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,(N = 3071),Dalcetrapib (N = 3071)
+dal-GenE,D,Serious infection,n_control,VALUE,3076,VALUE,3076,VALUE,3076,TRUE,dal-GenE_35856777_primary.pdf,9,3955,Table 3,(N = 3071),Placebo (N = 3076)
+REVEAL,D,Cancer,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REVEAL_28847206_supplement1.pdf,38,37,Figure S4,,
+REVEAL,D,Cancer,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Cancer,definition_as_reported,VALUE,"fatal or nonfatal cancer, either overall",VALUE,"fatal or nonfatal cancer, either overall",VALUE,"fatal or nonfatal cancer, either overall",TRUE,REVEAL_28847206_primary.pdf,8,1224,"text, Results, Effects on Death, Cancer, and Other Adverse Events",,
+REVEAL,D,Cancer,estimate,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,38,37,Figure S4,,
+REVEAL,D,Cancer,estimate_type,VALUE,RATE_RATIO,VALUE,RATE_RATIO,VALUE,RATE_RATIO,TRUE,REVEAL_28847206_supplement1.pdf,38,37,Figure S4,,
+REVEAL,D,Cancer,events_cetp,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,38,37,Figure S4,,
+REVEAL,D,Cancer,events_control,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,38,37,Figure S4,,
+REVEAL,D,Cancer,hi,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,38,37,Figure S4,,
+REVEAL,D,Cancer,lo,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,38,37,Figure S4,,
+REVEAL,D,Cancer,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_primary.pdf,4,1220,Table 1,Characteristic,"Anacetrapib (N = 15,225)"
+REVEAL,D,Cancer,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_primary.pdf,1,1217,"text, Abstract",,
+REVEAL,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Assessment,Difference
+REVEAL,D,Change in systolic blood pressure,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Change in systolic blood pressure,definition_as_reported,VALUE,Systolic blood pressure (mmHg),VALUE,Systolic blood pressure (mmHg),VALUE,Systolic blood pressure (mmHg),TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Assessment
+REVEAL,D,Change in systolic blood pressure,estimate,VALUE,0.7,VALUE,0.7,VALUE,0.7,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results",,
+REVEAL,D,Change in systolic blood pressure,estimate_type,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Supplementary Table S6,Anacetrapib,Difference
+REVEAL,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Anacetrapib (N=15225)
+REVEAL,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Placebo (N=15224)
+REVEAL,D,Change in systolic blood pressure,hi,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Difference
+REVEAL,D,Change in systolic blood pressure,lo,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Difference
+REVEAL,D,Change in systolic blood pressure,mean_cetp,VALUE,132.4,VALUE,132.4,VALUE,132.4,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Anacetrapib (N=15225)
+REVEAL,D,Change in systolic blood pressure,mean_control,VALUE,131.7,VALUE,131.7,VALUE,131.7,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Placebo (N=15224)
+REVEAL,D,Change in systolic blood pressure,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,(N=15225),Anacetrapib (N=15225)
+REVEAL,D,Change in systolic blood pressure,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,(N=15225),Placebo (N=15224)
+REVEAL,D,Change in systolic blood pressure,sd_cetp,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Anacetrapib (N=15225)
+REVEAL,D,Change in systolic blood pressure,sd_control,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Placebo (N=15224)
+REVEAL,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,REVEAL_28847206_supplement1.pdf,47,46,Table S6,Systolic blood pressure (mmHg),Assessment
+REVEAL,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Discontinuation due to adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Discontinuation due to adverse events,definition_as_reported,VALUE,Reasons for stopping allocated study treatment,VALUE,Reasons for stopping allocated study treatment,VALUE,Reasons for stopping allocated study treatment,TRUE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,Table S2: Reasons for stopping allocated study treatment,Reason for discontinuation
+REVEAL,D,Discontinuation due to adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,Reason for discontinuation,P Value
+REVEAL,D,Discontinuation due to adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,Reason for discontinuation,P Value
+REVEAL,D,Discontinuation due to adverse events,events_cetp,NR,NR,AMBIGUOUS,378,NR,NR,FALSE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,Reason for discontinuation,Anacetrapib (N=15225)
+REVEAL,D,Discontinuation due to adverse events,events_control,NR,NR,AMBIGUOUS,396,NR,NR,FALSE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,Reason for discontinuation,Placebo (N=15224)
+REVEAL,D,Discontinuation due to adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,Reason for discontinuation,P Value
+REVEAL,D,Discontinuation due to adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,Reason for discontinuation,P Value
+REVEAL,D,Discontinuation due to adverse events,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,(N=15225),Anacetrapib (N=15225)
+REVEAL,D,Discontinuation due to adverse events,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_supplement1.pdf,42,41,Table S2,(N=15225),Placebo (N=15224)
+REVEAL,D,Hepatic adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Hepatic adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Hepatic adverse events,definition_as_reported,VALUE,Hepatobiliary disorders,VALUE,Hepatobiliary disorders,VALUE,Hepatobiliary disorders,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Hepatobiliary disorders,Type of Event*
+REVEAL,D,Hepatic adverse events,estimate,VALUE,0.91,VALUE,0.91,VALUE,0.91,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Hepatobiliary disorders,Rate ratio (95% CI)
+REVEAL,D,Hepatic adverse events,estimate_type,VALUE,RATE_RATIO,VALUE,RATE_RATIO,VALUE,RATE_RATIO,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Type of Event*,Rate ratio (95% CI)
+REVEAL,D,Hepatic adverse events,events_cetp,VALUE,217,VALUE,217,VALUE,217,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Hepatobiliary disorders,Anacetrapib (N=15225)
+REVEAL,D,Hepatic adverse events,events_control,VALUE,238,VALUE,238,VALUE,238,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Hepatobiliary disorders,Placebo (N=15224)
+REVEAL,D,Hepatic adverse events,hi,VALUE,1.09,VALUE,1.09,VALUE,1.09,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Hepatobiliary disorders,Rate ratio (95% CI)
+REVEAL,D,Hepatic adverse events,lo,VALUE,0.76,VALUE,0.76,VALUE,0.76,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Hepatobiliary disorders,Rate ratio (95% CI)
+REVEAL,D,Hepatic adverse events,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,(N=15225),Anacetrapib (N=15225)
+REVEAL,D,Hepatic adverse events,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,(N=15225),Placebo (N=15224)
+REVEAL,D,New-onset diabetes,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,New-onset diabetes,ROW.population,VALUE,OTHER,VALUE,OTHER,VALUE,OTHER,TRUE,REVEAL_28847206_primary.pdf,8,1224,"text, Results, Effects on Death, Cancer, and Other Adverse Events",,
+REVEAL,D,New-onset diabetes,definition_as_reported,VALUE,"[condensed] In participants without diabetes at baseline: a diabetes-related adverse event after randomization (MedDRA preferred terms for diabetes mellitus or diabetic complications), or use of hypoglycaemic medication (insulin or oral) recorded at one or more follow-up visits",VALUE,"[condensed] In participants without diabetes at baseline: a diabetes-related adverse event after randomization (MedDRA preferred terms for diabetes mellitus or diabetic complications), or use of hypoglycaemic medication (insulin or oral) recorded at one or more follow-up visits",VALUE,[text not reproduced],FALSE,REVEAL_28847206_supplement1.pdf,25,24,"text, Supplementary Methods, Diabetes mellitus",,
+REVEAL,D,New-onset diabetes,estimate,VALUE,0.89,VALUE,0.89,VALUE,0.89,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results",,
+REVEAL,D,New-onset diabetes,estimate_type,VALUE,RATE_RATIO,VALUE,RATE_RATIO,VALUE,RATE_RATIO,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results",,
+REVEAL,D,New-onset diabetes,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results, Effects on Death, Cancer, and Other Adverse Events",,
+REVEAL,D,New-onset diabetes,events_control,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results, Effects on Death, Cancer, and Other Adverse Events",,
+REVEAL,D,New-onset diabetes,hi,VALUE,1.00,VALUE,1.00,VALUE,1.00,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results",,
+REVEAL,D,New-onset diabetes,lo,VALUE,0.79,VALUE,0.79,VALUE,0.79,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results",,
+REVEAL,D,New-onset diabetes,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results, Effects on Death, Cancer, and Other Adverse Events",,
+REVEAL,D,New-onset diabetes,n_control,NR,NR,NR,NR,NR,NR,TRUE,REVEAL_28847206_primary.pdf,9,1225,"text, Results, Effects on Death, Cancer, and Other Adverse Events",,
+REVEAL,D,Non-cardiovascular death,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REVEAL_28847206_supplement1.pdf,37,36,Figure S3,,
+REVEAL,D,Non-cardiovascular death,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Non-cardiovascular death,definition_as_reported,VALUE,death from all noncardiovascular causes,VALUE,death from all noncardiovascular causes,VALUE,death from all noncardiovascular causes,TRUE,REVEAL_28847206_primary.pdf,8,1224,"text, Results, Effects on Death, Cancer, and Other Adverse Events",,
+REVEAL,D,Non-cardiovascular death,estimate,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,37,36,Figure S3,,
+REVEAL,D,Non-cardiovascular death,estimate_type,VALUE,RATE_RATIO,VALUE,RATE_RATIO,VALUE,RATE_RATIO,TRUE,REVEAL_28847206_supplement1.pdf,37,36,Figure S3,,
+REVEAL,D,Non-cardiovascular death,events_cetp,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,37,36,Figure S3,,
+REVEAL,D,Non-cardiovascular death,events_control,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,37,36,Figure S3,,
+REVEAL,D,Non-cardiovascular death,hi,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,37,36,Figure S3,,
+REVEAL,D,Non-cardiovascular death,lo,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,REVEAL_28847206_supplement1.pdf,37,36,Figure S3,,
+REVEAL,D,Non-cardiovascular death,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_primary.pdf,4,1220,Table 1,Characteristic,"Anacetrapib (N = 15,225)"
+REVEAL,D,Non-cardiovascular death,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_primary.pdf,1,1217,"text, Abstract",,
+REVEAL,D,Renal adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Renal adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Renal adverse events,definition_as_reported,VALUE,Renal & urinary disorders,VALUE,Renal & urinary disorders,VALUE,Renal & urinary disorders,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Renal & urinary disorders,Type of Event*
+REVEAL,D,Renal adverse events,estimate,VALUE,1.04,VALUE,1.04,VALUE,1.04,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Renal & urinary disorders,Rate ratio (95% CI)
+REVEAL,D,Renal adverse events,estimate_type,VALUE,RATE_RATIO,VALUE,RATE_RATIO,VALUE,RATE_RATIO,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Type of Event*,Rate ratio (95% CI)
+REVEAL,D,Renal adverse events,events_cetp,VALUE,415,VALUE,415,VALUE,415,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Renal & urinary disorders,Anacetrapib (N=15225)
+REVEAL,D,Renal adverse events,events_control,VALUE,398,VALUE,398,VALUE,398,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Renal & urinary disorders,Placebo (N=15224)
+REVEAL,D,Renal adverse events,hi,VALUE,1.19,VALUE,1.19,VALUE,1.19,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Renal & urinary disorders,Rate ratio (95% CI)
+REVEAL,D,Renal adverse events,lo,VALUE,0.91,VALUE,0.91,VALUE,0.91,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Renal & urinary disorders,Rate ratio (95% CI)
+REVEAL,D,Renal adverse events,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,(N=15225),Anacetrapib (N=15225)
+REVEAL,D,Renal adverse events,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,(N=15225),Placebo (N=15224)
+REVEAL,D,Serious infection,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Serious infection,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,REVEAL_28847206_primary.pdf,3,1219,"text, Methods, Statistical Analysis",,
+REVEAL,D,Serious infection,definition_as_reported,VALUE,Infections and infestations,VALUE,Infections and infestations,VALUE,Infections and infestations,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Infections and infestations,Type of Event*
+REVEAL,D,Serious infection,estimate,VALUE,1.01,VALUE,1.01,VALUE,1.01,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Infections and infestations,Rate ratio (95% CI)
+REVEAL,D,Serious infection,estimate_type,VALUE,RATE_RATIO,VALUE,RATE_RATIO,VALUE,RATE_RATIO,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Type of Event*,Rate ratio (95% CI)
+REVEAL,D,Serious infection,events_cetp,VALUE,1559,VALUE,1559,VALUE,1559,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Infections and infestations,Anacetrapib (N=15225)
+REVEAL,D,Serious infection,events_control,VALUE,1537,VALUE,1537,VALUE,1537,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Infections and infestations,Placebo (N=15224)
+REVEAL,D,Serious infection,hi,VALUE,1.09,VALUE,1.09,VALUE,1.09,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Infections and infestations,Rate ratio (95% CI)
+REVEAL,D,Serious infection,lo,VALUE,0.94,VALUE,0.94,VALUE,0.94,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,Infections and infestations,Rate ratio (95% CI)
+REVEAL,D,Serious infection,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,(N=15225),Anacetrapib (N=15225)
+REVEAL,D,Serious infection,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_supplement1.pdf,45,44,Table S4,(N=15225),Placebo (N=15224)
+BROADWAY,D,Cancer,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Cancer,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,(N = 1686) (N = 844)
+BROADWAY,D,Change in systolic blood pressure,definition_as_reported,VALUE,Systolic blood pressure — mm Hg,VALUE,Systolic blood pressure — mm Hg,VALUE,Systolic blood pressure — mm Hg,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Variable
+BROADWAY,D,Change in systolic blood pressure,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,mean_cetp,VALUE,0,VALUE,0,VALUE,0,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,mean_control,VALUE,-0.3,VALUE,-0.3,VALUE,-0.3,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Placebo (N = 844)
+BROADWAY,D,Change in systolic blood pressure,n_cetp,VALUE,1686,VALUE,1686,VALUE,1686,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,n_control,VALUE,844,VALUE,844,VALUE,844,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Placebo (N = 844)
+BROADWAY,D,Change in systolic blood pressure,sd_cetp,VALUE,12.5,VALUE,12.5,VALUE,12.5,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Obicetrapib (N = 1686)
+BROADWAY,D,Change in systolic blood pressure,sd_control,VALUE,12.5,VALUE,12.5,VALUE,12.5,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Placebo (N = 844)
+BROADWAY,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Systolic blood pressure — mm Hg,Variable
+BROADWAY,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Variable
+BROADWAY,D,Discontinuation due to adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,(N = 1686) (N = 844)
+BROADWAY,D,Discontinuation due to adverse events,definition_as_reported,VALUE,Adverse event leading to discontinuation of obicetrapib or placebo that emerged during treatment period,VALUE,Adverse event leading to discontinuation of obicetrapib or placebo that emerged during treatment period,VALUE,Adverse event leading to discontinuation of obicetrapib or placebo that emerged during treatment period,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Variable
+BROADWAY,D,Discontinuation due to adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Obicetrapib (N = 1686)
+BROADWAY,D,Discontinuation due to adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Obicetrapib (N = 1686)
+BROADWAY,D,Discontinuation due to adverse events,events_cetp,VALUE,68,VALUE,68,VALUE,68,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Obicetrapib (N = 1686)
+BROADWAY,D,Discontinuation due to adverse events,events_control,VALUE,43,VALUE,43,VALUE,43,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Placebo (N = 844)
+BROADWAY,D,Discontinuation due to adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Obicetrapib (N = 1686)
+BROADWAY,D,Discontinuation due to adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse event leading to discontinuation of obicetrapib or placebo that,Obicetrapib (N = 1686)
+BROADWAY,D,Discontinuation due to adverse events,n_cetp,VALUE,1686,VALUE,1686,VALUE,1686,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Obicetrapib (N = 1686)
+BROADWAY,D,Discontinuation due to adverse events,n_control,VALUE,844,VALUE,844,VALUE,844,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Placebo (N = 844)
+BROADWAY,D,Hepatic adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse events of special interest — no. (%),Variable
+BROADWAY,D,Hepatic adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,(N = 1686) (N = 844)
+BROADWAY,D,Hepatic adverse events,definition_as_reported,VALUE,ALT or AST level of >3 × ULN,VALUE,ALT or AST level of >3 × ULN,VALUE,ALT or AST level of >3 × ULN,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,ALT or AST level of >3 × ULN,Variable
+BROADWAY,D,Hepatic adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,ALT or AST level of >3 × ULN,Obicetrapib (N = 1686)
+BROADWAY,D,Hepatic adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,ALT or AST level of >3 × ULN,Obicetrapib (N = 1686)
+BROADWAY,D,Hepatic adverse events,events_cetp,VALUE,10,VALUE,10,VALUE,10,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,ALT or AST level of >3 × ULN,Obicetrapib (N = 1686)
+BROADWAY,D,Hepatic adverse events,events_control,VALUE,8,VALUE,8,VALUE,8,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,ALT or AST level of >3 × ULN,Placebo (N = 844)
+BROADWAY,D,Hepatic adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,ALT or AST level of >3 × ULN,Obicetrapib (N = 1686)
+BROADWAY,D,Hepatic adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,ALT or AST level of >3 × ULN,Obicetrapib (N = 1686)
+BROADWAY,D,Hepatic adverse events,n_cetp,VALUE,1686,VALUE,1686,VALUE,1686,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Obicetrapib (N = 1686)
+BROADWAY,D,Hepatic adverse events,n_control,VALUE,844,VALUE,844,VALUE,844,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Placebo (N = 844)
+BROADWAY,D,New-onset diabetes,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse events of special interest — no. (%),Variable
+BROADWAY,D,New-onset diabetes,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,(N = 1686) (N = 844)
+BROADWAY,D,New-onset diabetes,definition_as_reported,VALUE,New-onset diabetes or worsening glycemic control,VALUE,New-onset diabetes or worsening glycemic control,VALUE,New-onset diabetes or worsening glycemic control,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,New-onset diabetes or worsening glycemic control†,Variable
+BROADWAY,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,New-onset diabetes or worsening glycemic control†,Obicetrapib (N = 1686)
+BROADWAY,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,New-onset diabetes or worsening glycemic control†,Obicetrapib (N = 1686)
+BROADWAY,D,New-onset diabetes,events_cetp,NR,NR,AMBIGUOUS,592,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,8,58,Table 3,New-onset diabetes or worsening glycemic control†,Obicetrapib (N = 1686)
+BROADWAY,D,New-onset diabetes,events_control,NR,NR,AMBIGUOUS,338,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,8,58,Table 3,New-onset diabetes or worsening glycemic control†,Placebo (N = 844)
+BROADWAY,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,New-onset diabetes or worsening glycemic control†,Obicetrapib (N = 1686)
+BROADWAY,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,New-onset diabetes or worsening glycemic control†,Obicetrapib (N = 1686)
+BROADWAY,D,New-onset diabetes,n_cetp,VALUE,1686,VALUE,1686,VALUE,1686,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Obicetrapib (N = 1686)
+BROADWAY,D,New-onset diabetes,n_control,VALUE,844,VALUE,844,VALUE,844,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Placebo (N = 844)
+BROADWAY,D,Non-cardiovascular death,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Non-cardiovascular death,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,,
+BROADWAY,D,Renal adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Adverse events of special interest — no. (%),Variable
+BROADWAY,D,Renal adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,(N = 1686) (N = 844)
+BROADWAY,D,Renal adverse events,definition_as_reported,VALUE,Decrease in estimated GFR of >25% from baseline,VALUE,Decrease in estimated GFR of >25% from baseline,VALUE,Decrease in estimated GFR of >25% from baseline,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Decrease in estimated GFR of >25% from baseline,Variable
+BROADWAY,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Decrease in estimated GFR of >25% from baseline,Obicetrapib (N = 1686)
+BROADWAY,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Decrease in estimated GFR of >25% from baseline,Obicetrapib (N = 1686)
+BROADWAY,D,Renal adverse events,events_cetp,VALUE,115,VALUE,115,VALUE,115,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Decrease in estimated GFR of >25% from baseline,Obicetrapib (N = 1686)
+BROADWAY,D,Renal adverse events,events_control,VALUE,70,VALUE,70,VALUE,70,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Decrease in estimated GFR of >25% from baseline,Placebo (N = 844)
+BROADWAY,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Decrease in estimated GFR of >25% from baseline,Obicetrapib (N = 1686)
+BROADWAY,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Decrease in estimated GFR of >25% from baseline,Obicetrapib (N = 1686)
+BROADWAY,D,Renal adverse events,n_cetp,VALUE,1686,VALUE,1686,VALUE,1686,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Obicetrapib (N = 1686)
+BROADWAY,D,Renal adverse events,n_control,VALUE,844,VALUE,844,VALUE,844,TRUE,BROADWAY_40337982_primary.pdf,8,58,Table 3,Variable,Placebo (N = 844)
+BROADWAY,D,Serious infection,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+BROADWAY,D,Serious infection,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Safety",,
+ACCELERATE,D,Cancer,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,events_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Cancer,n_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,definition_as_reported,VALUE,The mean (±SD) absolute change from baseline in the systolic blood pressure,VALUE,The mean (±SD) absolute change from baseline in the systolic blood pressure,VALUE,absolute change from baseline in the systolic blood pressure,FALSE,ACCELERATE_28514624_primary.pdf,6,1938,"text, Results, Adverse Events and Other Safety Findings",,
+ACCELERATE,D,Change in systolic blood pressure,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Placebo (N = 6054)
+ACCELERATE,D,Change in systolic blood pressure,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,mean_cetp,VALUE,1.2,VALUE,1.2,VALUE,1.2,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,mean_control,VALUE,0,VALUE,0,VALUE,0,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Placebo (N = 6054)
+ACCELERATE,D,Change in systolic blood pressure,n_cetp,VALUE,6038,VALUE,6038,VALUE,6038,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,n_control,VALUE,6054,VALUE,6054,VALUE,6054,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,Placebo (N = 6054)
+ACCELERATE,D,Change in systolic blood pressure,sd_cetp,VALUE,14.4,VALUE,14.4,VALUE,14.4,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Evacetrapib (N = 6038)
+ACCELERATE,D,Change in systolic blood pressure,sd_control,VALUE,14.3,VALUE,14.3,VALUE,14.3,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Systolic,Placebo (N = 6054)
+ACCELERATE,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,Absolute change in blood pressure — mm Hg
+ACCELERATE,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1 – Flow of Patients through the Trial,,1025 Discontinued study drug
+ACCELERATE,D,Discontinuation due to adverse events,ROW.population,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,VALUE,RANDOMISED_ITT,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1 – Flow of Patients through the Trial,,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,definition_as_reported,VALUE,Adverse event,VALUE,Adverse event,VALUE,Adverse event,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1 – Flow of Patients through the Trial,424 Adverse event,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1,424 Adverse event,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1,424 Adverse event,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,events_cetp,VALUE,424,AMBIGUOUS,424,AMBIGUOUS,424,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1,424 Adverse event,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,events_control,VALUE,405,AMBIGUOUS,405,AMBIGUOUS,405,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1,424 Adverse event,6054 assigned to placebo
+ACCELERATE,D,Discontinuation due to adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1,424 Adverse event,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1,424 Adverse event,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,n_cetp,VALUE,6038,VALUE,6038,VALUE,6038,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1 – Flow of Patients through the Trial,,6038 assigned to evacetrapib
+ACCELERATE,D,Discontinuation due to adverse events,n_control,VALUE,6054,VALUE,6054,VALUE,6054,TRUE,ACCELERATE_28514624_supplement.pdf,22,21,Figure S1 – Flow of Patients through the Trial,,6054 assigned to placebo
+ACCELERATE,D,Hepatic adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Placebo (N = 6054)
+ACCELERATE,D,Hepatic adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Hepatic adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,Alanine aminotransferase ≥3× ULN — no./total no. (%),Placebo (N = 6054)
+ACCELERATE,D,New-onset diabetes,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,events_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Placebo (N = 6054)
+ACCELERATE,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Evacetrapib (N = 6038)
+ACCELERATE,D,New-onset diabetes,n_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,5,1937,Table 1,"Diabetes mellitus, type 1 or type 2",Placebo (N = 6054)
+ACCELERATE,D,Non-cardiovascular death,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_supplement.pdf,19,18,"text, Definitions of the Components of the Primary Endpoint, Cardiovascular Death",,
+ACCELERATE,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,events_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Placebo (N = 6054)
+ACCELERATE,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Evacetrapib (N = 6038)
+ACCELERATE,D,Non-cardiovascular death,n_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,All-cause mortality — no. (%),Placebo (N = 6054)
+ACCELERATE,D,Renal adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Renal adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points, paragraph 1",,
+ACCELERATE,D,Serious infection,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,events_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+ACCELERATE,D,Serious infection,n_control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 3,,
+dal-OUTCOMES,D,Cancer,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Cancer,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Cancer,definition_as_reported,VALUE,Malignant or unspecified tumors,VALUE,Malignant or unspecified tumors,VALUE,Malignant or unspecified tumors,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Malignant or unspecified tumors,Characteristic
+dal-OUTCOMES,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Cancer,events_cetp,VALUE,270,VALUE,270,VALUE,270,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Malignant or unspecified tumors,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Cancer,events_control,VALUE,286,VALUE,286,VALUE,286,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Malignant or unspecified tumors,Placebo N=7907*
+dal-OUTCOMES,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Cancer,n_cetp,VALUE,7912,VALUE,7912,VALUE,7912,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Cancer,n_control,VALUE,7907,VALUE,7907,VALUE,7907,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,,Placebo N=7907*
+dal-OUTCOMES,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,4,3,"text, Supplementary Methods",,
+dal-OUTCOMES,D,Change in systolic blood pressure,definition_as_reported,VALUE,Change from baseline in mean systolic blood pressure by treatment group,VALUE,[text not reproduced],VALUE,Change from baseline in mean systolic blood pressure by treatment group,FALSE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,estimate,VALUE,0.6,VALUE,0.6,VALUE,0.6,TRUE,dal-OUTCOMES_23126252_primary.pdf,1,2089,"text, Abstract, Results",,
+dal-OUTCOMES,D,Change in systolic blood pressure,estimate_type,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,TRUE,dal-OUTCOMES_23126252_primary.pdf,7,2095,"text, Results, Safety",,
+dal-OUTCOMES,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,7,2095,"text, Results, Safety",,
+dal-OUTCOMES,D,Change in systolic blood pressure,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,7,2095,"text, Results, Safety",,
+dal-OUTCOMES,D,Change in systolic blood pressure,mean_cetp,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,mean_control,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,sd_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,sd_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,15,14,Figure S6,,
+dal-OUTCOMES,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,dal-OUTCOMES_23126252_primary.pdf,1,2089,"text, Abstract, Results",,
+dal-OUTCOMES,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Discontinuation due to adverse events,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Discontinuation due to adverse events,definition_as_reported,VALUE,Adverse event leading to discontinuation,VALUE,Adverse event leading to discontinuation,VALUE,Adverse event leading to discontinuation,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,Adverse event leading to discontinuation,Characteristic
+dal-OUTCOMES,D,Discontinuation due to adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,Adverse event leading to discontinuation,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Discontinuation due to adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,Adverse event leading to discontinuation,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Discontinuation due to adverse events,events_cetp,VALUE,557,VALUE,557,VALUE,557,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,Adverse event leading to discontinuation,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Discontinuation due to adverse events,events_control,VALUE,442,VALUE,442,VALUE,442,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,Adverse event leading to discontinuation,Placebo N=7907*
+dal-OUTCOMES,D,Discontinuation due to adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,Adverse event leading to discontinuation,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Discontinuation due to adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,Adverse event leading to discontinuation,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Discontinuation due to adverse events,n_cetp,VALUE,7912,VALUE,7912,VALUE,7912,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Discontinuation due to adverse events,n_control,VALUE,7907,VALUE,7907,VALUE,7907,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,,Placebo N=7907*
+dal-OUTCOMES,D,Hepatic adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Hepatic adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,New-onset diabetes,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,New-onset diabetes,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Diabetes mellitus,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Non-cardiovascular death,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Non-cardiovascular death,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,Table 2,,
+dal-OUTCOMES,D,Renal adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Renal adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,8,2096,"text, Results, Safety",,
+dal-OUTCOMES,D,Serious infection,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Serious infection,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,,
+dal-OUTCOMES,D,Serious infection,definition_as_reported,VALUE,Serious infections,VALUE,Serious infections,VALUE,Serious infections,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Serious infections,Characteristic
+dal-OUTCOMES,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Serious infections,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Serious infections,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Serious infection,events_cetp,VALUE,277,VALUE,277,VALUE,277,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Serious infections,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Serious infection,events_control,VALUE,288,VALUE,288,VALUE,288,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Serious infections,Placebo N=7907*
+dal-OUTCOMES,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Serious infections,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,26,25,Table S5,Serious infections,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Serious infection,n_cetp,VALUE,7912,VALUE,7912,VALUE,7912,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,,Dalcetrapib N=7912*
+dal-OUTCOMES,D,Serious infection,n_control,VALUE,7907,VALUE,7907,VALUE,7907,TRUE,dal-OUTCOMES_23126252_supplement.pdf,25,24,Table S5,,Placebo N=7907*
+BROOKLYN,D,Cancer,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Cancer,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,definition_as_reported,VALUE,Change in systolic blood pressure,VALUE,Change in systolic blood pressure,VALUE,Change in systolic blood pressure,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Change in systolic blood pressure,Parameter
+BROOKLYN,D,Change in systolic blood pressure,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Change in systolic blood pressure,mean_cetp,VALUE,-0.6,VALUE,-0.6,VALUE,-0.6,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Change in systolic blood pressure,Obicetrapib (n = 234)
+BROOKLYN,D,Change in systolic blood pressure,mean_control,VALUE,-1.7,VALUE,-1.7,VALUE,-1.7,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Change in systolic blood pressure,Placebo (n = 118)
+BROOKLYN,D,Change in systolic blood pressure,n_cetp,VALUE,234,VALUE,234,VALUE,234,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,Obicetrapib (n = 234)
+BROOKLYN,D,Change in systolic blood pressure,n_control,VALUE,118,VALUE,118,VALUE,118,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,Placebo (n = 118)
+BROOKLYN,D,Change in systolic blood pressure,sd_cetp,VALUE,10.8,VALUE,10.8,VALUE,10.8,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Change in systolic blood pressure,Obicetrapib (n = 234)
+BROOKLYN,D,Change in systolic blood pressure,sd_control,VALUE,12.0,VALUE,12.0,VALUE,12.0,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Change in systolic blood pressure,Placebo (n = 118)
+BROOKLYN,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,Parameter
+BROOKLYN,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Discontinuation due to adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Discontinuation due to adverse events,definition_as_reported,VALUE,TEAEs leading to withdrawal from,VALUE,TEAEs leading to withdrawal from,VALUE,TEAEs leading to withdrawal from,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,TEAEs leading to withdrawal from,Parameter
+BROOKLYN,D,Discontinuation due to adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Discontinuation due to adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Discontinuation due to adverse events,events_cetp,VALUE,10,VALUE,10,VALUE,10,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,TEAEs leading to withdrawal from,Obicetrapib (n = 234)
+BROOKLYN,D,Discontinuation due to adverse events,events_control,VALUE,8,VALUE,8,VALUE,8,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,TEAEs leading to withdrawal from,Placebo (n = 118)
+BROOKLYN,D,Discontinuation due to adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Discontinuation due to adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,
+BROOKLYN,D,Discontinuation due to adverse events,n_cetp,VALUE,234,VALUE,234,VALUE,234,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,Obicetrapib (n = 234)
+BROOKLYN,D,Discontinuation due to adverse events,n_control,VALUE,118,VALUE,118,VALUE,118,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,,Placebo (n = 118)
+BROOKLYN,D,Hepatic adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Parameter
+BROOKLYN,D,Hepatic adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Parameter
+BROOKLYN,D,Hepatic adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Parameter
+BROOKLYN,D,Hepatic adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Parameter
+BROOKLYN,D,Hepatic adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Parameter
+BROOKLYN,D,Hepatic adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Obicetrapib (n = 234)
+BROOKLYN,D,Hepatic adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Placebo (n = 118)
+BROOKLYN,D,Hepatic adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Parameter
+BROOKLYN,D,Hepatic adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Parameter
+BROOKLYN,D,Hepatic adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Obicetrapib (n = 234)
+BROOKLYN,D,Hepatic adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Alanine or aspartate aminotransferase,Placebo (n = 118)
+BROOKLYN,D,New-onset diabetes,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Parameter
+BROOKLYN,D,New-onset diabetes,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Parameter
+BROOKLYN,D,New-onset diabetes,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Parameter
+BROOKLYN,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Parameter
+BROOKLYN,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Parameter
+BROOKLYN,D,New-onset diabetes,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Obicetrapib (n = 234)
+BROOKLYN,D,New-onset diabetes,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Placebo (n = 118)
+BROOKLYN,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Parameter
+BROOKLYN,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Parameter
+BROOKLYN,D,New-onset diabetes,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Obicetrapib (n = 234)
+BROOKLYN,D,New-onset diabetes,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,New diabetes or worsening glycemic,Placebo (n = 118)
+BROOKLYN,D,Non-cardiovascular death,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Parameter
+BROOKLYN,D,Non-cardiovascular death,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Parameter
+BROOKLYN,D,Non-cardiovascular death,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Parameter
+BROOKLYN,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Parameter
+BROOKLYN,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Parameter
+BROOKLYN,D,Non-cardiovascular death,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Obicetrapib (n = 234)
+BROOKLYN,D,Non-cardiovascular death,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Placebo (n = 118)
+BROOKLYN,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Parameter
+BROOKLYN,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Parameter
+BROOKLYN,D,Non-cardiovascular death,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Obicetrapib (n = 234)
+BROOKLYN,D,Non-cardiovascular death,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Cardiovascular death—n (%),Placebo (n = 118)
+BROOKLYN,D,Renal adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Parameter
+BROOKLYN,D,Renal adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Parameter
+BROOKLYN,D,Renal adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Parameter
+BROOKLYN,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Parameter
+BROOKLYN,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Parameter
+BROOKLYN,D,Renal adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Obicetrapib (n = 234)
+BROOKLYN,D,Renal adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Placebo (n = 118)
+BROOKLYN,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Parameter
+BROOKLYN,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Parameter
+BROOKLYN,D,Renal adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Obicetrapib (n = 234)
+BROOKLYN,D,Renal adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,>25% decrease eGFR—n (%),Placebo (n = 118)
+BROOKLYN,D,Serious infection,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Parameter
+BROOKLYN,D,Serious infection,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Parameter
+BROOKLYN,D,Serious infection,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Parameter
+BROOKLYN,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Parameter
+BROOKLYN,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Parameter
+BROOKLYN,D,Serious infection,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Obicetrapib (n = 234)
+BROOKLYN,D,Serious infection,events_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Placebo (n = 118)
+BROOKLYN,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Parameter
+BROOKLYN,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Parameter
+BROOKLYN,D,Serious infection,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Obicetrapib (n = 234)
+BROOKLYN,D,Serious infection,n_control,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,8,1059,Table 4,Serious adverse events—n (%),Placebo (n = 118)
+DEFINE,D,Cancer,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,events_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Cancer,n_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,DEFINE_21082868_primary.pdf,4,2409,"text, Methods, Statistical Analysis",least one dose of the study drug,STATISTICAL ANALYSIS
+DEFINE,D,Change in systolic blood pressure,definition_as_reported,VALUE,Systolic BP (mmHg),VALUE,Systolic BP (mmHg),VALUE,Systolic BP (mmHg),TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,Systolic BP (mmHg),Parameter
+DEFINE,D,Change in systolic blood pressure,estimate,VALUE,0.2,VALUE,0.2,VALUE,0.2,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,Systolic BP (mmHg),Mean* (SE)
+DEFINE,D,Change in systolic blood pressure,estimate_type,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,(Anacetrapib group-placebo group),Mean* (SE)
+DEFINE,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,hi,VALUE,1.7,VALUE,1.7,VALUE,1.7,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,Systolic BP (mmHg),95% CI
+DEFINE,D,Change in systolic blood pressure,lo,VALUE,-1.3,VALUE,-1.3,VALUE,-1.3,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,Systolic BP (mmHg),95% CI
+DEFINE,D,Change in systolic blood pressure,mean_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,mean_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,n_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,sd_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,sd_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,,
+DEFINE,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,DEFINE_21082868_supplement.pdf,2,pdf p. 2,Supplement Table 1,Systolic BP (mmHg),Parameter
+DEFINE,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,no./total no. (%),no./total no. (%)
+DEFINE,D,Discontinuation due to adverse events,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,DEFINE_21082868_primary.pdf,4,2409,"text, Methods, Statistical Analysis",least one dose of the study drug,STATISTICAL ANALYSIS
+DEFINE,D,Discontinuation due to adverse events,definition_as_reported,VALUE,Clinical adverse event leading to discontinuation,VALUE,Clinical adverse event leading to discontinuation,VALUE,Clinical adverse event leading to discontinuation,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Adverse Event or Safety Variable
+DEFINE,D,Discontinuation due to adverse events,estimate,VALUE,-0.2,VALUE,-0.2,VALUE,-0.2,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Absolute Difference percentage points (95% CI)
+DEFINE,D,Discontinuation due to adverse events,estimate_type,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Absolute Difference,Absolute Difference percentage points (95% CI)
+DEFINE,D,Discontinuation due to adverse events,events_cetp,VALUE,44,VALUE,44,VALUE,44,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Anacetrapib
+DEFINE,D,Discontinuation due to adverse events,events_control,VALUE,46,VALUE,46,VALUE,46,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Placebo
+DEFINE,D,Discontinuation due to adverse events,hi,VALUE,2.2,VALUE,2.2,VALUE,2.2,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Absolute Difference percentage points (95% CI)
+DEFINE,D,Discontinuation due to adverse events,lo,VALUE,-2.5,VALUE,-2.5,VALUE,-2.5,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Absolute Difference percentage points (95% CI)
+DEFINE,D,Discontinuation due to adverse events,n_cetp,VALUE,808,VALUE,808,VALUE,808,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Anacetrapib
+DEFINE,D,Discontinuation due to adverse events,n_control,VALUE,804,VALUE,804,VALUE,804,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Clinical adverse event leading to discontinuation,Placebo
+DEFINE,D,Hepatic adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,no./total no. (%),no./total no. (%)
+DEFINE,D,Hepatic adverse events,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,DEFINE_21082868_primary.pdf,4,2409,"text, Methods, Statistical Analysis",least one dose of the study drug,STATISTICAL ANALYSIS
+DEFINE,D,Hepatic adverse events,definition_as_reported,VALUE,Confirmed elevations of ALT or AST ≥3× ULN,VALUE,Confirmed elevations of ALT or AST ≥3× ULN,VALUE,Confirmed elevations of ALT or AST ≥3× ULN,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Adverse Event or Safety Variable
+DEFINE,D,Hepatic adverse events,estimate,VALUE,-0.9,VALUE,-0.9,VALUE,-0.9,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Absolute Difference percentage points (95% CI)
+DEFINE,D,Hepatic adverse events,estimate_type,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Absolute Difference,Absolute Difference percentage points (95% CI)
+DEFINE,D,Hepatic adverse events,events_cetp,VALUE,1,VALUE,1,VALUE,1,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Anacetrapib
+DEFINE,D,Hepatic adverse events,events_control,VALUE,8,VALUE,8,VALUE,8,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Placebo
+DEFINE,D,Hepatic adverse events,hi,VALUE,-0.2,VALUE,-0.2,VALUE,-0.2,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Absolute Difference percentage points (95% CI)
+DEFINE,D,Hepatic adverse events,lo,VALUE,-1.9,VALUE,-1.9,VALUE,-1.9,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Absolute Difference percentage points (95% CI)
+DEFINE,D,Hepatic adverse events,n_cetp,VALUE,800,VALUE,800,VALUE,800,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Anacetrapib
+DEFINE,D,Hepatic adverse events,n_control,VALUE,797,VALUE,797,VALUE,797,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,Confirmed elevations of ALT or AST ≥3× ULN,Placebo
+DEFINE,D,New-onset diabetes,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,events_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,New-onset diabetes,n_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,"text, Results, Safety Variables, paragraph 1",,
+DEFINE,D,Non-cardiovascular death,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,events_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Non-cardiovascular death,n_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,9,2414,Table 4,,
+DEFINE,D,Renal adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Renal adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Population, paragraph 1",,
+DEFINE,D,Serious infection,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,events_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+DEFINE,D,Serious infection,n_control,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,8,2413,Table 3,,
+REALIZE,D,Cancer,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,estimate,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,events_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,hi,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,lo,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Cancer,n_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,REALIZE_25743173_supplement.pdf,9,8,"text, Supplementary methods, Statistical Analysis",,
+REALIZE,D,Change in systolic blood pressure,definition_as_reported,VALUE,SBP (mm Hg),VALUE,SBP (mm Hg),VALUE,SBP (mm Hg),TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,SBP (mm Hg),Anacetrapib 100 mg n/N (%)
+REALIZE,D,Change in systolic blood pressure,estimate,VALUE,-0.6,VALUE,-0.6,VALUE,-0.6,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,SBP (mm Hg),Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Change in systolic blood pressure,estimate_type,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,VALUE,MEAN_DIFFERENCE,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,†Expressed as least-squares mean,mean diﬀerence (95% CI) in third column.
+REALIZE,D,Change in systolic blood pressure,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,events_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,hi,VALUE,2.2,VALUE,2.2,VALUE,2.2,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,SBP (mm Hg),Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Change in systolic blood pressure,lo,VALUE,-3.4,VALUE,-3.4,VALUE,-3.4,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,SBP (mm Hg),Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Change in systolic blood pressure,mean_cetp,VALUE,1.9,VALUE,1.9,VALUE,1.9,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,SBP (mm Hg),Anacetrapib 100 mg n/N (%)
+REALIZE,D,Change in systolic blood pressure,mean_control,VALUE,2.5,VALUE,2.5,VALUE,2.5,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,SBP (mm Hg),Placebo n/N (%)
+REALIZE,D,Change in systolic blood pressure,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,n_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,sd_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,sd_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Change in systolic blood pressure,unit,VALUE,mmHg,VALUE,mmHg,VALUE,mmHg,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,SBP (mm Hg),Anacetrapib 100 mg n/N (%)
+REALIZE,D,Discontinuation due to adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Discontinuation due to adverse events,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,REALIZE_25743173_supplement.pdf,9,8,"text, Supplementary methods, Statistical Analysis",,
+REALIZE,D,Discontinuation due to adverse events,definition_as_reported,VALUE,Patients with any AE that leads to discontinuation of treatment,VALUE,Patients with any AE that leads to discontinuation of treatment,VALUE,Patients with any AE that leads to discontinuation of treatment,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Discontinuation due to adverse events,estimate,VALUE,1.0,VALUE,1.0,VALUE,1.0,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Discontinuation due to adverse events,estimate_type,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Discontinuation due to adverse events,events_cetp,VALUE,12,VALUE,12,VALUE,12,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Discontinuation due to adverse events,events_control,VALUE,5,VALUE,5,VALUE,5,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Placebo n/N (%)
+REALIZE,D,Discontinuation due to adverse events,hi,VALUE,6.1,VALUE,6.1,VALUE,6.1,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Discontinuation due to adverse events,lo,VALUE,-5.5,VALUE,-5.5,VALUE,-5.5,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Discontinuation due to adverse events,n_cetp,VALUE,203,VALUE,203,VALUE,203,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Discontinuation due to adverse events,n_control,VALUE,102,VALUE,102,VALUE,102,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Patients with any AE that leads to discontinuation of treatment,Placebo n/N (%)
+REALIZE,D,Hepatic adverse events,ROW.event_unit,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,VALUE,PARTICIPANTS_FIRST_EVENT,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Hepatic adverse events,ROW.population,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,VALUE,TREATED_SAFETY,TRUE,REALIZE_25743173_supplement.pdf,9,8,"text, Supplementary methods, Statistical Analysis",,
+REALIZE,D,Hepatic adverse events,definition_as_reported,VALUE,Consecutive increases of ALT or AST ≥3 × ULN,VALUE,Consecutive increases of ALT or AST ≥3 × ULN,VALUE,Consecutive increases of ALT or AST ≥3 × ULN,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Hepatic adverse events,estimate,VALUE,0.5,VALUE,0.5,VALUE,0.5,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Hepatic adverse events,estimate_type,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,VALUE,RISK_DIFFERENCE,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Hepatic adverse events,events_cetp,VALUE,3,VALUE,3,VALUE,3,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Hepatic adverse events,events_control,VALUE,1,VALUE,1,VALUE,1,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Placebo n/N (%)
+REALIZE,D,Hepatic adverse events,hi,VALUE,3.5,VALUE,3.5,VALUE,3.5,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Hepatic adverse events,lo,VALUE,-4.0,VALUE,-4.0,VALUE,-4.0,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Between-group diﬀerence (%) (95% CI)
+REALIZE,D,Hepatic adverse events,n_cetp,VALUE,202,VALUE,202,VALUE,202,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Anacetrapib 100 mg n/N (%)
+REALIZE,D,Hepatic adverse events,n_control,VALUE,101,VALUE,101,VALUE,101,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,Consecutive increases of ALT or AST ≥3 × ULN,Placebo n/N (%)
+REALIZE,D,New-onset diabetes,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,estimate,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,events_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,hi,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,lo,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,New-onset diabetes,n_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,estimate,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,events_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,hi,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,lo,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Non-cardiovascular death,n_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,estimate,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,events_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,hi,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,lo,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Renal adverse events,n_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,Table 3,,
+REALIZE,D,Serious infection,ROW.event_unit,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,ROW.population,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,definition_as_reported,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,estimate,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,estimate_type,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,events_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,events_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,hi,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,lo,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,n_cetp,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,
+REALIZE,D,Serious infection,n_control,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,7,2159,"text, Results, paragraph 8",,

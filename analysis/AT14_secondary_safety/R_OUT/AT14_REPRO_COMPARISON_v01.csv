@@ -1,0 +1,339 @@
+"key","item","target","got","tol","ok"
+"Coronary heart disease death HR","k",3,3,1e-06,TRUE
+"Coronary heart disease death HR","est",0.941637821934955,0.941637821934955,1e-06,TRUE
+"Coronary heart disease death HR","lo",0.765543040596491,0.765543040594527,1e-06,TRUE
+"Coronary heart disease death HR","hi",1.15823897635792,1.15823897636089,1e-06,TRUE
+"Coronary heart disease death HR","pi_lo",0.510925023862815,0.510925023869143,1e-06,TRUE
+"Coronary heart disease death HR","pi_hi",1.73544404029129,1.73544404026979,1e-06,TRUE
+"Coronary heart disease death HR","tau2",0,0,1e-07,TRUE
+"Coronary heart disease death HR","fe",0.941637821934955,0.941637821934955,1e-06,TRUE
+"Coronary heart disease death HR","fe_lo",0.836238111838318,0.836238111838318,1e-06,TRUE
+"Coronary heart disease death HR","fe_hi",1.06032214407114,1.06032214407114,1e-06,TRUE
+"Coronary heart disease death HR","Q",1.26237174011678,1.26237174011678,1e-06,TRUE
+"Coronary heart disease death HR","I2",0,0,1e-05,TRUE
+"Coronary heart disease death HR","trials",NA,NA,0,TRUE
+"Coronary heart disease death RR_counts","k",3,3,1e-06,TRUE
+"Coronary heart disease death RR_counts","est",0.944043491416378,0.944043491416378,1e-06,TRUE
+"Coronary heart disease death RR_counts","lo",0.773285460611648,0.773285460609736,1e-06,TRUE
+"Coronary heart disease death RR_counts","hi",1.15250856130244,1.15250856130529,1e-06,TRUE
+"Coronary heart disease death RR_counts","pi_lo",0.523719434561091,0.523719434567342,1e-06,TRUE
+"Coronary heart disease death RR_counts","pi_hi",1.70170907335627,1.70170907333596,1e-06,TRUE
+"Coronary heart disease death RR_counts","tau2",0,0,1e-07,TRUE
+"Coronary heart disease death RR_counts","fe",0.944043491416378,0.944043491416378,1e-06,TRUE
+"Coronary heart disease death RR_counts","fe_lo",0.840902753234644,0.840902753234645,1e-06,TRUE
+"Coronary heart disease death RR_counts","fe_hi",1.05983493365605,1.05983493365605,1e-06,TRUE
+"Coronary heart disease death RR_counts","Q",1.23425649699797,1.23425649699797,1e-06,TRUE
+"Coronary heart disease death RR_counts","I2",0,0,1e-05,TRUE
+"Coronary heart disease death RR_counts","trials",NA,NA,0,TRUE
+"Cardiovascular death HR","k",3,3,1e-06,TRUE
+"Cardiovascular death HR","est",0.955087440689207,0.955087440785169,1e-06,TRUE
+"Cardiovascular death HR","lo",0.655229366486209,0.655229366321597,1e-06,TRUE
+"Cardiovascular death HR","hi",1.3921720637371,1.39217206436661,1e-06,TRUE
+"Cardiovascular death HR","pi_lo",0.196889811674449,0.196889810827049,1e-06,TRUE
+"Cardiovascular death HR","pi_hi",4.63300772957486,4.63300775044599,1e-06,TRUE
+"Cardiovascular death HR","tau2",0.00777623630605052,0.00777623637871008,1e-07,TRUE
+"Cardiovascular death HR","fe",0.938873652198204,0.938873652198204,1e-06,TRUE
+"Cardiovascular death HR","fe_lo",0.850897148899402,0.850897148899402,1e-06,TRUE
+"Cardiovascular death HR","fe_hi",1.03594627850399,1.03594627850399,1e-06,TRUE
+"Cardiovascular death HR","Q",3.80714490499091,3.80714490499091,1e-06,TRUE
+"Cardiovascular death HR","I2",47.4671952365634,47.4671952365634,1e-05,TRUE
+"Cardiovascular death HR","trials",NA,NA,0,TRUE
+"Cardiovascular death RR_counts","k",4,4,1e-06,TRUE
+"Cardiovascular death RR_counts","est",1.01631839826602,1.01631839829623,1e-06,TRUE
+"Cardiovascular death RR_counts","lo",0.735061507406673,0.735061507407622,1e-06,TRUE
+"Cardiovascular death RR_counts","hi",1.40519273046704,1.40519273054877,1e-06,TRUE
+"Cardiovascular death RR_counts","pi_lo",0.475088596572549,0.475088596437031,1e-06,TRUE
+"Cardiovascular death RR_counts","pi_hi",2.17412729774134,2.17412729849076,1e-06,TRUE
+"Cardiovascular death RR_counts","tau2",0.0208720071148266,0.0208720071381054,1e-07,TRUE
+"Cardiovascular death RR_counts","fe",0.958557004671049,0.958557004671049,1e-06,TRUE
+"Cardiovascular death RR_counts","fe_lo",0.8719560776799,0.8719560776799,1e-06,TRUE
+"Cardiovascular death RR_counts","fe_hi",1.05375896186051,1.05375896186051,1e-06,TRUE
+"Cardiovascular death RR_counts","Q",6.88780421814042,6.88780421814043,1e-06,TRUE
+"Cardiovascular death RR_counts","I2",56.4447550338482,56.4447550338482,1e-05,TRUE
+"Cardiovascular death RR_counts","trials",NA,NA,0,TRUE
+"Myocardial infarction HR","k",5,5,1e-06,TRUE
+"Myocardial infarction HR","est",0.955346972197336,0.955346972203921,1e-06,TRUE
+"Myocardial infarction HR","lo",0.793151228786651,0.793151228784244,1e-06,TRUE
+"Myocardial infarction HR","hi",1.15071099200443,1.15071099202378,1e-06,TRUE
+"Myocardial infarction HR","pi_lo",0.630259419479413,0.630259419382357,1e-06,TRUE
+"Myocardial infarction HR","pi_hi",1.44811455264006,1.44811455288303,1e-06,TRUE
+"Myocardial infarction HR","tau2",0.0125913965465077,0.0125913965592492,1e-07,TRUE
+"Myocardial infarction HR","fe",0.936171679936824,0.936171679936824,1e-06,TRUE
+"Myocardial infarction HR","fe_lo",0.875705443744994,0.875705443744994,1e-06,TRUE
+"Myocardial infarction HR","fe_hi",1.00081302517396,1.00081302517396,1e-06,TRUE
+"Myocardial infarction HR","Q",11.2511229994219,11.2511229994219,1e-06,TRUE
+"Myocardial infarction HR","I2",64.4479933229286,64.4479933229286,1e-05,TRUE
+"Myocardial infarction HR","trials",NA,NA,0,TRUE
+"Myocardial infarction RR_counts","k",5,5,1e-06,TRUE
+"Myocardial infarction RR_counts","est",0.95373652849908,0.95373652850648,1e-06,TRUE
+"Myocardial infarction RR_counts","lo",0.797322435881937,0.797322435879866,1e-06,TRUE
+"Myocardial infarction RR_counts","hi",1.14083503092112,1.14083503094179,1e-06,TRUE
+"Myocardial infarction RR_counts","pi_lo",0.641590722564326,0.641590722466623,1e-06,TRUE
+"Myocardial infarction RR_counts","pi_hi",1.41774706803414,1.41774706827203,1e-06,TRUE
+"Myocardial infarction RR_counts","tau2",0.0113551862932235,0.0113551863052766,1e-07,TRUE
+"Myocardial infarction RR_counts","fe",0.934438228507337,0.934438228507336,1e-06,TRUE
+"Myocardial infarction RR_counts","fe_lo",0.875328518278745,0.875328518278745,1e-06,TRUE
+"Myocardial infarction RR_counts","fe_hi",0.997539534771413,0.997539534771412,1e-06,TRUE
+"Myocardial infarction RR_counts","Q",10.9371490024613,10.9371490024614,1e-06,TRUE
+"Myocardial infarction RR_counts","I2",63.4273977697494,63.4273977697495,1e-05,TRUE
+"Myocardial infarction RR_counts","trials",NA,NA,0,TRUE
+"Ischaemic stroke HR","k",4,4,1e-06,TRUE
+"Ischaemic stroke HR","est",1.02337960335693,1.02337960335693,1e-06,TRUE
+"Ischaemic stroke HR","lo",0.880395930319574,0.880395930319597,1e-06,TRUE
+"Ischaemic stroke HR","hi",1.18958502248736,1.18958502248733,1e-06,TRUE
+"Ischaemic stroke HR","pi_lo",0.834972273922642,0.834972273920537,1e-06,TRUE
+"Ischaemic stroke HR","pi_hi",1.25430010705245,1.25430010705561,1e-06,TRUE
+"Ischaemic stroke HR","tau2",0,0,1e-07,TRUE
+"Ischaemic stroke HR","fe",1.02337960335693,1.02337960335693,1e-06,TRUE
+"Ischaemic stroke HR","fe_lo",0.915509105497648,0.915509105497648,1e-06,TRUE
+"Ischaemic stroke HR","fe_hi",1.14396001774085,1.14396001774085,1e-06,TRUE
+"Ischaemic stroke HR","Q",2.07719318152337,2.07719318152336,1e-06,TRUE
+"Ischaemic stroke HR","I2",0,0,1e-05,TRUE
+"Ischaemic stroke HR","trials",NA,NA,0,TRUE
+"Ischaemic stroke RR_counts","k",4,4,1e-06,TRUE
+"Ischaemic stroke RR_counts","est",1.02021234935884,1.02021234935884,1e-06,TRUE
+"Ischaemic stroke RR_counts","lo",0.882706599893503,0.882706599893526,1e-06,TRUE
+"Ischaemic stroke RR_counts","hi",1.17913838857653,1.1791383885765,1e-06,TRUE
+"Ischaemic stroke RR_counts","pi_lo",0.838851227608086,0.838851227606052,1e-06,TRUE
+"Ischaemic stroke RR_counts","pi_hi",1.24078406698186,1.24078406698487,1e-06,TRUE
+"Ischaemic stroke RR_counts","tau2",0,0,1e-07,TRUE
+"Ischaemic stroke RR_counts","fe",1.02021234935884,1.02021234935884,1e-06,TRUE
+"Ischaemic stroke RR_counts","fe_lo",0.914794065061798,0.914794065061798,1e-06,TRUE
+"Ischaemic stroke RR_counts","fe_hi",1.137778738993,1.137778738993,1e-06,TRUE
+"Ischaemic stroke RR_counts","Q",2.00486033897869,2.00486033897869,1e-06,TRUE
+"Ischaemic stroke RR_counts","I2",0,0,1e-05,TRUE
+"Ischaemic stroke RR_counts","trials",NA,NA,0,TRUE
+"Coronary revascularisation HR","k",5,5,1e-06,TRUE
+"Coronary revascularisation HR","est",1.03080166333981,1.03080166333871,1e-06,TRUE
+"Coronary revascularisation HR","lo",0.880810467060921,0.880810467059855,1e-06,TRUE
+"Coronary revascularisation HR","hi",1.20633451676572,1.20633451676459,1e-06,TRUE
+"Coronary revascularisation HR","pi_lo",0.689720821243806,0.689720821265878,1e-06,TRUE
+"Coronary revascularisation HR","pi_hi",1.54055385369978,1.54055385364718,1e-06,TRUE
+"Coronary revascularisation HR","tau2",0.0127330015645464,0.0127330015619219,1e-07,TRUE
+"Coronary revascularisation HR","fe",0.997819340042421,0.997819340042421,1e-06,TRUE
+"Coronary revascularisation HR","fe_lo",0.950425536317518,0.950425536317518,1e-06,TRUE
+"Coronary revascularisation HR","fe_hi",1.04757647739598,1.04757647739598,1e-06,TRUE
+"Coronary revascularisation HR","Q",20.2459092075371,20.2459092075371,1e-06,TRUE
+"Coronary revascularisation HR","I2",80.2429223652209,80.2429223652209,1e-05,TRUE
+"Coronary revascularisation HR","trials",NA,NA,0,TRUE
+"Coronary revascularisation RR_counts","k",5,5,1e-06,TRUE
+"Coronary revascularisation RR_counts","est",1.02767304916898,1.02767304916784,1e-06,TRUE
+"Coronary revascularisation RR_counts","lo",0.884000846337038,0.884000846335923,1e-06,TRUE
+"Coronary revascularisation RR_counts","hi",1.19469557112348,1.19469557112233,1e-06,TRUE
+"Coronary revascularisation RR_counts","pi_lo",0.700654236368012,0.70065423639144,1e-06,TRUE
+"Coronary revascularisation RR_counts","pi_hi",1.50732250112816,1.5073225010744,1e-06,TRUE
+"Coronary revascularisation RR_counts","tau2",0.0115444474533252,0.011544447450711,1e-07,TRUE
+"Coronary revascularisation RR_counts","fe",0.998846520850676,0.998846520850676,1e-06,TRUE
+"Coronary revascularisation RR_counts","fe_lo",0.951920059445081,0.951920059445081,1e-06,TRUE
+"Coronary revascularisation RR_counts","fe_hi",1.04808629917632,1.04808629917632,1e-06,TRUE
+"Coronary revascularisation RR_counts","Q",19.2157361228268,19.2157361228269,1e-06,TRUE
+"Coronary revascularisation RR_counts","I2",79.183727469861,79.183727469861,1e-05,TRUE
+"Coronary revascularisation RR_counts","trials",NA,NA,0,TRUE
+"Hospitalisation for unstable angina HR","k",3,3,1e-06,TRUE
+"Hospitalisation for unstable angina HR","est",1.11547870531371,1.11547870531458,1e-06,TRUE
+"Hospitalisation for unstable angina HR","lo",0.680973810592516,0.68097381058895,1e-06,TRUE
+"Hospitalisation for unstable angina HR","hi",1.82722554473232,1.82722554474475,1e-06,TRUE
+"Hospitalisation for unstable angina HR","pi_lo",0.0893461259008004,0.0893461259097729,1e-06,TRUE
+"Hospitalisation for unstable angina HR","pi_hi",13.9266557946774,13.9266557933006,1e-06,TRUE
+"Hospitalisation for unstable angina HR","tau2",0.02631924445628,0.0263192444547684,1e-07,TRUE
+"Hospitalisation for unstable angina HR","fe",1.16065479549638,1.16065479549638,1e-06,TRUE
+"Hospitalisation for unstable angina HR","fe_lo",1.02274076800095,1.02274076800095,1e-06,TRUE
+"Hospitalisation for unstable angina HR","fe_hi",1.31716618370637,1.31716618370637,1e-06,TRUE
+"Hospitalisation for unstable angina HR","Q",5.99758097788792,5.99758097788792,1e-06,TRUE
+"Hospitalisation for unstable angina HR","I2",66.6532222345365,66.6532222345365,1e-05,TRUE
+"Hospitalisation for unstable angina HR","trials",NA,NA,0,TRUE
+"Hospitalisation for unstable angina RR_counts","k",3,3,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","est",1.11735655190167,1.11735655190205,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","lo",0.689934495335884,0.689934495332039,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","hi",1.80957130353335,1.80957130354467,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","pi_lo",0.0970474576641678,0.0970474576709495,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","pi_hi",12.8646921220539,12.8646921211637,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","tau2",0.0244270213446207,0.0244270213440174,1e-07,TRUE
+"Hospitalisation for unstable angina RR_counts","fe",1.16080994597164,1.16080994597164,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","fe_lo",1.02295703863003,1.02295703863003,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","fe_hi",1.3172398055653,1.3172398055653,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","Q",5.68992743489447,5.68992743489447,1e-06,TRUE
+"Hospitalisation for unstable angina RR_counts","I2",64.8501668451051,64.8501668451051,1e-05,TRUE
+"Hospitalisation for unstable angina RR_counts","trials",NA,NA,0,TRUE
+"New-onset diabetes HR","k",1,1,1e-06,TRUE
+"New-onset diabetes HR","est",0.89,0.89,1e-06,TRUE
+"New-onset diabetes HR","lo",0.791049303141087,0.791049303141087,1e-06,TRUE
+"New-onset diabetes HR","hi",1.00132823182416,1.00132823182416,1e-06,TRUE
+"New-onset diabetes HR","pi_lo",NA,NA,1e-06,TRUE
+"New-onset diabetes HR","pi_hi",NA,NA,1e-06,TRUE
+"New-onset diabetes HR","tau2",NA,NA,1e-07,TRUE
+"New-onset diabetes HR","fe",0.89,0.89,1e-06,TRUE
+"New-onset diabetes HR","fe_lo",0.791049303141087,0.791049303141087,1e-06,TRUE
+"New-onset diabetes HR","fe_hi",1.00132823182416,1.00132823182416,1e-06,TRUE
+"New-onset diabetes HR","Q",NA,NA,1e-06,TRUE
+"New-onset diabetes HR","I2",NA,NA,1e-05,TRUE
+"New-onset diabetes HR","trials",NA,NA,0,TRUE
+"New-onset diabetes RR_counts","k",1,1,1e-06,TRUE
+"New-onset diabetes RR_counts","est",0.811680938230188,0.811680938230188,1e-06,TRUE
+"New-onset diabetes RR_counts","lo",0.642258325883975,0.642258325883975,1e-06,TRUE
+"New-onset diabetes RR_counts","hi",1.02579588139937,1.02579588139937,1e-06,TRUE
+"New-onset diabetes RR_counts","pi_lo",NA,NA,1e-06,TRUE
+"New-onset diabetes RR_counts","pi_hi",NA,NA,1e-06,TRUE
+"New-onset diabetes RR_counts","tau2",NA,NA,1e-07,TRUE
+"New-onset diabetes RR_counts","fe",0.811680938230188,0.811680938230188,1e-06,TRUE
+"New-onset diabetes RR_counts","fe_lo",0.642258325883975,0.642258325883975,1e-06,TRUE
+"New-onset diabetes RR_counts","fe_hi",1.02579588139937,1.02579588139937,1e-06,TRUE
+"New-onset diabetes RR_counts","Q",NA,NA,1e-06,TRUE
+"New-onset diabetes RR_counts","I2",NA,NA,1e-05,TRUE
+"New-onset diabetes RR_counts","trials",NA,NA,0,TRUE
+"Change in systolic blood pressure MD","k",2,2,1e-06,TRUE
+"Change in systolic blood pressure MD","est",2.85415699725266,2.85415699725266,1e-06,TRUE
+"Change in systolic blood pressure MD","lo",-18.1110142810353,-18.1110142806107,1e-06,TRUE
+"Change in systolic blood pressure MD","hi",23.8193282755407,23.819328275116,1e-06,TRUE
+"Change in systolic blood pressure MD","pi_lo",NA,NA,1e-06,TRUE
+"Change in systolic blood pressure MD","pi_hi",NA,NA,1e-06,TRUE
+"Change in systolic blood pressure MD","tau2",5.39059792576029,5.39059792576028,1e-07,TRUE
+"Change in systolic blood pressure MD","fe",3.26606593787176,3.26606593787176,1e-06,TRUE
+"Change in systolic blood pressure MD","fe_lo",2.95326003228038,2.95326003228037,1e-06,TRUE
+"Change in systolic blood pressure MD","fe_hi",3.57887184346315,3.57887184346315,1e-06,TRUE
+"Change in systolic blood pressure MD","Q",100.088095465028,100.088095465028,1e-06,TRUE
+"Change in systolic blood pressure MD","I2",99.0008801792523,99.0008801792523,1e-05,TRUE
+"Change in systolic blood pressure MD","trials",NA,NA,0,TRUE
+"Serious infection HR","k",1,1,1e-06,TRUE
+"Serious infection HR","est",1.01,1.01,1e-06,TRUE
+"Serious infection HR","lo",0.937933508333638,0.937933508333638,1e-06,TRUE
+"Serious infection HR","hi",1.08760374902518,1.08760374902518,1e-06,TRUE
+"Serious infection HR","pi_lo",NA,NA,1e-06,TRUE
+"Serious infection HR","pi_hi",NA,NA,1e-06,TRUE
+"Serious infection HR","tau2",NA,NA,1e-07,TRUE
+"Serious infection HR","fe",1.01,1.01,1e-06,TRUE
+"Serious infection HR","fe_lo",0.937933508333638,0.937933508333638,1e-06,TRUE
+"Serious infection HR","fe_hi",1.08760374902518,1.08760374902518,1e-06,TRUE
+"Serious infection HR","Q",NA,NA,1e-06,TRUE
+"Serious infection HR","I2",NA,NA,1e-05,TRUE
+"Serious infection HR","trials",NA,NA,0,TRUE
+"Serious infection RR_counts","k",4,4,1e-06,TRUE
+"Serious infection RR_counts","est",1.0044639787538,1.0044639787538,1e-06,TRUE
+"Serious infection RR_counts","lo",0.965401783872364,0.965401783872371,1e-06,TRUE
+"Serious infection RR_counts","hi",1.0451067125305,1.04510671253049,1e-06,TRUE
+"Serious infection RR_counts","pi_lo",0.952016618059848,0.952016618059215,1e-06,TRUE
+"Serious infection RR_counts","pi_hi",1.05980070670415,1.05980070670486,1e-06,TRUE
+"Serious infection RR_counts","tau2",0,0,1e-07,TRUE
+"Serious infection RR_counts","fe",1.0044639787538,1.0044639787538,1e-06,TRUE
+"Serious infection RR_counts","fe_lo",0.949457405377246,0.949457405377246,1e-06,TRUE
+"Serious infection RR_counts","fe_hi",1.06265734397326,1.06265734397326,1e-06,TRUE
+"Serious infection RR_counts","Q",0.564422875048538,0.56442287504854,1e-06,TRUE
+"Serious infection RR_counts","I2",0,0,1e-05,TRUE
+"Serious infection RR_counts","trials",NA,NA,0,TRUE
+"Cancer HR","k",1,1,1e-06,TRUE
+"Cancer HR","est",1.02,1.02,1e-06,TRUE
+"Cancer HR","lo",0.933641519260196,0.933641519260196,1e-06,TRUE
+"Cancer HR","hi",1.11434632943959,1.11434632943959,1e-06,TRUE
+"Cancer HR","pi_lo",NA,NA,1e-06,TRUE
+"Cancer HR","pi_hi",NA,NA,1e-06,TRUE
+"Cancer HR","tau2",NA,NA,1e-07,TRUE
+"Cancer HR","fe",1.02,1.02,1e-06,TRUE
+"Cancer HR","fe_lo",0.933641519260196,0.933641519260196,1e-06,TRUE
+"Cancer HR","fe_hi",1.11434632943959,1.11434632943959,1e-06,TRUE
+"Cancer HR","Q",NA,NA,1e-06,TRUE
+"Cancer HR","I2",NA,NA,1e-05,TRUE
+"Cancer HR","trials",NA,NA,0,TRUE
+"Cancer RR_counts","k",3,3,1e-06,TRUE
+"Cancer RR_counts","est",0.995353581035453,0.995353581035453,1e-06,TRUE
+"Cancer RR_counts","lo",0.89574123400518,0.89574123400401,1e-06,TRUE
+"Cancer RR_counts","hi",1.10604347959979,1.10604347960124,1e-06,TRUE
+"Cancer RR_counts","pi_lo",0.729021395954418,0.729021395959018,1e-06,TRUE
+"Cancer RR_counts","pi_hi",1.35898446434903,1.35898446434046,1e-06,TRUE
+"Cancer RR_counts","tau2",0,0,1e-07,TRUE
+"Cancer RR_counts","fe",0.995353581035453,0.995353581035453,1e-06,TRUE
+"Cancer RR_counts","fe_lo",0.925647348899615,0.925647348899615,1e-06,TRUE
+"Cancer RR_counts","fe_hi",1.07030906798129,1.07030906798129,1e-06,TRUE
+"Cancer RR_counts","Q",0.875362850667097,0.875362850667093,1e-06,TRUE
+"Cancer RR_counts","I2",0,0,1e-05,TRUE
+"Cancer RR_counts","trials",NA,NA,0,TRUE
+"Non-cardiovascular death HR","k",1,1,1e-06,TRUE
+"Non-cardiovascular death HR","est",1.02,1.02,1e-06,TRUE
+"Non-cardiovascular death HR","lo",0.911314839581857,0.911314839581857,1e-06,TRUE
+"Non-cardiovascular death HR","hi",1.14164716167397,1.14164716167397,1e-06,TRUE
+"Non-cardiovascular death HR","pi_lo",NA,NA,1e-06,TRUE
+"Non-cardiovascular death HR","pi_hi",NA,NA,1e-06,TRUE
+"Non-cardiovascular death HR","tau2",NA,NA,1e-07,TRUE
+"Non-cardiovascular death HR","fe",1.02,1.02,1e-06,TRUE
+"Non-cardiovascular death HR","fe_lo",0.911314839581857,0.911314839581857,1e-06,TRUE
+"Non-cardiovascular death HR","fe_hi",1.14164716167397,1.14164716167397,1e-06,TRUE
+"Non-cardiovascular death HR","Q",NA,NA,1e-06,TRUE
+"Non-cardiovascular death HR","I2",NA,NA,1e-05,TRUE
+"Non-cardiovascular death HR","trials",NA,NA,0,TRUE
+"Non-cardiovascular death RR_counts","k",2,2,1e-06,TRUE
+"Non-cardiovascular death RR_counts","est",1.35370859608368,1.35370859608368,1e-06,TRUE
+"Non-cardiovascular death RR_counts","lo",0.0196100391934126,0.0196100391950947,1e-06,TRUE
+"Non-cardiovascular death RR_counts","hi",93.4484090029979,93.4484089949822,1e-06,TRUE
+"Non-cardiovascular death RR_counts","pi_lo",NA,NA,1e-06,TRUE
+"Non-cardiovascular death RR_counts","pi_hi",NA,NA,1e-06,TRUE
+"Non-cardiovascular death RR_counts","tau2",0.188769659409975,0.188769659409976,1e-07,TRUE
+"Non-cardiovascular death RR_counts","fe",1.04735553462844,1.04735553462844,1e-06,TRUE
+"Non-cardiovascular death RR_counts","fe_lo",0.939264735970536,0.939264735970536,1e-06,TRUE
+"Non-cardiovascular death RR_counts","fe_hi",1.16788544688985,1.16788544688985,1e-06,TRUE
+"Non-cardiovascular death RR_counts","Q",5.84295918248756,5.84295918248757,1e-06,TRUE
+"Non-cardiovascular death RR_counts","I2",82.8853844641395,82.8853844641396,1e-05,TRUE
+"Non-cardiovascular death RR_counts","trials",NA,NA,0,TRUE
+"Hepatic adverse events HR","k",1,1,1e-06,TRUE
+"Hepatic adverse events HR","est",0.91,0.91,1e-06,TRUE
+"Hepatic adverse events HR","lo",0.759862372859766,0.759862372859766,1e-06,TRUE
+"Hepatic adverse events HR","hi",1.08980261370677,1.08980261370677,1e-06,TRUE
+"Hepatic adverse events HR","pi_lo",NA,NA,1e-06,TRUE
+"Hepatic adverse events HR","pi_hi",NA,NA,1e-06,TRUE
+"Hepatic adverse events HR","tau2",NA,NA,1e-07,TRUE
+"Hepatic adverse events HR","fe",0.91,0.91,1e-06,TRUE
+"Hepatic adverse events HR","fe_lo",0.759862372859766,0.759862372859766,1e-06,TRUE
+"Hepatic adverse events HR","fe_hi",1.08980261370677,1.08980261370677,1e-06,TRUE
+"Hepatic adverse events HR","Q",NA,NA,1e-06,TRUE
+"Hepatic adverse events HR","I2",NA,NA,1e-05,TRUE
+"Hepatic adverse events HR","trials",NA,NA,0,TRUE
+"Hepatic adverse events RR_counts","k",2,2,1e-06,TRUE
+"Hepatic adverse events RR_counts","est",0.917778759481875,0.917778759481874,1e-06,TRUE
+"Hepatic adverse events RR_counts","lo",0.751758612103009,0.751758612106046,1e-06,TRUE
+"Hepatic adverse events RR_counts","hi",1.12046318830954,1.12046318830501,1e-06,TRUE
+"Hepatic adverse events RR_counts","pi_lo",NA,NA,1e-06,TRUE
+"Hepatic adverse events RR_counts","pi_hi",NA,NA,1e-06,TRUE
+"Hepatic adverse events RR_counts","tau2",0,0,1e-07,TRUE
+"Hepatic adverse events RR_counts","fe",0.917778759481875,0.917778759481874,1e-06,TRUE
+"Hepatic adverse events RR_counts","fe_lo",0.775713328611687,0.775713328611686,1e-06,TRUE
+"Hepatic adverse events RR_counts","fe_hi",1.08586228995653,1.08586228995653,1e-06,TRUE
+"Hepatic adverse events RR_counts","Q",0.0334976919284715,0.033497691928472,1e-06,TRUE
+"Hepatic adverse events RR_counts","I2",0,0,1e-05,TRUE
+"Hepatic adverse events RR_counts","trials",NA,NA,0,TRUE
+"Renal adverse events HR","k",1,1,1e-06,TRUE
+"Renal adverse events HR","est",1.04,1.04,1e-06,TRUE
+"Renal adverse events HR","lo",0.909453617483015,0.909453617483015,1e-06,TRUE
+"Renal adverse events HR","hi",1.18928549978548,1.18928549978548,1e-06,TRUE
+"Renal adverse events HR","pi_lo",NA,NA,1e-06,TRUE
+"Renal adverse events HR","pi_hi",NA,NA,1e-06,TRUE
+"Renal adverse events HR","tau2",NA,NA,1e-07,TRUE
+"Renal adverse events HR","fe",1.04,1.04,1e-06,TRUE
+"Renal adverse events HR","fe_lo",0.909453617483015,0.909453617483014,1e-06,TRUE
+"Renal adverse events HR","fe_hi",1.18928549978548,1.18928549978548,1e-06,TRUE
+"Renal adverse events HR","Q",NA,NA,1e-06,TRUE
+"Renal adverse events HR","I2",NA,NA,1e-05,TRUE
+"Renal adverse events HR","trials",NA,NA,0,TRUE
+"Renal adverse events RR_counts","k",2,2,1e-06,TRUE
+"Renal adverse events RR_counts","est",1.04635050650921,1.04635050650921,1e-06,TRUE
+"Renal adverse events RR_counts","lo",0.925533422669562,0.925533422671864,1e-06,TRUE
+"Renal adverse events RR_counts","hi",1.18293878498104,1.1829387849781,1e-06,TRUE
+"Renal adverse events RR_counts","pi_lo",NA,NA,1e-06,TRUE
+"Renal adverse events RR_counts","pi_hi",NA,NA,1e-06,TRUE
+"Renal adverse events RR_counts","tau2",0,0,1e-07,TRUE
+"Renal adverse events RR_counts","fe",1.04635050650921,1.04635050650921,1e-06,TRUE
+"Renal adverse events RR_counts","fe_lo",0.921243983036647,0.921243983036647,1e-06,TRUE
+"Renal adverse events RR_counts","fe_hi",1.18844671187234,1.18844671187234,1e-06,TRUE
+"Renal adverse events RR_counts","Q",0.0220894983302179,0.0220894983302171,1e-06,TRUE
+"Renal adverse events RR_counts","I2",0,0,1e-05,TRUE
+"Renal adverse events RR_counts","trials",NA,NA,0,TRUE
+"Discontinuation due to adverse events RR_counts","k",3,3,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","est",1.28986496389351,1.28986496389351,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","lo",0.753192124459088,0.753192124454067,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","hi",2.2089339108197,2.20893391083442,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","pi_lo",0.0595244068851647,0.0595244068888728,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","pi_hi",27.9507467968516,27.9507467951104,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","tau2",0.0429690954076292,0.0429690954076299,1e-07,TRUE
+"Discontinuation due to adverse events RR_counts","fe",1.31112084130181,1.31112084130181,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","fe_lo",1.22184188327536,1.22184188327536,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","fe_hi",1.40692333764806,1.40692333764806,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","Q",23.9742762828589,23.9742762828589,1e-06,TRUE
+"Discontinuation due to adverse events RR_counts","I2",91.65772523682,91.65772523682,1e-05,TRUE
+"Discontinuation due to adverse events RR_counts","trials",NA,NA,0,TRUE

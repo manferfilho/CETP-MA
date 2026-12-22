@@ -1,0 +1,6 @@
+trial,timepoint_months,statistic,baseline_cetp,baseline_control,change_cetp,change_control,achieved_cetp,achieved_control,printed_relative_diff_pct,unit,source
+ILLUMINATE,12,BASELINE_PLUS_MEAN_CHANGE,48.6,48.5,34.2,0.5,NR,NR,NR,mg/dL,ILLUMINATE_17984165_primary.pdf Table 1 (baseline) and Table 2 p.2114 (change at 12 months)
+dal-OUTCOMES,12,ACHIEVED_MEAN_DIGITISED,NR,NR,NR,NR,57.43,44.48,NR,mg/dL,dal-OUTCOMES_23126252_primary.pdf Figure 1 Panel A p.2094 (read from the figure; month 0 42.29 and 42.45 vs Table 1 42.2 and 42.5)
+dal-GenE,6,BASELINE_PLUS_LSMEAN_CHANGE,43.5,43.3,11.0,1.4,NR,NR,NR,mg/dL,dal-GenE_35856777_primary.pdf Table 1 (baseline) and supplement Supplementary Table 7 pdf p.16 (change at 6 months)
+ACCELERATE,3,ACHIEVED_MEAN,NR,NR,NR,NR,104.1,45.6,NR,mg/dL,ACCELERATE_28514624_primary.pdf Figure 1 Panel A p.1938
+REVEAL,23.5,ACHIEVED_MEAN,NR,NR,NR,NR,85,42,104,mg/dL,REVEAL_28847206_primary.pdf Table 2 p.1222 (printed relative difference)

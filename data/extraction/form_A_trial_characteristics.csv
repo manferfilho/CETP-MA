@@ -1,0 +1,82 @@
+trial,form,item,field,status,value,extraction_1_status,extraction_1_value,extraction_2_status,extraction_2_value,extractions_identical,source_document,pdf_page,printed_page,table_or_figure,row_label_as_printed,column_header_as_printed
+ILLUMINATE,A,TRIAL,background_statin,VALUE,atorvastatin,VALUE,atorvastatin,VALUE,atorvastatin,TRUE,ILLUMINATE_17984165_primary.pdf,2,2110,"text, Methods, Study Design",,
+ILLUMINATE,A,TRIAL,dose,VALUE,60 mg,VALUE,60 mg,VALUE,60 mg,TRUE,ILLUMINATE_17984165_primary.pdf,2,2110,"text, Methods, Study Design",,
+ILLUMINATE,A,TRIAL,drug,VALUE,torcetrapib,VALUE,torcetrapib,VALUE,torcetrapib,TRUE,ILLUMINATE_17984165_primary.pdf,1,2109,"text, Abstract, Methods",,
+ILLUMINATE,A,TRIAL,early_termination_YN,VALUE,Y,VALUE,Y,VALUE,Y,TRUE,ILLUMINATE_17984165_primary.pdf,1,2109,"text, Abstract, Background",,
+ILLUMINATE,A,TRIAL,median_followup,VALUE,550,VALUE,550,VALUE,550,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,A,TRIAL,median_followup.unit,VALUE,days,VALUE,days,VALUE,days,TRUE,ILLUMINATE_17984165_primary.pdf,8,2116,"text, Results, Patients",,
+ILLUMINATE,A,TRIAL,n_cetp,VALUE,7533,VALUE,7533,VALUE,7533,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,Variable,Torcetrapib plus Atorvastatin (N = 7533)
+ILLUMINATE,A,TRIAL,n_control,VALUE,7534,VALUE,7534,VALUE,7534,TRUE,ILLUMINATE_17984165_primary.pdf,4,2112,Table 1,Variable,Atorvastatin Only (N = 7534)
+ILLUMINATE,A,TRIAL,primary_endpoint_definition,VALUE,"[condensed] Time to first major cardiovascular event: CHD death, nonfatal MI (not procedure related), stroke, or hospitalization for unstable angina",VALUE,[text not reproduced],VALUE,[text not reproduced],FALSE,ILLUMINATE_17984165_primary.pdf,9,2117,Table 3,,
+dal-GenE,A,TRIAL,background_statin,VALUE,98.4,VALUE,98.4,VALUE,98.4,TRUE,dal-GenE_35856777_primary.pdf,5,3951,Table 1,"Statin use, n (%)",Dalcetrapib (N = 3071)
+dal-GenE,A,TRIAL,dose,VALUE,600,VALUE,600,VALUE,600 mg once daily,FALSE,dal-GenE_35856777_primary.pdf,3,3949,"text, Methods, Trial design",,
+dal-GenE,A,TRIAL,drug,VALUE,dalcetrapib,VALUE,dalcetrapib,VALUE,dalcetrapib,TRUE,dal-GenE_35856777_primary.pdf,1,3947,"text, Abstract",,
+dal-GenE,A,TRIAL,early_termination_YN,VALUE,N,VALUE,N,VALUE,N,TRUE,dal-GenE_35856777_primary.pdf,5,3951,"text, Results, Patients",,
+dal-GenE,A,TRIAL,median_followup,VALUE,39.9,VALUE,39.9,VALUE,39.9,TRUE,dal-GenE_35856777_primary.pdf,1,3947,"text, Abstract",,
+dal-GenE,A,TRIAL,median_followup.unit,VALUE,months,VALUE,months,VALUE,months,TRUE,dal-GenE_35856777_primary.pdf,1,3947,"text, Abstract",,
+dal-GenE,A,TRIAL,n_cetp,VALUE,3071,VALUE,3071,VALUE,3071,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,(N = 3071),Dalcetrapib (N = 3071)
+dal-GenE,A,TRIAL,n_control,VALUE,3076,VALUE,3076,VALUE,3076,TRUE,dal-GenE_35856777_primary.pdf,7,3953,Table 2,(N = 3071),Placebo (N = 3076)
+dal-GenE,A,TRIAL,primary_endpoint_definition,VALUE,"[condensed] Time to first event of: cardiovascular death, resuscitated cardiac arrest, nonfatal MI, or nonfatal stroke",VALUE,"[condensed] Time to first event of: cardiovascular death, resuscitated cardiac arrest, nonfatal MI, or nonfatal stroke",VALUE,[text not reproduced],FALSE,dal-GenE_35856777_primary.pdf,1,3947,"text, Abstract",,
+REVEAL,A,TRIAL,background_statin,VALUE,atorvastatin,VALUE,atorvastatin,VALUE,atorvastatin,TRUE,REVEAL_28847206_primary.pdf,1,1217,"text, Abstract",,
+REVEAL,A,TRIAL,dose,VALUE,100 mg once daily,VALUE,100 mg once daily,VALUE,100 mg once daily,TRUE,REVEAL_28847206_primary.pdf,2,1218,"text, Introduction",,
+REVEAL,A,TRIAL,drug,VALUE,anacetrapib,VALUE,anacetrapib,VALUE,anacetrapib,TRUE,REVEAL_28847206_primary.pdf,2,1218,"text, Introduction",,
+REVEAL,A,TRIAL,early_termination_YN,VALUE,N,VALUE,N,VALUE,N,TRUE,REVEAL_28847206_supplement1.pdf,29,28,"text, Supplementary Methods, Interim analyses: role of the Data Monitoring Committee",,
+REVEAL,A,TRIAL,median_followup,VALUE,4.1,VALUE,4.1,VALUE,4.1,TRUE,REVEAL_28847206_primary.pdf,1,1217,"text, Abstract",,
+REVEAL,A,TRIAL,median_followup.unit,VALUE,years,VALUE,years,VALUE,years,TRUE,REVEAL_28847206_primary.pdf,1,1217,"text, Abstract",,
+REVEAL,A,TRIAL,n_cetp,VALUE,15225,VALUE,15225,VALUE,15225,TRUE,REVEAL_28847206_primary.pdf,4,1220,Table 1,Characteristic,"Anacetrapib (N = 15,225)"
+REVEAL,A,TRIAL,n_control,VALUE,15224,VALUE,15224,VALUE,15224,TRUE,REVEAL_28847206_primary.pdf,1,1217,"text, Abstract",,
+REVEAL,A,TRIAL,primary_endpoint_definition,VALUE,"first major coronary event, a composite of coronary death, myocardial infarction, or coronary revascularization",VALUE,"first major coronary event, a composite of coronary death, myocardial infarction, or coronary revascularization",VALUE,"first major coronary event, a composite of coronary death, myocardial infarction, or coronary revascularization",TRUE,REVEAL_28847206_primary.pdf,1,1217,"text, Abstract",,
+BROADWAY,A,TRIAL,background_statin,VALUE,"[condensed] Maximally tolerated statin, with or without ezetimibe, bempedoic acid, or a PCSK9 inhibitor",VALUE,"[condensed] Maximally tolerated statin, with or without ezetimibe, bempedoic acid, or a PCSK9 inhibitor",VALUE,[text not reproduced],FALSE,BROADWAY_40337982_primary.pdf,2,52,"text, Methods, Trial Design and Patients",,
+BROADWAY,A,TRIAL,dose,VALUE,10 mg once daily,VALUE,10 mg once daily,VALUE,10 mg once daily,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Trial Design and Patients",,
+BROADWAY,A,TRIAL,drug,VALUE,obicetrapib,VALUE,obicetrapib,VALUE,obicetrapib,TRUE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, Trial Design and Patients",,
+BROADWAY,A,TRIAL,early_termination_YN,VALUE,N,VALUE,N,VALUE,N,TRUE,BROADWAY_40337982_primary.pdf,10,60,"text, Discussion",,
+BROADWAY,A,TRIAL,median_followup,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,4,54,"text, Results, Patients",,
+BROADWAY,A,TRIAL,median_followup.unit,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,4,54,"text, Results, Patients",,
+BROADWAY,A,TRIAL,n_cetp,VALUE,1686,VALUE,1686,VALUE,1686,TRUE,BROADWAY_40337982_primary.pdf,5,55,Table 1,Characteristic,Obicetrapib (N = 1686)
+BROADWAY,A,TRIAL,n_control,VALUE,844,VALUE,844,VALUE,844,TRUE,BROADWAY_40337982_primary.pdf,5,55,Table 1,Characteristic,Placebo (N = 844)
+BROADWAY,A,TRIAL,primary_endpoint_definition,VALUE,"[condensed] Percent change in LDL cholesterol from baseline to day 84, obicetrapib vs placebo",VALUE,"[condensed] Percent change in LDL cholesterol from baseline to day 84, obicetrapib vs placebo",VALUE,[text not reproduced],FALSE,BROADWAY_40337982_primary.pdf,3,53,"text, Methods, End Points",,
+ACCELERATE,A,TRIAL,background_statin,VALUE,More than 96% of the patients were receiving statin therapy at the time of randomization,VALUE,More than 96% of the patients were receiving statin therapy at the time of randomization,VALUE,More than 96% of the patients were receiving statin therapy at the time of randomization,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Randomization, Characteristics of the Patients, and Follow-up",,
+ACCELERATE,A,TRIAL,dose,VALUE,130 mg orally daily,VALUE,130 mg,VALUE,130 mg orally daily,FALSE,ACCELERATE_26678626_design.pdf,4,1064,"text, Treatment regimen and follow-up",,
+ACCELERATE,A,TRIAL,drug,VALUE,evacetrapib,VALUE,evacetrapib,VALUE,evacetrapib,TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, Trial Regimen",,
+ACCELERATE,A,TRIAL,early_termination_YN,VALUE,Y,VALUE,Y,VALUE,Y,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Randomization, Characteristics of the Patients, and Follow-up",,
+ACCELERATE,A,TRIAL,median_followup,VALUE,28,VALUE,28,VALUE,28,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Randomization, Characteristics of the Patients, and Follow-up",,
+ACCELERATE,A,TRIAL,median_followup.unit,VALUE,months,VALUE,months,VALUE,months,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Randomization, Characteristics of the Patients, and Follow-up",,
+ACCELERATE,A,TRIAL,n_cetp,VALUE,6038,VALUE,6038,VALUE,6038,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Randomization, Characteristics of the Patients, and Follow-up",,
+ACCELERATE,A,TRIAL,n_control,VALUE,6054,VALUE,6054,VALUE,6054,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Randomization, Characteristics of the Patients, and Follow-up",,
+ACCELERATE,A,TRIAL,primary_endpoint_definition,VALUE,"[condensed] First event of: cardiovascular death, MI, stroke, coronary revascularization, or hospitalization for unstable angina",VALUE,"[condensed] First event of: cardiovascular death, MI, stroke, coronary revascularization, or hospitalization for unstable angina",VALUE,"[condensed] First event of: cardiovascular death, MI, stroke, coronary revascularization, or hospitalization for unstable angina",TRUE,ACCELERATE_28514624_primary.pdf,3,1935,"text, Methods, End Points",,
+dal-OUTCOMES,A,TRIAL,background_statin,VALUE,7736 (98)                   7722 (97),VALUE,7736 (98)                   7722 (97),VALUE,Statin 7736 (98) 7722 (97),FALSE,dal-OUTCOMES_23126252_primary.pdf,5,2093,Table 1 (Continued),Statin,Placebo (N = 7933) Dalcetrapib (N = 7938)
+dal-OUTCOMES,A,TRIAL,dose,VALUE,600 mg daily,VALUE,600 mg daily,VALUE,600 mg daily,TRUE,dal-OUTCOMES_23126252_primary.pdf,1,2089,"text, Abstract, Methods",,
+dal-OUTCOMES,A,TRIAL,drug,VALUE,dalcetrapib,VALUE,dalcetrapib,VALUE,dalcetrapib,TRUE,dal-OUTCOMES_23126252_primary.pdf,1,2089,"text, Abstract, Methods",,
+dal-OUTCOMES,A,TRIAL,early_termination_YN,VALUE,Y,VALUE,Y,VALUE,Y,TRUE,dal-OUTCOMES_23126252_primary.pdf,4,2092,"text, Results, Patients",,
+dal-OUTCOMES,A,TRIAL,median_followup,VALUE,31,VALUE,31,VALUE,31,TRUE,dal-OUTCOMES_23126252_primary.pdf,4,2092,"text, Results, Patients",,
+dal-OUTCOMES,A,TRIAL,median_followup.unit,VALUE,months,VALUE,months,VALUE,months,TRUE,dal-OUTCOMES_23126252_primary.pdf,4,2092,"text, Results, Patients",,
+dal-OUTCOMES,A,TRIAL,n_cetp,VALUE,7938,VALUE,7938,VALUE,7938,TRUE,dal-OUTCOMES_23126252_primary.pdf,4,2092,Table 1,,Dalcetrapib (N = 7938)
+dal-OUTCOMES,A,TRIAL,n_control,VALUE,7933,VALUE,7933,VALUE,7933,TRUE,dal-OUTCOMES_23126252_primary.pdf,4,2092,Table 1,,Placebo (N = 7933)
+dal-OUTCOMES,A,TRIAL,primary_endpoint_definition,VALUE,"[condensed] Composite of CHD death, a major nonfatal coronary event (MI, hospitalization for unstable angina with objective evidence of acute myocardial ischemia, or resuscitated cardiac arrest), or ischemic stroke",VALUE,"[condensed] Composite of CHD death, a major nonfatal coronary event (MI, hospitalization for unstable angina with objective evidence of acute myocardial ischemia, or resuscitated cardiac arrest), or ischemic stroke",VALUE,"[condensed] Composite of CHD death, a major nonfatal coronary event (MI, hospitalization for unstable angina with objective evidence of acute myocardial ischemia, or resuscitated cardiac arrest), or ischemic stroke",TRUE,dal-OUTCOMES_23126252_primary.pdf,3,2091,"text, Methods, Study End Points",,
+BROOKLYN,A,TRIAL,background_statin,VALUE,"statins in 87%, of which 75% were high intensity",VALUE,87% on statins,VALUE,"statins in 87%, of which 75% were high intensity",FALSE,BROOKLYN_41760952_primary.pdf,2,1053,"text, Results, Patient disposition and clinical characteristics",,
+BROOKLYN,A,TRIAL,dose,VALUE,daily oral doses of 10 mg,VALUE,10 mg,VALUE,daily oral doses of 10 mg,FALSE,BROOKLYN_41760952_primary.pdf,10,pdf p. 10,"text, Methods, Trial design and patients",,
+BROOKLYN,A,TRIAL,drug,VALUE,obicetrapib,VALUE,obicetrapib,VALUE,obicetrapib,TRUE,BROOKLYN_41760952_primary.pdf,1,1052,"text, Abstract",,
+BROOKLYN,A,TRIAL,early_termination_YN,VALUE,N,VALUE,N,VALUE,N,TRUE,BROOKLYN_41760952_primary.pdf,2,1053,"text, Results, Patient disposition and clinical characteristics",,
+BROOKLYN,A,TRIAL,median_followup,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,2,1053,"text, Results, Patient disposition and clinical characteristics",,
+BROOKLYN,A,TRIAL,median_followup.unit,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,2,1053,"text, Results, Patient disposition and clinical characteristics",,
+BROOKLYN,A,TRIAL,n_cetp,VALUE,236,VALUE,236,VALUE,236,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,Table 1,,Obicetrapib (n = 236)
+BROOKLYN,A,TRIAL,n_control,VALUE,118,VALUE,118,VALUE,118,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,Table 1,,Placebo (n = 118)
+BROOKLYN,A,TRIAL,primary_endpoint_definition,VALUE,"[condensed] Percent change in fasting LDL cholesterol from baseline to day 84, obicetrapib vs placebo",VALUE,"[condensed] Percent change in fasting LDL cholesterol from baseline to day 84, obicetrapib vs placebo",VALUE,"[condensed] Percent change in fasting LDL cholesterol from baseline to day 84, obicetrapib vs placebo",TRUE,BROOKLYN_41760952_primary.pdf,10,pdf p. 10,"text, Methods, Trial endpoints",,
+DEFINE,A,TRIAL,background_statin,VALUE,99.3% of the patients were taking statins,VALUE,while taking a statin with or without other lipid-modifying medications,VALUE,99.3% of the patients were taking statins,FALSE,DEFINE_21082868_primary.pdf,4,2409,"text, Results, Study Population",,
+DEFINE,A,TRIAL,dose,VALUE,100 mg,VALUE,100 mg,VALUE,100 mg,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Design",randomly assigned in a double-blind,STUDY DESIGN
+DEFINE,A,TRIAL,drug,VALUE,anacetrapib,VALUE,anacetrapib,VALUE,anacetrapib,TRUE,DEFINE_21082868_primary.pdf,2,2407,"text, Methods, Study Design",randomly assigned in a double-blind,STUDY DESIGN
+DEFINE,A,TRIAL,early_termination_YN,VALUE,N,VALUE,N,VALUE,N,TRUE,DEFINE_21082868_primary.pdf,4,2409,"text, Results, Study Population","As of October 26, 2010",STUDY POPULATION
+DEFINE,A,TRIAL,median_followup,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,4,2409,"text, Results, Study Population",,
+DEFINE,A,TRIAL,median_followup.unit,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,4,2409,"text, Results, Study Population",,
+DEFINE,A,TRIAL,n_cetp,VALUE,811,VALUE,811,VALUE,811,TRUE,DEFINE_21082868_primary.pdf,5,2410,Table 1,(N = 811),Anacetrapib (N = 811)
+DEFINE,A,TRIAL,n_control,VALUE,812,VALUE,812,VALUE,812,TRUE,DEFINE_21082868_primary.pdf,5,2410,Table 1,(N = 812),Placebo (N = 812)
+DEFINE,A,TRIAL,primary_endpoint_definition,VALUE,"[condensed] Percent change in LDL cholesterol from baseline to week 24, and the safety and side-effect profile of anacetrapib through week 76 (HDL cholesterol was a secondary end point)",VALUE,[text not reproduced],VALUE,"[condensed] Percent change in LDL cholesterol from baseline to week 24, and the safety and side-effect profile of anacetrapib through week 76 (HDL cholesterol was a secondary end point)",FALSE,DEFINE_21082868_primary.pdf,1,2406,"text, Abstract, Methods",,
+REALIZE,A,TRIAL,background_statin,VALUE,a stable statin dose with or without one or more alternative lipid-modifying drugs,VALUE,a stable statin dose with or without one or more alternative lipid-modifying drugs,VALUE,a stable statin dose with or without one or more alternative lipid-modifying drugs,TRUE,REALIZE_25743173_primary.pdf,2,2154,"text, Methods, Procedures",,
+REALIZE,A,TRIAL,dose,VALUE,100 mg once a day,VALUE,100 mg once a day,VALUE,100 mg once a day,TRUE,REALIZE_25743173_primary.pdf,2,2154,"text, Introduction",,
+REALIZE,A,TRIAL,drug,VALUE,anacetrapib,VALUE,anacetrapib,VALUE,anacetrapib,TRUE,REALIZE_25743173_primary.pdf,2,2154,"text, Introduction",,
+REALIZE,A,TRIAL,early_termination_YN,VALUE,N,VALUE,N,VALUE,N,TRUE,REALIZE_25743173_primary.pdf,5,2157,"text, Results",,
+REALIZE,A,TRIAL,median_followup,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,2,2154,"text, Methods",,
+REALIZE,A,TRIAL,median_followup.unit,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,2,2154,"text, Methods",,
+REALIZE,A,TRIAL,n_cetp,VALUE,204,VALUE,204,AMBIGUOUS,204,FALSE,REALIZE_25743173_primary.pdf,1,2153,"text, Summary, Findings",,
+REALIZE,A,TRIAL,n_control,VALUE,102,VALUE,102,VALUE,102,TRUE,REALIZE_25743173_primary.pdf,4,2156,"text, Results",,
+REALIZE,A,TRIAL,primary_endpoint_definition,VALUE,percentage change from baseline in LDL-C concentration (β quantiﬁcation method) at week 52,VALUE,percentage change from baseline in LDL-C concentration (β quantiﬁcation method) at week 52,VALUE,[text not reproduced],FALSE,REALIZE_25743173_primary.pdf,2,2154,"text, Methods, Outcomes",,

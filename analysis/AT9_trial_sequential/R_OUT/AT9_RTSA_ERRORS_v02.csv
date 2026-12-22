@@ -1,0 +1,3 @@
+"set","par","variant","error","cfg"
+"S2","P10_80","V1","argumento não-numérico para operador binário || argumento não-numérico para operador binário","S2|P10_80|V1"
+"S2","P10_80","V2","Non-binding futility boundaries could not be computed. Consider setting futility to 'none' or change some of the design parameters. || Non-binding futility boundaries could not be computed. Consider setting futility to 'none' or change some of the design parameters.","S2|P10_80|V2"

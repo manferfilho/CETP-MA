@@ -1,0 +1,342 @@
+---
+title: "AT16: reconstructed individual patient data for MACE, time course and RMST"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+Reconstruction of individual patient data for MACE from the published Kaplan-Meier curves of the 5 main trials (algorithm of Guyot et al., `tools/guyot_v01.R`), acceptance of each trial against its published hazard ratio and number of events, and analyses of the stacked data of the accepted trials: Cox model stratified by trial, Schoenfeld test, 12-month landmark, and restricted mean survival time. Draws the stacked Kaplan-Meier figure with the landmark and the figure of RMST by trial. Reads `inputs/AT16_KM_POINTS_v02.csv`, `inputs/AT16_NAR_v01.csv` and `inputs/AT16_TARGETS_v01.csv`; writes tables to `R_OUT/` and figures to `FIGURES/`. Guard (a) checks each input file (sha256 and hardcoded counts); guard (b) checks that no drawn text leaves the figure and re-reads the exported PNG; guard (c) compares every drawn or written value with the reproduction targets hardcoded in this file. A guard that fails stops the run and writes a diagnostic file to `RENDER_LOGS/`.
+
+```{r}
+#| label: seed
+set.seed(20260902)
+# No step is stochastic: the Guyot reconstruction, Cox, RMST, REML and drawing are deterministic. Seed declared by DP-11 (D4).
+```
+
+```{r}
+#| label: house
+root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+if (!nzchar(root)) root <- Sys.getenv("AT16_PROJECT_DIR", unset = "")
+if (!nzchar(root)) { root <- normalizePath(getwd(), winslash = "/"); while (!file.exists(file.path(root, "CETP-MA.Rproj")) && dirname(root) != root) root <- dirname(root) }
+stopifnot(file.exists(file.path(root, "CETP-MA.Rproj")))
+Sys.setenv(CETP_PROJECT_DIR = root)
+source(file.path(root, "analysis", "common", "HOUSE_FUNCTIONS_v02.R"), encoding = "UTF-8")
+stopifnot(HOUSE_VERSION == "HOUSE_FUNCTIONS_v02")
+suppressPackageStartupMessages({ library(survival); library(survRM2); library(metafor) })
+ANALYSIS <- "AT16_IPD"
+STEP_DIR <- file.path(PROJECT_DIR, "analysis", "AT16_reconstructed_data")
+stopifnot(dir.exists(STEP_DIR))
+FIG_DIR <- file.path(STEP_DIR, "FIGURES"); LOG_DIR <- file.path(STEP_DIR, "RENDER_LOGS"); ANALYSIS_DIR <- STEP_DIR   # figures, logs and session information go to the folder of this step
+OUT_DIR <- file.path(STEP_DIR, "R_OUT")
+for (d in c(FIG_DIR, LOG_DIR, OUT_DIR)) dir.create(d, showWarnings = FALSE)
+cat("survival", as.character(packageVersion("survival")), "| survRM2", as.character(packageVersion("survRM2")), "| IPDfromKM", as.character(packageVersion("IPDfromKM")),
+    "| metafor", as.character(packageVersion("metafor")), "|", R.version.string, "\n")
+source(file.path(STEP_DIR, "tools", "guyot_v01.R"))
+zc <- qnorm(0.975)
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)
+EN <- "–"; MINUS <- "−"
+fmt2 <- function(x) gsub("-", MINUS, sprintf("%.2f", x), fixed = TRUE)
+```
+
+## Inputs and guard (a)
+
+```{r}
+#| label: data
+F <- c(points = "inputs/AT16_KM_POINTS_v02.csv", nar = "inputs/AT16_NAR_v01.csv", targets = "inputs/AT16_TARGETS_v01.csv", algo = "tools/guyot_v01.R")
+SHAS <- c(points = "c4e4a2f6705fbce405bf215ebe68495d92571ffa247f9801bbbc146c5767f0d0", nar = "bf10ca796e101d2b9d0fb97b19223d38a744142d7de368b812abf892c7662fa3", targets = "3df064293989c0355d4f118fcb396b60aa7f8818474c4fdda92e49340bc70632", algo = "8fc96680820ac1a4094862b4669f37caecd097a4da692d88b3fb78c63b4d37e4")
+got <- vapply(F, function(f) file_hash(file.path(STEP_DIR, f)), "")
+if (!all(got == SHAS)) guard_fail(ANALYSIS, "guard_a_sha", data.frame(file = F, expected = SHAS, found = got), "an input differs from the one this QMD was written for")
+P <- read.csv(file.path(STEP_DIR, F[["points"]]), stringsAsFactors = FALSE)
+N <- read.csv(file.path(STEP_DIR, F[["nar"]]), stringsAsFactors = FALSE)
+G <- read.csv(file.path(STEP_DIR, F[["targets"]]), stringsAsFactors = FALSE)
+G <- count_guard(G, key = "trial", expect_k = 10, expect_N = 79626, expect_events = 7743, n_cols = "n", event_cols = "events_published", analysis = ANALYSIS, label = "AT16 targets (rows = arms)")
+ok <- c(points_rows = nrow(P) == 3753L, nar_rows = nrow(N) == 62L, trials = length(unique(G$trial)) == 5L, arms_per_trial = all(table(G$trial) == 2L),
+        surv_range = all(P$surv > 0 & P$surv <= 1), time_nonneg = all(P$time_months >= 0), nar_first_is_n = all(sapply(seq_len(nrow(G)), function(i) N$nrisk[N$trial == G$trial[i] & N$arm == G$arm[i]][1] == G$n[i])))
+if (!all(ok)) guard_fail(ANALYSIS, "guard_a_count", data.frame(check = names(ok), pass = ok), "read-and-count guard failed")
+cat("[guard a] points 3753, numbers at risk 62, arms 10, trials 5, N 79626, published events 7743: all as expected\n")
+prep <- function(t, s) {   # identical to prep() of the Python reference: sort, prepend (0, 1), clip, monotone, last value per duplicated time
+  o <- order(t); t <- t[o]; s <- s[o]; pos <- t > 0
+  t <- c(0, t[pos]); s <- c(1, s[pos]); s <- cummin(pmin(pmax(s, 0), 1))
+  k <- !duplicated(t, fromLast = TRUE); t <- t[k]; s <- cummin(s[k]); list(t = t, s = s)
+}
+```
+
+## Reconstruction and validation (SAP 7.2)
+
+```{r}
+#| label: reconstruct
+suppressPackageStartupMessages(library(dplyr))   # v04: IPDfromKM::preprocess calls n() unqualified; in v03 the cross-check failed with "could not find function n"
+ipd <- list(); arms <- list(); xchk <- list()
+for (i in seq_len(nrow(G))) {
+  g <- G[i, ]; p <- P[P$trial == g$trial & P$arm == g$arm, ]; r <- N[N$trial == g$trial & N$arm == g$arm, ]
+  q <- prep(p$time_months, p$surv); m <- r$time_months <= max(q$t)
+  x <- guyot(q$t, q$s, r$time_months[m], r$nrisk[m])
+  ipd[[i]] <- data.frame(trial = g$trial, arm = g$arm, cetp = g$cetp, time = x$time, event = x$event, stringsAsFactors = FALSE)
+  arms[[i]] <- data.frame(trial = g$trial, arm = g$arm, cetp = g$cetp, n_points = length(q$t), n_ipd = nrow(x), events_rec = sum(x$event), events_pub = g$events_published, nrisk_used = sum(m), stringsAsFactors = FALSE)
+  ev_pkg <- tryCatch({
+    pr <- IPDfromKM::preprocess(dat = data.frame(time = q$t, surv = q$s), trisk = r$time_months[m], nrisk = r$nrisk[m], totalpts = NULL, maxy = 1)
+    ip <- IPDfromKM::getIPD(prep = pr, armID = g$cetp, tot.events = NULL); sum(ip$IPD[, 2])
+  }, error = function(e) { message("IPDfromKM cross-check failed for ", g$trial, " ", g$arm, ": ", conditionMessage(e)); NA_real_ })
+  xchk[[i]] <- data.frame(trial = g$trial, arm = g$arm, events_transcribed = sum(x$event), events_IPDfromKM = ev_pkg, events_published = g$events_published,
+                          rel_diff_IPDfromKM_vs_transcribed = ev_pkg / sum(x$event) - 1, stringsAsFactors = FALSE)
+}
+ipd <- do.call(rbind, ipd); arms <- do.call(rbind, arms); xchk <- do.call(rbind, xchk)
+print(arms, row.names = FALSE)
+cat("IPDfromKM cross-check (events per arm; reported, not a stop guard):\n"); print(xchk, digits = 4, row.names = FALSE)
+val <- do.call(rbind, lapply(unique(G$trial), function(tr) {
+  d <- ipd[ipd$trial == tr, ]; f <- coxph(Surv(time, event) ~ cetp, data = d); hr <- exp(unname(coef(f))); hp <- G$hr_published[G$trial == tr][1]; a <- arms[arms$trial == tr, ]
+  ev_ok <- all(abs(a$events_rec - a$events_pub) <= 0.05 * a$events_pub); hr_ok <- abs(hr - hp) <= 0.05 * hp
+  data.frame(trial = tr, hr_rec = hr, hr_pub = hp, hr_rel_diff = hr / hp - 1, hr_ok = hr_ok, events_ok = ev_ok, accepted = hr_ok && ev_ok, stringsAsFactors = FALSE)
+}))
+print(val, digits = 5, row.names = FALSE)
+ACC <- val$trial[val$accepted]
+cat("Accepted for SAP 7.3:", paste(ACC, collapse = ", "), "| excluded:", if (all(val$accepted)) "none" else paste(val$trial[!val$accepted], collapse = ", "), "\n")
+```
+
+## Stacked analyses (SAP 7.3)
+
+```{r}
+#| label: stacked
+d <- ipd[ipd$trial %in% ACC, ]
+f1 <- coxph(Surv(time, event) ~ cetp + strata(trial), data = d, robust = TRUE); b <- unname(coef(f1)); se_r <- sqrt(f1$var[1, 1]); se_n <- sqrt(f1$naive.var[1, 1])
+st <- data.frame(cox_hr = exp(b), cox_lo = exp(b - zc * se_r), cox_hi = exp(b + zc * se_r), cox_lo_naive = exp(b - zc * se_n), cox_hi_naive = exp(b + zc * se_n))
+f2 <- coxph(Surv(time, event) ~ cetp + strata(trial), data = d); z <- cox.zph(f2, transform = "km")
+e <- d; e$event[e$time > 12] <- 0L; e$time <- pmin(e$time, 12); f3 <- coxph(Surv(time, event) ~ cetp + strata(trial), data = e)
+l <- d[d$time > 12, ]; f4 <- coxph(Surv(time, event) ~ cetp + strata(trial), data = l)
+b3 <- unname(coef(f3)); s3 <- sqrt(f3$var[1, 1]); b4 <- unname(coef(f4)); s4 <- sqrt(f4$var[1, 1])
+st$hr_0_12 <- exp(b3); st$hr_0_12_lo <- exp(b3 - zc * s3); st$hr_0_12_hi <- exp(b3 + zc * s3)
+st$hr_after_12 <- exp(b4); st$hr_after_12_lo <- exp(b4 - zc * s4); st$hr_after_12_hi <- exp(b4 + zc * s4)
+st$n_at_risk_12 <- nrow(l); st$events_0_12 <- sum(e$event); st$events_after_12 <- sum(l$event)
+st$schoenfeld_p_cetp <- z$table["cetp", "p"]; st$schoenfeld_p_global <- z$table["GLOBAL", "p"]
+print(st, digits = 5, row.names = FALSE)
+fu_ok <- function(x, tau) min(tapply(x$time, x$cetp, max)) >= tau
+rm <- list(); rs <- list()
+for (tau in c(36, 48)) {
+  for (tr in ACC) {
+    x <- d[d$trial == tr, ]; if (!fu_ok(x, tau)) next
+    o <- rmst2(x$time, x$event, x$cetp, tau = tau)
+    rm[[length(rm) + 1]] <- data.frame(tau = tau, trial = tr, rmst_cetp = o$RMST.arm1$rmst[1], rmst_control = o$RMST.arm0$rmst[1],
+                                       diff = o$RMST.arm1$rmst[1] - o$RMST.arm0$rmst[1], se_diff = sqrt(o$RMST.arm1$rmst[2]^2 + o$RMST.arm0$rmst[2]^2), stringsAsFactors = FALSE)
+  }
+  el <- ACC[vapply(ACC, function(tr) fu_ok(d[d$trial == tr, ], tau), TRUE)]; x <- d[d$trial %in% el, ]
+  o <- rmst2(x$time, x$event, x$cetp, tau = tau)
+  rs[[length(rs) + 1]] <- data.frame(tau = tau, trials = paste(el, collapse = ";"), rmst_cetp = o$RMST.arm1$rmst[1], rmst_control = o$RMST.arm0$rmst[1],
+                                     diff = o$RMST.arm1$rmst[1] - o$RMST.arm0$rmst[1], se_diff = sqrt(o$RMST.arm1$rmst[2]^2 + o$RMST.arm0$rmst[2]^2), stringsAsFactors = FALSE)
+}
+rm <- do.call(rbind, rm); rs <- do.call(rbind, rs); print(rm, digits = 6, row.names = FALSE); print(rs, digits = 6, row.names = FALSE)
+rp <- do.call(rbind, lapply(c(36, 48), function(tau) {
+  x <- rm[rm$tau == tau, ]; if (nrow(x) < 2) return(NULL)
+  re <- rma(yi = x$diff, sei = x$se_diff, method = "REML", test = "knha", control = ctl_reml); fe <- rma(yi = x$diff, sei = x$se_diff, method = "FE")
+  data.frame(tau = tau, k = nrow(x), trials = paste(x$trial, collapse = ";"), diff = as.numeric(re$beta), lo = re$ci.lb, hi = re$ci.ub, tau2 = re$tau2,
+             fe_diff = as.numeric(fe$beta), fe_lo = fe$ci.lb, fe_hi = fe$ci.ub, stringsAsFactors = FALSE)
+}))
+print(rp, digits = 5, row.names = FALSE)
+```
+
+## Guard (c): reproduction of the independent Python reference
+
+```{r}
+#| label: repro
+# Tolerances: reconstructed counts exact; Cox HR 1e-5 relative; model-based CIs 1e-4 relative; robust CI 5e-3 relative (lifelines and survival
+# compute the Efron score residuals of the sandwich differently under tied times); RMST and SE 1e-6 relative; pooled RMST 1e-6 months absolute.
+# The Schoenfeld p is not compared (cox.zph uses the score test of survival >= 3.0, lifelines the older Grambsch-Therneau form): reported only.
+TA <- read.csv(text = "trial,arm,cetp,n_points,n_ipd,events_rec,events_pub,nrisk_used
+ILLUMINATE,torcetrapib,1,54,7533,469,464,10
+ILLUMINATE,atorvastatin_only,0,84,7534,380,373,10
+dal-OUTCOMES,dalcetrapib,1,255,7938,627,656,4
+dal-OUTCOMES,placebo,0,255,7933,645,633,4
+dal-GenE,dalcetrapib,1,963,3071,299,292,5
+dal-GenE,placebo,0,280,3076,329,327,5
+ACCELERATE,evacetrapib,1,297,6038,783,779,5
+ACCELERATE,placebo,0,294,6054,802,776,5
+REVEAL,anacetrapib,1,550,15225,1649,1640,5
+REVEAL,placebo,0,551,15224,1810,1803,5", stringsAsFactors = FALSE)
+TV <- read.csv(text = "trial,hr_rec,hr_pub,hr_rel_diff,hr_ok,events_ok,accepted
+ILLUMINATE,1.2384836076775196,1.25,-0.0092131138579841995,True,True,True
+dal-OUTCOMES,0.9750642094693448,1.04,-0.062438260125629898,False,True,False
+dal-GenE,0.89481829328268092,0.88,0.016838969639410201,True,True,True
+ACCELERATE,0.97883019288453321,1.01,-0.0308611951638285,True,True,True
+REVEAL,0.9069531760802132,0.91000000000000003,-0.0033481581536119998,True,True,True", stringsAsFactors = FALSE)
+TS <- read.csv(text = "cox_hr,cox_lo,cox_hi,schoenfeld_p_km,hr_0_12,hr_0_12_lo,hr_0_12_hi,hr_after_12,hr_after_12_lo,hr_after_12_hi,n_at_risk_12,events_0_12,events_after_12
+0.96089189870347202,0.91530784648860963,1.0087461224505669,9.0458269565835237e-05,1.0514760707928588,0.97296434948819699,1.1363231633631414,0.90668822881190536,0.85190653568367869,0.96499264864346324,60761,2553,3968", stringsAsFactors = FALSE)
+TR <- read.csv(text = "tau,trial,rmst_cetp,rmst_control,diff,se_diff
+36,dal-GenE,34.169350677282509,33.929308536713123,0.24004214056938619,0.1760682130267584
+36,REVEAL,34.455465675806977,34.408141096120936,0.047324579686041,0.068774563855141996
+48,dal-GenE,44.964542955668158,44.591907172564341,0.37263578310381718,0.2614904944987822
+48,REVEAL,45.324857774893282,45.187725387783452,0.1371323871098297,0.10421407229811", stringsAsFactors = FALSE)
+TK <- read.csv(text = "tau,trials,rmst_cetp,rmst_control,diff,se_diff
+36,dal-GenE;REVEAL,34.407389935234477,34.327626896551969,0.0797630386825076,0.064422339488953095
+48,dal-GenE;REVEAL,45.264410159646481,45.085368151005945,0.1790420086405291,0.097188326022197499", stringsAsFactors = FALSE)
+TP <- read.csv(text = "tau,k,diff,lo,hi,tau2,fe_diff,fe_lo,fe_hi
+36,2,0.075526430527712102,-0.7899561725695291,0.94100903362495336,0.00070505138596479999,0.072836579058994599,-0.0527203399145455,0.19839349803253489
+48,2,0.16941117485073501,-0.85970073531061386,1.1985230850120838,0,0.16941117485073501,-0.0203310629665946,0.35915341266806461", stringsAsFactors = FALSE)
+chk <- list()
+add <- function(item, tg, x, tol, rel = TRUE) chk[[length(chk) + 1]] <<- data.frame(item = item, target = as.numeric(tg), got = as.numeric(x), tol = tol, rel = rel,
+  ok = isTRUE(if (rel) abs(as.numeric(x) - as.numeric(tg)) <= tol * abs(as.numeric(tg)) else abs(as.numeric(x) - as.numeric(tg)) <= tol), stringsAsFactors = FALSE)
+for (i in seq_len(nrow(TA))) { j <- which(arms$trial == TA$trial[i] & arms$arm == TA$arm[i]); for (nm in c("n_points", "n_ipd", "events_rec", "nrisk_used")) add(paste(TA$trial[i], TA$arm[i], nm), TA[[nm]][i], if (length(j) == 1) arms[[nm]][j] else NA, 0, FALSE) }
+for (i in seq_len(nrow(TV))) { j <- which(val$trial == TV$trial[i]); add(paste(TV$trial[i], "hr_rec"), TV$hr_rec[i], val$hr_rec[j], 1e-5); add(paste(TV$trial[i], "accepted"), as.numeric(TV$accepted[i] %in% c(TRUE, "True")), as.numeric(val$accepted[j]), 0, FALSE) }
+add("cox_hr", TS$cox_hr, st$cox_hr, 1e-5); add("cox_lo (robust)", TS$cox_lo, st$cox_lo, 5e-3); add("cox_hi (robust)", TS$cox_hi, st$cox_hi, 5e-3)
+for (nm in c("hr_0_12", "hr_after_12")) add(nm, TS[[nm]], st[[nm]], 1e-5)
+for (nm in c("hr_0_12_lo", "hr_0_12_hi", "hr_after_12_lo", "hr_after_12_hi")) add(nm, TS[[nm]], st[[nm]], 1e-4)
+for (nm in c("n_at_risk_12", "events_0_12", "events_after_12")) add(nm, TS[[nm]], st[[nm]], 0, FALSE)
+for (i in seq_len(nrow(TR))) { j <- which(rm$tau == TR$tau[i] & rm$trial == TR$trial[i]); for (nm in c("rmst_cetp", "rmst_control", "diff", "se_diff")) add(paste(TR$tau[i], TR$trial[i], nm), TR[[nm]][i], if (length(j) == 1) rm[[nm]][j] else NA, 1e-6) }
+add("RMST rows (trial x tau)", nrow(TR), nrow(rm), 0, FALSE)
+for (i in seq_len(nrow(TK))) { j <- which(rs$tau == TK$tau[i]); for (nm in c("rmst_cetp", "rmst_control", "diff", "se_diff")) add(paste(TK$tau[i], "stacked", nm), TK[[nm]][i], rs[[nm]][j], 1e-6) }
+for (i in seq_len(nrow(TP))) { j <- which(rp$tau == TP$tau[i]); for (nm in c("diff", "lo", "hi", "tau2", "fe_diff", "fe_lo", "fe_hi")) add(paste(TP$tau[i], "pooled", nm), TP[[nm]][i], rp[[nm]][j], 1e-6, FALSE) }
+chk <- do.call(rbind, chk)
+con <- file(file.path(OUT_DIR, "AT16_REPRO_COMPARISON_v06.csv"), open = "wb"); write.csv(chk, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("[guard c] %d of %d comparisons with the Python reference within tolerance\n", sum(chk$ok), nrow(chk)))
+if (!all(chk$ok)) guard_fail(ANALYSIS, "guard_c_reproduction", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons. STOP and report; never adjust the data.", sum(!chk$ok), nrow(chk)))
+```
+
+## Figures F7 and F8: drawing functions
+
+```{r}
+#| label: draw
+# Multi-panel registration for guard (b): each label box is stored in device (ndc) coordinates while its panel is active and replayed into the
+# geometry registry in the coordinates of the last panel, the one active when check_geometry() runs.
+.PG <- new.env(parent = emptyenv()); .PG$rows <- list()
+pg_text <- function(x, y, labels, cex = 1, font = 1, adj = c(0.5, 0.5), col = "black") {
+  graphics::text(x, y, labels, cex = cex, font = font, adj = adj, col = col, xpd = NA)
+  n <- max(length(x), length(y), length(labels)); x <- rep_len(x, n); y <- rep_len(y, n); labels <- rep_len(as.character(labels), n)
+  for (i in seq_len(n)) {
+    w <- graphics::strwidth(labels[i], cex = cex, font = font); h <- graphics::strheight(labels[i], cex = cex, font = font)
+    x0 <- x[i] - adj[1] * w; y0 <- y[i] - adj[2] * h
+    .PG$rows[[length(.PG$rows) + 1]] <- data.frame(label = labels[i], nx0 = grconvertX(x0, "user", "ndc"), nx1 = grconvertX(x0 + w, "user", "ndc"),
+                                                   ny0 = grconvertY(y0, "user", "ndc"), ny1 = grconvertY(y0 + h, "user", "ndc"), stringsAsFactors = FALSE)
+  }
+  invisible(NULL)
+}
+pg_flush <- function() {
+  for (r in .PG$rows) geom_record("text", r$label, grconvertX(r$nx0, "ndc", "user"), grconvertX(r$nx1, "ndc", "user"), grconvertY(r$ny0, "ndc", "user"), grconvertY(r$ny1, "ndc", "user"))
+  .PG$rows <- list(); invisible(NULL)
+}
+COL_CETP <- HOUSE_COL_DIAMOND_BORDER; COL_CTRL <- "black"
+km_xy <- function(x) { f <- survfit(Surv(time, event) ~ 1, data = x); list(t = c(0, f$time), y = 100 * (1 - c(1, f$surv))) }
+LABS <- c("ILLUMINATE" = "ILLUMINATE (torcetrapib)", "dal-OUTCOMES" = "dal-OUTCOMES (dalcetrapib)", "dal-GenE" = "dal-GenE (dalcetrapib)",
+          "ACCELERATE" = "ACCELERATE (evacetrapib)", "REVEAL" = "REVEAL (anacetrapib)")
+hr_s <- function(h, lo, hi) sprintf("%.2f (%.2f%s%.2f)", h, lo, EN, hi)
+draw_f7 <- function() {
+  .PG$rows <- list()
+  par(mfrow = c(2, 3), mar = c(3.1, 3.3, 2.0, 0.7), oma = c(3.4, 0.2, 1.6, 0.2), mgp = c(1.9, 0.55, 0), tcl = -0.3, las = 1)   # v03: parameters are not restored on exit (see header)
+  par(cex = 1)   # mfrow with three columns would otherwise shrink every character by 0.66
+  panels <- c("STACKED", val$trial)   # every reconstructed trial is shown; a trial that fails SAP 7.2 is labelled and stays out of panel A and of every estimate
+  for (ip in seq_along(panels)) {
+    pn <- panels[ip]; x <- if (pn == "STACKED") d else ipd[ipd$trial == pn, ]
+    k1 <- km_xy(x[x$cetp == 1, ]); k0 <- km_xy(x[x$cetp == 0, ])
+    xmax <- ceiling(max(x$time) / 6) * 6; ymax <- max(c(k1$y, k0$y)); ytop <- max(pretty(c(0, ymax * 1.75)))
+    plot(NA, xlim = c(0, xmax), ylim = c(0, ytop), xaxs = "i", yaxs = "i", xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "l")
+    axis(1, at = seq(0, xmax, by = if (xmax > 36) 12 else 6), cex.axis = 0.80); axis(2, at = pretty(c(0, ytop)), cex.axis = 0.80)
+    title(xlab = "Months since randomization", cex.lab = 0.80); title(ylab = "MACE, cumulative incidence (%)", cex.lab = 0.80)
+    abline(v = 12, col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+    lines(k0$t, k0$y, type = "s", col = COL_CTRL, lwd = 1.3); lines(k1$t, k1$y, type = "s", col = COL_CETP, lwd = 1.3)
+    u <- par("usr"); lh <- 0.085 * (u[4] - u[3]); x0 <- u[1] + 0.03 * (u[2] - u[1]); y0 <- u[4] - 0.07 * (u[4] - u[3])
+    ttl <- if (pn == "STACKED") sprintf("A  Stacked, %d accepted trials", length(ACC)) else sprintf("%s  %s", LETTERS[ip], LABS[[pn]])
+    pg_text(u[1], u[4] + 0.06 * (u[4] - u[3]), ttl, cex = 0.90, font = 2, adj = c(0, 0))
+    if (pn == "STACKED") {
+      txt <- c(paste("Stratified Cox HR", hr_s(st$cox_hr, st$cox_lo, st$cox_hi)), paste("0 to 12 months", hr_s(st$hr_0_12, st$hr_0_12_lo, st$hr_0_12_hi)),
+               paste("After 12 months", hr_s(st$hr_after_12, st$hr_after_12_lo, st$hr_after_12_hi)), if (st$schoenfeld_p_cetp < 0.001) "Schoenfeld test P < 0.001" else sprintf("Schoenfeld test P = %.3f", st$schoenfeld_p_cetp))
+    } else {
+      v <- val[val$trial == pn, ]; a <- arms[arms$trial == pn, ]
+      txt <- c(sprintf("Reconstructed HR %.2f (published %.2f)", v$hr_rec, v$hr_pub), sprintf("Events %d/%d (published %d/%d)", a$events_rec[a$cetp == 1], a$events_rec[a$cetp == 0], a$events_pub[a$cetp == 1], a$events_pub[a$cetp == 0]),
+               if (!v$accepted) "Rule not met: not analyzed")
+    }
+    wbox <- max(strwidth(txt, cex = 0.74)) * 1.04
+    rect(x0 - 0.01 * (u[2] - u[1]), y0 - (length(txt) - 0.45) * lh, x0 + wbox, y0 + 0.55 * lh, col = "white", border = NA)
+    pg_text(x0, y0 - (seq_along(txt) - 1) * lh, txt, cex = 0.74, adj = c(0, 0.5))
+    if (pn == "STACKED") {
+      yl <- y0 - (length(txt) + 0.6) * lh; xs <- c(x0, x0 + 0.07 * (u[2] - u[1]))
+      rect(x0 - 0.01 * (u[2] - u[1]), yl - 1.55 * lh, x0 + 0.48 * (u[2] - u[1]), yl + 0.55 * lh, col = "white", border = NA)
+      segments(xs[1], yl, xs[2], yl, col = COL_CETP, lwd = 1.6); pg_text(xs[2] + 0.015 * (u[2] - u[1]), yl, "CETP inhibitor", cex = 0.78, adj = c(0, 0.5))
+      segments(xs[1], yl - lh, xs[2], yl - lh, col = COL_CTRL, lwd = 1.6); pg_text(xs[2] + 0.015 * (u[2] - u[1]), yl - lh, "Control", cex = 0.78, adj = c(0, 0.5))
+    }
+  }
+  u <- par("usr")
+  pg_text(grconvertX(0.012, "ndc", "user"), grconvertY(1 - 0.024, "ndc", "user"), "Figure F7. MACE from reconstructed individual patient data, with the 12-month landmark (dashed line)",
+          cex = HOUSE_CEX[["title"]] * 0.92, font = 2, adj = c(0, 1))
+  fn <- c("Reconstructed from the published Kaplan-Meier curves and numbers at risk (Guyot algorithm).",
+          sprintf("%d of %d trials met the rule (reconstructed HR and events per arm within 5%%); %s failed and is excluded from panel A and all estimates.", length(ACC), nrow(val), paste(val$trial[!val$accepted], collapse = ", ")),
+          "Panel A pools participants for display; its HRs are from Cox models stratified by trial.")
+  pg_text(grconvertX(0.012, "ndc", "user"), grconvertY(c(0.56, 0.39, 0.22) / 6.5, "ndc", "user"), fn, cex = 0.72, adj = c(0, 0.5))
+  pg_flush()
+}
+draw_f8 <- function() {
+  par(mfrow = c(1, 1), oma = c(0, 0, 0, 0), mar = c(0.4, 0.4, 0.4, 0.4), mgp = c(3, 1, 0), tcl = -0.5, las = 0, cex = 1)   # v03: every parameter set here, none restored on exit
+  plot(NA, xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i", axes = FALSE, xlab = "", ylab = "")
+  bnd <- c(rm$diff - zc * rm$se_diff, rm$diff + zc * rm$se_diff, rp$lo, rp$hi, rs$diff - zc * rs$se_diff, rs$diff + zc * rs$se_diff)
+  mb <- max(abs(bnd)); L <- if (mb > 1) ceiling(mb / 0.5) * 0.5 else ceiling(mb / 0.25) * 0.25; FX <- c(0.47, 0.75); mx <- function(v) FX[1] + (v + L) / (2 * L) * diff(FX)
+  if (any(bnd < -L | bnd > L)) guard_fail(ANALYSIS, "guard_b_range", data.frame(bound = bnd, L = L), "F8: an interval lies outside the axis range")
+  rows <- list()
+  for (tau in c(36, 48)) {
+    rows[[length(rows) + 1]] <- list(kind = "head", lab = sprintf("At %d months", tau))
+    x <- rm[rm$tau == tau, ]; p <- rp[rp$tau == tau, ]; w <- 1 / (x$se_diff^2 + if (nrow(p)) p$tau2 else 0); sw <- sqrt(w)
+    ps <- if (length(sw) > 1 && diff(range(sw)) > 0) HOUSE_PSIZE[1] + (sw - min(sw)) / diff(range(sw)) * diff(HOUSE_PSIZE) else rep(mean(HOUSE_PSIZE), length(sw))
+    for (i in seq_len(nrow(x))) rows[[length(rows) + 1]] <- list(kind = "trial", lab = LABS[[x$trial[i]]], a = x$rmst_cetp[i], b = x$rmst_control[i], e = x$diff[i], lo = x$diff[i] - zc * x$se_diff[i], hi = x$diff[i] + zc * x$se_diff[i], ps = ps[i])
+    if (nrow(p)) rows[[length(rows) + 1]] <- list(kind = "pool", lab = sprintf("Pooled, REML + HKSJ (k = %d)", p$k), e = p$diff, lo = p$lo, hi = p$hi, fill = HOUSE_COL_DIAMOND_FILL)
+    s <- rs[rs$tau == tau, ]
+    rows[[length(rows) + 1]] <- list(kind = "pool", lab = "Stacked data (descriptive)", a = s$rmst_cetp, b = s$rmst_control, e = s$diff, lo = s$diff - zc * s$se_diff, hi = s$diff + zc * s$se_diff, fill = "white")
+  }
+  nr <- length(rows); ytop <- 0.83; ybot <- 0.27; step <- (ytop - ybot) / (nr - 1); yy <- ytop - (seq_len(nr) - 1) * step
+  g_text(0.5, 0.965, "Figure F8. Restricted mean event-free time (MACE), CETP inhibitor minus control (reconstructed IPD)", cex = HOUSE_CEX[["title"]] * 0.92, font = 2)
+  g_text(0.015, 0.895, "Trial", cex = HOUSE_CEX[["body"]], font = 2, adj = c(0, 0.5))
+  g_text(c(0.33, 0.415), 0.905, c("CETP", "Control"), cex = HOUSE_CEX[["subheader"]], font = 2)
+  g_text(0.3725, 0.875, "RMST, months", cex = HOUSE_CEX[["subheader"]], font = 1)
+  g_text(0.79, 0.905, "Difference (95% CI)", cex = HOUSE_CEX[["body"]], font = 2, adj = c(0, 0.5))
+  g_text(0.79, 0.875, "months", cex = HOUSE_CEX[["subheader"]], font = 1, adj = c(0, 0.5))
+  g_segments(mx(0), ybot - 0.55 * step, mx(0), ytop + 0.45 * step, label = "reference line", col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+  for (i in seq_len(nr)) {
+    r <- rows[[i]]; y <- yy[i]
+    if (r$kind == "head") { g_text(0.015, y, r$lab, cex = HOUSE_CEX[["body"]], font = 2, adj = c(0, 0.5)); next }
+    g_text(0.03, y, r$lab, cex = HOUSE_CEX[["body"]], font = if (r$kind == "pool") 2 else 1, adj = c(0, 0.5))
+    if (!is.null(r$a)) g_text(c(0.33, 0.415), y, sprintf("%.2f", c(r$a, r$b)), cex = 0.85)
+    g_text(0.79, y, sprintf("%s (%s to %s)", fmt2(r$e), fmt2(r$lo), fmt2(r$hi)), cex = HOUSE_CEX[["body"]], adj = c(0, 0.5))
+    if (r$kind == "trial") {
+      g_segments(mx(r$lo), y, mx(r$hi), y, label = "ci", lwd = 1.2); points(mx(r$e), y, pch = HOUSE_PCH, cex = r$ps, col = "black")
+    } else {
+      h <- 0.32 * step; polygon(mx(c(r$lo, r$e, r$hi, r$e)), c(y, y + h, y, y - h), col = r$fill, border = HOUSE_COL_DIAMOND_BORDER, lwd = 1.2)
+      geom_record("diamond", r$lab, mx(r$lo), mx(r$hi), y - h, y + h)
+    }
+  }
+  ya <- ybot - 0.62 * step; tk <- seq(-L, L, by = if (L > 1) 0.5 else 0.25)
+  g_segments(mx(-L), ya, mx(L), ya, label = "axis"); for (v in tk) g_segments(mx(v), ya, mx(v), ya - 0.012, label = "tick")
+  g_text(mx(tk), ya - 0.032, fmt2(tk), cex = 0.85)
+  g_text(mx(-L / 2), ya - 0.075, "Favors control", cex = HOUSE_CEX[["footnote"]]); g_text(mx(L / 2), ya - 0.075, "Favors CETP inhibitor", cex = HOUSE_CEX[["footnote"]])
+  g_text(0.015, c(0.105, 0.072, 0.040), c("A trial enters at a time point only if both of its arms are followed to it.",
+         "Pooled: random effects (REML, Hartung-Knapp-Sidik-Jonkman). Stacked: rmst2 on all eligible participants (descriptive).",
+         "Positive differences mean more event-free time with the CETP inhibitor."), cex = HOUSE_CEX[["footnote"]] * 0.88, adj = c(0, 0.5))
+}
+```
+
+```{r}
+#| label: preview
+#| fig-width: 10
+#| fig-height: 6.5
+geom_reset("AT16_F7"); draw_f7(); invisible(check_geometry(0.10, ANALYSIS))
+geom_reset("AT16_F8"); draw_f8(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+## Export (byte-identical export_all) and guard (b) on the PNGs
+
+```{r}
+#| label: export
+p7 <- export_with_guards(draw_f7, stub = "AT16_F7_KM_Stacked_Landmark_v06", width = 10, height = 6.5, analysis = ANALYSIS)
+p8 <- export_with_guards(draw_f8, stub = "AT16_F8_RMST_by_trial_v06", width = 10, height = 6, analysis = ANALYSIS)
+print(c(p7, p8))
+```
+
+## Outputs and session info
+
+```{r}
+#| label: write
+wcsv <- function(df, name) {
+  df[] <- lapply(df, function(x) if (is.numeric(x)) ifelse(is.na(x), "", formatC(x, digits = 17, format = "g")) else as.character(x))
+  con <- file(file.path(OUT_DIR, name), open = "wb"); writeLines(c(paste(names(df), collapse = ","), apply(df, 1, function(r) paste(trimws(r), collapse = ","))), con, sep = "\n", useBytes = TRUE); close(con)
+}
+wcsv(arms, "AT16_R_ARMS_v06.csv"); wcsv(val, "AT16_R_VALIDATION_v06.csv"); wcsv(xchk, "AT16_R_IPDFROMKM_CROSSCHECK_v06.csv"); wcsv(st, "AT16_R_STACKED_v06.csv")
+wcsv(rm, "AT16_R_RMST_v06.csv"); wcsv(rs, "AT16_R_RMST_STACKED_v06.csv"); wcsv(rp, "AT16_R_RMST_POOLED_v06.csv"); wcsv(ipd, "AT16_R_IPD_v06.csv")
+write_session_info(ANALYSIS)
+fl <- c(list.files(OUT_DIR, pattern = "^AT16_(R_|REPRO)", full.names = TRUE), file.path(STEP_DIR, paste0("SESSION_INFO_", ANALYSIS, ".txt")))
+writeLines(sprintf("%s | %s | %d | %s | %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(fl), file.size(fl), vapply(fl, file_hash, ""), R.version.string), file.path(OUT_DIR, "AT16_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat("AT16 outputs written:", basename(fl), sep = "\n")
+```

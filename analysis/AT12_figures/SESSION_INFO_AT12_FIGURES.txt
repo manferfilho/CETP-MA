@@ -1,0 +1,35 @@
+SESSION_INFO_AT12_FIGURES.txt | CETP-MA | package versions of this run
+timestamp        : 2026-12-22 04:40:32 -03
+R                : R version 4.5.2 (2025-10-31 ucrt)
+house file       : HOUSE_FUNCTIONS_v02 | sha256 4e1b55f6b46384f53d66a5135c0ff19ad1f5473016e509d87991fc4fdb243ebd
+renv.lock sha256 : renv.lock not found
+seed             : 20260902 (declared in the first chunk of every QMD)
+
+R version 4.5.2 (2025-10-31 ucrt)
+Platform: x86_64-w64-mingw32/x64
+Running under: Windows 11 x64 (build 26300)
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] LC_COLLATE=Portuguese_Brazil.utf8  LC_CTYPE=Portuguese_Brazil.utf8   
+[3] LC_MONETARY=Portuguese_Brazil.utf8 LC_NUMERIC=C                      
+[5] LC_TIME=Portuguese_Brazil.utf8    
+
+time zone: America/Sao_Paulo
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] metafor_5.0-1       numDeriv_2016.8-1.1 metadat_1.6-0      
+[4] Matrix_1.7-4       
+
+loaded via a namespace (and not attached):
+ [1] digest_0.6.39     fastmap_1.2.0     xfun_0.60         lattice_0.22-7   
+ [5] knitr_1.51        htmltools_0.5.9   png_0.1-9         rmarkdown_2.32   
+ [9] mathjaxr_2.0-0    cli_3.6.6         grid_4.5.2        compiler_4.5.2   
+[13] rstudioapi_0.19.0 tools_4.5.2       nlme_3.1-168      evaluate_1.0.5   
+[17] yaml_2.3.12       rlang_1.3.0       jsonlite_2.0.0   

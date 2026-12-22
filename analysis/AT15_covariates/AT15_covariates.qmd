@@ -1,0 +1,106 @@
+---
+title: "AT15: trial-level covariate meta-regressions and dalcetrapib model"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Trial-level covariate meta-regressions of the log hazard ratio for MACE in the main set, and the model restricted to the dalcetrapib trials. Reads `inputs/AT15_INPUT_v01.csv`; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic; the seed is declared for the house standard
+```
+
+```{r paths}
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR  <- file.path(PROJECT_DIR, "analysis", "AT15_covariates")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT"); dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(digest) })
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "| R", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT15_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  con <- file(f, open = "wb"); write.csv(diag, con, row.names = FALSE, eol = "\n"); close(con)
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)
+zc <- 1.959964   # SAP 1.3
+```
+
+```{r data}
+# Guard (a): sha256, rows, trials and the hardcoded main-set MACE HRs.
+inp <- file.path(STEP_DIR, "inputs", "AT15_INPUT_v01.csv")
+INPUT_SHA <- "e2be5a3dafeeb672cc91ae0a83d1a47e020fbb23ab04e43515506949eb5a4eb7"
+if (sha_file(inp) != INPUT_SHA) guard_fail("guard_a", data.frame(file = inp, expected = INPUT_SHA, found = sha_file(inp)), "input file sha256 differs from the one this QMD was written for")
+d <- read.csv(inp, stringsAsFactors = FALSE)
+ok <- c(nrow(d) == 5L, identical(d$trial, c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL")), isTRUE(all.equal(d$hr, c(1.25, 1.04, 0.88, 1.01, 0.91))),
+        sum(d$dalcetrapib) == 2L, all(d$followup_months > 12 & d$followup_months < 60), all(d$diabetes_pct > 20 & d$diabetes_pct < 70), all(d$baseline_ldl_mgdl > 55 & d$baseline_ldl_mgdl < 85))
+if (!all(ok)) guard_fail("guard_a", data.frame(check = seq_along(ok), ok = ok), "read-and-count guard failed")
+d$yi <- log(d$hr); d$sei <- (log(d$ci_hi) - log(d$ci_lo)) / (2 * zc)
+print(d[, c("trial", "drug", "hr", "baseline_ldl_mgdl", "diabetes_pct", "followup_months", "dalcetrapib")], digits = 5, row.names = FALSE)
+```
+
+```{r models}
+rows <- list()
+for (m in list(c("C1", "baseline_ldl_mgdl"), c("C2", "diabetes_pct"), c("C3", "followup_months"), c("D1", "dalcetrapib"))) {
+  d$x <- d[[m[2]]]
+  f <- rma(yi = yi, sei = sei, mods = ~ x, data = d, method = "REML", test = "knha", control = ctl_reml)
+  b <- as.numeric(f$beta); se <- as.numeric(f$se)
+  rows[[length(rows) + 1]] <- data.frame(model = m[1], covariate = m[2], k = f$k, status = "FITTED", df = f$k - 2, tau2 = f$tau2, b0 = b[1], se_b0 = se[1], b1 = b[2], se_b1 = se[2],
+    b1_lo = f$ci.lb[2], b1_hi = f$ci.ub[2], p_b1 = f$pval[2], QE = f$QE, QEp = f$QEp, I2_res = f$I2, x_min = min(d$x), x_max = max(d$x), fe_mu = NA_real_, fe_se = NA_real_, stringsAsFactors = FALSE)
+}
+dd <- d[d$dalcetrapib == 1, ]
+re <- rma(yi = yi, sei = sei, data = dd, method = "REML", test = "knha", control = ctl_reml); fe <- rma(yi = yi, sei = sei, data = dd, method = "FE")
+rows[[length(rows) + 1]] <- data.frame(model = "D0", covariate = "dalcetrapib pooled", k = 2L, status = "FITTED", df = 1, tau2 = re$tau2, b0 = as.numeric(re$beta), se_b0 = re$se, b1 = NA_real_, se_b1 = NA_real_,
+    b1_lo = re$ci.lb, b1_hi = re$ci.ub, p_b1 = NA_real_, QE = fe$QE, QEp = fe$QEp, I2_res = fe$I2, x_min = NA_real_, x_max = NA_real_, fe_mu = as.numeric(fe$beta), fe_se = fe$se, stringsAsFactors = FALSE)
+res <- do.call(rbind, rows)
+print(res[, c("model", "k", "b1", "b1_lo", "b1_hi", "p_b1", "tau2", "b0", "fe_mu", "fe_se")], digits = 5, row.names = FALSE)
+cat("D0 dalcetrapib pooled HR (REML + HKSJ, k = 2, descriptive):", sprintf("%.3f (%.3f to %.3f); fixed effect %.3f (%.3f to %.3f)\n", exp(res$b0[5]), exp(res$b1_lo[5]), exp(res$b1_hi[5]),
+    exp(res$fe_mu[5]), exp(res$fe_mu[5] - qnorm(0.975) * res$fe_se[5]), exp(res$fe_mu[5] + qnorm(0.975) * res$fe_se[5])))
+```
+
+```{r repro}
+# Guard (c): Python reference (tools/REFERENCE_AT15_v01.py; fit() copied unchanged from the AT11 reference). Relative 1e-6 with a 1e-10 floor; tau2 1e-7, p 1e-7 and I2 1e-5 absolute.
+TGT <- read.csv(text = "model,covariate,k,status,df,tau2,b0,se_b0,b1,se_b1,b1_lo,b1_hi,p_b1,QE,QEp,I2_res,x_min,x_max,fe_mu,fe_se
+C1,baseline_ldl_mgdl,5,FITTED,3,0.008613788865934427,-0.7392214607352146,0.4764270310164199,0.01014757667419887,0.0064522066643864584,-0.010386224585808313,0.030681377934206056,0.21383352728192004,8.989675809442582,0.029428467668516447,68.74214224368788,61.0,81.3496692027787,,
+C2,diabetes_pct,5,FITTED,3,0.018334642642641466,-0.06993710465523188,0.18221609380717893,0.0019333778670675812,0.004195151836379191,-0.011417467594723866,0.015284223328859028,0.6762546685664317,18.73464674794651,0.00031020214417836557,85.99116071836646,24.459706382710603,68.11114786635792,,
+C3,followup_months,5,FITTED,3,0.0010568401272563815,0.30195432962280816,0.09538227926040908,-0.008595625876639755,0.002519843164117695,-0.01661489144418192,-0.0005763603090975893,0.04211438571293453,3.878052245966993,0.2749369474250999,22.640088539028863,18.069815195071868,49.199999999999996,,
+D1,dalcetrapib,5,FITTED,3,0.018158415027207938,0.03637635705082567,0.083966297598711,-0.07456677928196506,0.13640950589275758,-0.5086827073160233,0.3595491487520932,0.6226608748984154,19.776656438164206,0.00018882731507584733,86.0082444284761,0.0,1.0,,
+D0,dalcetrapib pooled,2,FITTED,1,0.009089539680753399,-0.03421548661131437,0.08291526817752175,,,-1.0877538598510788,1.0193228866284498,,2.868739934544393,0.09031555595912384,65.14148989393081,,,-0.015358326133183336,0.04625891502109291
+C4,high_intensity_statin_pct,1,NOT_ESTIMABLE,,,,,,,,,,,,,,,,
+L5x,lpa_pct_diff (SAP 4.5),2,NOT_ESTIMABLE,,,,,,,,,,,,,,,,", stringsAsFactors = FALSE, na.strings = "")
+TGT <- TGT[TGT$status == "FITTED", ]
+if (!identical(TGT$model, res$model)) guard_fail("guard_c", data.frame(ref = paste(TGT$model, collapse = ","), r = paste(res$model, collapse = ",")), "model rows differ from the reference")
+chk <- list()
+for (i in seq_len(nrow(TGT))) for (nm in c("k", "df", "tau2", "b0", "se_b0", "b1", "se_b1", "b1_lo", "b1_hi", "p_b1", "QE", "QEp", "I2_res", "x_min", "x_max", "fe_mu", "fe_se")) {
+  tg <- as.numeric(TGT[[nm]][i]); x <- as.numeric(res[[nm]][i])
+  ab <- nm %in% c("tau2", "p_b1", "QEp", "I2_res"); tol <- if (nm == "I2_res") 1e-5 else if (ab) 1e-7 else 1e-6
+  ok <- if (is.na(tg)) is.na(x) else (!is.na(x) && (if (ab) abs(x - tg) <= tol else abs(x - tg) <= tol * max(abs(tg), 1e-10)))
+  chk[[length(chk) + 1]] <- data.frame(model = TGT$model[i], item = nm, target = tg, got = x, tol = tol, ok = ok)
+}
+chk <- do.call(rbind, chk)
+con <- file(file.path(OUT_DIR, "AT15_REPRO_COMPARISON_v01.csv"), open = "wb"); write.csv(chk, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("Reproduction: %d of %d comparisons within tolerance\n", sum(chk$ok), nrow(chk)))
+if (!all(chk$ok)) guard_fail("guard_c", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons", sum(!chk$ok), nrow(chk)))
+```
+
+```{r write}
+ne <- data.frame(model = c("C4", "L5x"), covariate = c("high_intensity_statin_pct", "lpa_pct_diff (SAP 4.5)"), k = c(1L, 2L), status = "NOT_ESTIMABLE", stringsAsFactors = FALSE)
+o <- res; for (nm in setdiff(names(o), c("model", "covariate", "status", "k", "df"))) o[[nm]] <- ifelse(is.na(o[[nm]]), "", formatC(o[[nm]], digits = 17, format = "g"))
+o$k <- as.character(o$k); o$df <- as.character(o$df)
+for (nm in setdiff(names(o), names(ne))) ne[[nm]] <- ""
+o <- rbind(o, ne[, names(o)])
+con <- file(file.path(OUT_DIR, "AT15_R_RESULTS_v01.csv"), open = "wb"); writeLines(c(paste(names(o), collapse = ","), apply(o, 1, function(r) paste(trimws(r), collapse = ","))), con, sep = "\n", useBytes = TRUE); close(con)
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT15.txt"))
+fl <- list.files(OUT_DIR, pattern = "^(AT15_R_|AT15_REPRO|SESSION_INFO)", full.names = TRUE)
+writeLines(sprintf("%s | %s | %d | %s | %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(fl), file.size(fl), vapply(fl, sha_file, ""), R.version.string), file.path(OUT_DIR, "AT15_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat("AT15 outputs written:", basename(fl), sep = "\n")
+```

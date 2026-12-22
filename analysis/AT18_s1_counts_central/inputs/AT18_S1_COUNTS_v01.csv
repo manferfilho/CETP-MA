@@ -1,0 +1,10 @@
+trial,events_cetp,n_cetp,events_control,n_control,source
+ILLUMINATE,464,7533,373,7534,AT13_INPUT_v03 (AT4 B_OUTCOMES)
+dal-OUTCOMES,656,7938,633,7933,AT13_INPUT_v03 (AT4 B_OUTCOMES)
+dal-GenE,292,3071,327,3076,AT13_INPUT_v03 (AT4 B_OUTCOMES)
+ACCELERATE,779,6038,776,6054,AT13_INPUT_v03 (AT4 B_OUTCOMES)
+REVEAL,1640,15225,1803,15224,AT13_INPUT_v03 (AT4 B_OUTCOMES)
+BROADWAY,70,1686,43,844,AT13_INPUT_v03 (SAP 2.2 sponsor pooled analysis; DR-220)
+BROOKLYN,5,236,5,118,AT13_INPUT_v03 (SAP 2.2 sponsor pooled analysis; DR-220)
+DEFINE,16,808,21,804,AT13_INPUT_v03 (AT4 B_OUTCOMES)
+REALIZE,4,203,0,102,DR-223: REALIZE primary Table 3; prespecified adjudicated cardiovascular SAE composite (CV death; stroke; MI; unstable angina); treated population

@@ -1,0 +1,13 @@
+trial,covariate,assay_variant,timepoint_months,statistic,cetp,control,printed_abs_diff,unit,source_file,page,table_or_figure
+ILLUMINATE,LDLC,single,12,CHANGE_MEAN_ABS,-21.5,0.9,NR,mg/dL,ILLUMINATE_17984165_primary.pdf,2114,Table 2
+ILLUMINATE,APOB,single,3,CHANGE_MEAN_ABS,-10.1,0.6,NR,mg/dL,ILLUMINATE_17984165_primary.pdf,2114,Table 2 (apoB not measured at 12 months: NA)
+dal-OUTCOMES,LDLC,single,12,ACHIEVED_MEAN_DIGITISED,81.615,81.715,NR,mg/dL,dal-OUTCOMES_23126252_primary.pdf,2094,Figure 1 Panel B (digitised; two readings)
+dal-OUTCOMES,APOB,single,3,ACHIEVED_MEDIAN,80.0,80.0,NR,mg/dL,dal-OUTCOMES_23126252_supplement.pdf,22 (pdf p.23),Table S3
+dal-GenE,LDLC,single,6,CHANGE_LSMEAN_ABS,6.8,6.8,NR,mg/dL,dal-GenE_35856777_supplement.pdf,pdf p.16,Supplementary Table 7
+dal-GenE,APOB,single,NR,NR,NR,NR,NR,NR,dal-GenE_35856777_supplement.pdf,NR,NR
+ACCELERATE,LDLC,single,3,ACHIEVED_MEAN,54.7,83.7,NR,mg/dL,ACCELERATE_28514624_primary.pdf,1938,Figure 1 Panel B (values printed under the panel)
+ACCELERATE,APOB,single,3,PCT_CHANGE_MEAN,-15.5,3.8,NR,%,ACCELERATE_28514624_primary.pdf,1939,Table 2 (percentage only: not usable)
+REVEAL,LDLC,beta_quantification,23.5,ACHIEVED_MEAN,53,63,-11,mg/dL,REVEAL_28847206_primary.pdf,1222,Table 2 (random subgroup of 2000; trial midpoint median 716 days)
+REVEAL,LDLC,direct_assay,23.5,ACHIEVED_MEAN,38,64,-26,mg/dL,REVEAL_28847206_primary.pdf,1222,Table 2 (the article states the direct assay underestimates LDL-C on anacetrapib)
+REVEAL,APOB,single,23.5,ACHIEVED_MEAN,54,66,-12,mg/dL,REVEAL_28847206_primary.pdf,1222,Table 2
+REVEAL,NONHDLC,single,23.5,ACHIEVED_MEAN,79,96,-17,mg/dL,REVEAL_28847206_primary.pdf,1222,Table 2

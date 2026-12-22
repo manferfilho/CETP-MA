@@ -1,0 +1,19 @@
+sheet,column,meaning
+forms A to D,trial,Trial acronym.
+forms A to D,form,"A, trial characteristics; B, outcomes; C, lipids; D, safety."
+forms A to D,item,Row of the form. Form A: TRIAL. Form B and form D: the outcome. Form C: the lipid and its time point in months (for example LDL-C|TP:12.0; TP:NR when the time point is not reported).
+forms A to D,field,"Quantity extracted for that row (for example HR, lo, hi, events_cetp, n_control). Fields that begin with ROW. describe the row itself (estimate type, event unit, population, time horizon, components). cetp is the CETP-inhibitor group and control the comparison group."
+forms A to D,status,"VALUE: a number or phrase printed in the report. NR: not reported in the documents read (a real value, never 0). FIGURE_ONLY: given only inside a figure. UNRESOLVED: the reports do not settle it (value left empty)."
+forms A to D,value,"The reconciled value: the number or phrase as printed in the report or, in the coded fields (those that begin with ROW., and statistic, estimate_type, hr_location and early_termination_YN), a code of the form. A text of more than 15 words is not reproduced: it is given in condensed form and begins with [condensed]."
+forms A to D,"extraction_1_status, extraction_1_value","First of the 2 extractions of the cell. Empty when that extraction had no such cell. AMBIGUOUS: the extraction did not settle on one value. A text of more than 15 words is given as in column value when it was the same text, and as [text not reproduced] when it was not."
+forms A to D,"extraction_2_status, extraction_2_value",Second of the 2 extractions of the cell; same conventions.
+forms A to D,extractions_identical,"TRUE when the 2 extractions had the same status and the same value, character for character, in their original wording; FALSE otherwise (including cells present in one extraction only and text fields worded differently)."
+forms A to D,source_document,"File of the report the value was read in; sources.csv gives the trial, the PubMed identifier and the kind of document."
+forms A to D,"pdf_page, printed_page","Page of that file, and page number printed in the report."
+forms A to D,table_or_figure,"Table, figure or section of the report."
+forms A to D,"row_label_as_printed, column_header_as_printed",Labels of the table row and column where the value was read.
+derived_quantities,quantity,"Derived quantity (for example the standard error of a log estimate, an event proportion, a conversion to mmol/L)."
+derived_quantities,derived_value,Its value.
+derived_quantities,rule,Formula used.
+derived_quantities,inputs,Values of the forms that entered the formula.
+sources,"source_document, trial, pmid, document, cells","One row per report file: trial, PubMed identifier, kind of document, and number of cells of the forms read in it."

@@ -1,0 +1,5 @@
+2026-12-22 04:34:13 | AT8_R_BAYES_v03.csv | 9661 bytes | sha256 e1809a3947aa5739f6addcf8821ecb4f958c416aec4e221a0240394816ba6692 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1 | bayesmeta 3.5
+2026-12-22 04:34:13 | AT8_R_COUNTRR_v03.csv | 1350 bytes | sha256 c624b672c8c1b508ed85aac074471f83250c0c8468d599002ec94c3d9c07ba1c | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1 | bayesmeta 3.5
+2026-12-22 04:34:13 | AT8_R_PRIORS_v03.csv | 301 bytes | sha256 816d0a4dc304824c91c24ae68c92ee033dfde5d217add31f25826ae351472fa3 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1 | bayesmeta 3.5
+2026-12-22 04:34:13 | AT8_R_SENS_v03.csv | 3636 bytes | sha256 f1f3f8f0af3b738c552443fd80f409fb111e887859c19d279147b54cddabf4b5 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1 | bayesmeta 3.5
+2026-12-22 04:34:13 | AT8_REPRO_COMPARISON_v03.csv | 99781 bytes | sha256 3bbd21e2eb1e86d0d0ab2da7a9ed5198045cc241baf3375bfaf5bf6cddb5ae22 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1 | bayesmeta 3.5

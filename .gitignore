@@ -1,0 +1,13 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.quarto/
+# written when the code is run; not stored in the repository
+analysis/**/FIGURES/
+analysis/**/RENDER_LOGS/
+analysis/**/*.html
+analysis/**/*_files/
+analysis/**/*.knit.md
+analysis/**/*_PROGRESS.txt
+analysis/common/TABLES/

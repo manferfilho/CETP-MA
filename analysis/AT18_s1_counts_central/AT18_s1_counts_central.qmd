@@ -1,0 +1,176 @@
+---
+title: "AT18: S1 count-based MACE with the REALIZE composite, and the central illustration"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+Part 1: count-based MACE model of sensitivity set S1 with the REALIZE composite. Part 2: the central illustration, drawn only from values that earlier steps wrote (AT7, AT8, AT9, AT11 and AT16; each file is checked by its sha256 before it is read). Reads `inputs/AT18_S1_COUNTS_v01.csv` and those files; writes tables to `R_OUT/` and the figure to `FIGURES/`. Guard (a) checks each input file (sha256 and hardcoded counts); guard (b) checks that no drawn text leaves the figure and re-reads the exported PNG; guard (c) compares every drawn or written value with the reproduction targets hardcoded in this file. A guard that fails stops the run and writes a diagnostic file to `RENDER_LOGS/`.
+
+```{r}
+#| label: seed
+set.seed(20260902)
+# Nothing here is stochastic (REML, Knapp-Hartung and drawing are deterministic). Seed declared by DP-11 (D4).
+```
+
+```{r}
+#| label: house
+root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+if (!nzchar(root)) root <- Sys.getenv("AT18_PROJECT_DIR", unset = "")
+if (!nzchar(root)) { root <- normalizePath(getwd(), winslash = "/"); while (!file.exists(file.path(root, "CETP-MA.Rproj")) && dirname(root) != root) root <- dirname(root) }
+stopifnot(file.exists(file.path(root, "CETP-MA.Rproj")))
+Sys.setenv(CETP_PROJECT_DIR = root)
+source(file.path(root, "analysis", "common", "HOUSE_FUNCTIONS_v02.R"), encoding = "UTF-8")
+stopifnot(HOUSE_VERSION == "HOUSE_FUNCTIONS_v02")
+suppressPackageStartupMessages(library(metafor))
+ANALYSIS <- "AT18_S1COUNTS_CENTRAL"
+STEP_DIR <- file.path(PROJECT_DIR, "analysis", "AT18_s1_counts_central")
+stopifnot(dir.exists(STEP_DIR))
+FIG_DIR <- file.path(STEP_DIR, "FIGURES"); LOG_DIR <- file.path(STEP_DIR, "RENDER_LOGS"); ANALYSIS_DIR <- STEP_DIR   # figures, logs and session information go to the folder of this step
+for (dd in c(FIG_DIR, LOG_DIR, file.path(STEP_DIR, "R_OUT"))) dir.create(dd, showWarnings = FALSE)
+STEPS_DIR <- file.path(PROJECT_DIR, "analysis")
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)
+EN <- "\u2013"; MINUS <- "\u2212"
+```
+
+## Part 1: S1 count-based MACE (DR-223)
+
+```{r}
+#| label: s1counts
+F_S1 <- file.path(STEP_DIR, "inputs", "AT18_S1_COUNTS_v01.csv")
+if (file_hash(F_S1) != "3e348444c5860bfe09d19e1973d16d75e0be3b8ad25a8c8a9e03901f586701f8") guard_fail(ANALYSIS, "guard_a_sha", data.frame(file = F_S1, found = file_hash(F_S1)), "S1 count input differs from the one this QMD was written for")
+s1 <- read.csv(F_S1, stringsAsFactors = FALSE)
+s1 <- count_guard(s1, key = "trial", expect_k = 9, expect_N = 84427, expect_events = 7907, n_cols = c("n_cetp", "n_control"), event_cols = c("events_cetp", "events_control"), analysis = ANALYSIS, label = "S1 MACE counts")
+fit_s1 <- function(x) {
+  es <- escalc(measure = "RR", ai = x$events_cetp, n1i = x$n_cetp, ci = x$events_control, n2i = x$n_control, add = 1/2, to = "only0", drop00 = TRUE)
+  re <- rma(yi = es$yi, vi = es$vi, method = "REML", test = "knha", control = ctl_reml); fe <- rma(yi = es$yi, vi = es$vi, method = "FE")
+  tp <- qt(0.975, re$k - 2); sp <- sqrt(re$tau2 + re$se^2); mu <- as.numeric(re$beta)
+  data.frame(k = re$k, rr = exp(mu), lo = exp(re$ci.lb), hi = exp(re$ci.ub), pi_lo = exp(mu - tp * sp), pi_hi = exp(mu + tp * sp), tau2 = re$tau2,
+             fe = exp(as.numeric(fe$beta)), fe_lo = exp(fe$ci.lb), fe_hi = exp(fe$ci.ub), Q = fe$QE, I2 = fe$I2)
+}
+res1 <- rbind(cbind(model = "S1_with_REALIZE", fit_s1(s1)), cbind(model = "S1_without_REALIZE", fit_s1(s1[s1$trial != "REALIZE", ])))
+print(res1, digits = 5, row.names = FALSE)
+TP1 <- read.csv(text = "model,k,rr,lo,hi,pi_lo,pi_hi,tau2,fe,fe_lo,fe_hi,Q,I2
+S1_with_REALIZE,9,0.98572256600484898,0.8729812400554483,1.1130238916353672,0.73866639921152544,1.3154097413505621,0.012114285373166148,0.9742207143696916,0.93430849950014672,1.0158379173632286,24.392610760727504,67.203182642178959
+S1_without_REALIZE,8,0.98377109579711408,0.86883810601442091,1.1139078295787719,0.72938829756514845,1.3268729045373953,0.012189851873212117,0.97391113878763469,0.9340075751810667,1.0155195005466104,23.318174258565481,69.980497090467182", stringsAsFactors = FALSE)
+for (m in TP1$model) for (nm in setdiff(names(TP1), "model")) {
+  tg <- TP1[[nm]][TP1$model == m]; tl <- if (nm %in% c("k")) 0 else if (nm == "I2") 1e-4 else if (nm == "tau2") 1e-7 else max(1e-7, 1e-6 * abs(tg))
+  assert_repro(paste(m, nm), res1[[nm]][res1$model == m], tg, tol = tl, analysis = ANALYSIS)
+}
+# the earlier S1 count result without REALIZE, from the AT8 v03 run (AT8_R_COUNTRR_v03.csv)
+assert_repro("S1 without REALIZE vs AT8 v03 rr", res1$rr[2], 0.9837710956, tol = 1e-8, analysis = ANALYSIS)
+assert_repro("S1 without REALIZE vs AT8 v03 PI upper", res1$pi_hi[2], 1.3268729078, tol = 1e-8, analysis = ANALYSIS)
+```
+
+## Part 2: central illustration, values read from the R outputs
+
+```{r}
+#| label: central-data
+SRC <- list(at7 = c("AT7_pairwise/R_OUT/AT7_R_POOLED_v03.csv", "b64849a87ff7bf357bf07bc696fb3f53810f4d4cebc2c738ed9ec240055c09d3"),
+            at8 = c("AT8_sensitivity_bayes/R_OUT/AT8_R_BAYES_v03.csv", "e1809a3947aa5739f6addcf8821ecb4f958c416aec4e221a0240394816ba6692"),
+            at9 = c("AT9_trial_sequential/R_OUT/AT9_R_LOOKS_v02.csv", "ee0722712d79cfe4de09cb85f7b500bb7f38a07928861dd2195cac91f193a681"),
+            at11m = c("AT11_metaregression/R_OUT/AT11_R_MODELS_v01.csv", "0e811216cdaee0134417293d5088d7da5e732f460eee2b310be53c697dafadf7"),
+            at11p = c("AT11_metaregression/R_OUT/AT11_R_PRED_v01.csv", "138cfe34ffd2f66cc6e968e1228589e67eea26f6f7d24d83623c55c70adeeb41"),
+            at16 = c("AT16_reconstructed_data/R_OUT/AT16_R_STACKED_v06.csv", "545242f401a70c524028c6333725da49f8ab5becaca941c1797c987133f72f82"))
+got <- vapply(SRC, function(s) file_hash(file.path(STEPS_DIR, s[1])), "")
+if (!all(got == vapply(SRC, `[`, "", 2))) guard_fail(ANALYSIS, "guard_a_sha", data.frame(file = vapply(SRC, `[`, "", 1), expected = vapply(SRC, `[`, "", 2), found = got), "a source file differs from the one this QMD was written for")
+rd <- function(k) read.csv(file.path(STEPS_DIR, SRC[[k]][1]), stringsAsFactors = FALSE)
+p7 <- rd("at7"); b8 <- rd("at8"); t9 <- rd("at9"); m11 <- rd("at11m"); p11 <- rd("at11p"); s16 <- rd("at16")
+g7 <- function(s, o) p7[p7$set == s & p7$outcome == o, ]
+V <- list(mace = g7("main", "MACE"), s2 = g7("S2", "MACE"), death = g7("main", "DEATH"),
+          bay = b8[b8$set == "main" & b8$outcome == "MACE" & b8$mu_prior == "vague" & b8$tau_prior == "turner_class", ],
+          tsa = { x <- t9[t9$set == "main" & t9$par == "P15_90" & t9$variant == "V1", ]; x[x$row == 5, ] },
+          l1 = m11[m11$model == "L1", ], pred = p11[p11$model == "L1" & abs(p11$delta + 0.75) < 1e-9, ], ipd = s16)
+stopifnot(all(vapply(V, nrow, 1L) == 1L))
+CHK <- c(mace_hr = V$mace$hr, 1.0074099693, mace_lo = V$mace$ci_lo, 0.8536806774, mace_hi = V$mace$ci_hi, 1.1888225576, mace_pilo = V$mace$pi_lo, 0.6660969655, mace_pihi = V$mace$pi_hi, 1.5236142766,
+         s2_hr = V$s2$hr, 0.9600321984, s2_lo = V$s2$ci_lo, 0.8506120496, s2_hi = V$s2$ci_hi, 1.0835278226, d_hr = V$death$hr, 1.0104637604, d_lo = V$death$ci_lo, 0.7861036166, d_hi = V$death$ci_hi, 1.2988580507,
+         p1 = V$bay$P_lt_1.00, 0.4609121330, p90 = V$bay$P_lt_0.90, 0.0532579297, z = V$tsa$z_random, 0.1248116840, frac = V$tsa$sma_timing, 0.7393108827,
+         hrl = V$l1$hr_per_1unit_lower, 1.0572401919, hrl_lo = V$l1$hr_per_1unit_lower_ci_lo, 0.5487599957, hrl_hi = V$l1$hr_per_1unit_lower_ci_hi, 2.0368773819,
+         pr = V$pred$hr, 0.9854846118, pr_lo = V$pred$pi_lo, 0.6098791237, pr_hi = V$pred$pi_hi, 1.5924137788,
+         cox = V$ipd$cox_hr, 0.96089189861211799, cox_lo = V$ipd$cox_lo, 0.91533305098125328, cox_hi = V$ipd$cox_hi, 1.0087183455558528, e12 = V$ipd$hr_0_12, 1.0514760709911837, e12_lo = V$ipd$hr_0_12_lo, 0.97296434967154366, e12_hi = V$ipd$hr_0_12_hi, 1.136323163577668,
+         a12 = V$ipd$hr_after_12, 0.90668822760273027, a12_lo = V$ipd$hr_after_12_lo, 0.85190653454591303, a12_hi = V$ipd$hr_after_12_hi, 0.9649926473583994)
+M <- matrix(CHK, ncol = 2, byrow = TRUE); nms <- names(CHK)[seq(1, length(CHK), 2)]
+for (i in seq_len(nrow(M))) assert_repro(paste("central", nms[i]), M[i, 1], M[i, 2], tol = 1e-9, analysis = ANALYSIS)
+CTT075 <- 0.78^0.75   # CTT relationship (HR 0.78 per 1 mmol/L) applied to a 0.75 mmol/L difference
+rt <- repro_table(); con <- file(file.path(STEP_DIR, "R_OUT", "AT18_REPRO_v02.csv"), open = "wb"); write.csv(rt, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("[guard c] %d of %d reproduced\n", sum(rt$pass), nrow(rt)))
+f10 <- function(v) ifelse(is.na(v), "", sprintf("%.10f", v)); ro <- res1; for (nm in names(ro)[-1]) ro[[nm]] <- f10(ro[[nm]])
+con <- file(file.path(STEP_DIR, "R_OUT", "AT18_R_S1_COUNTS_v02.csv"), open = "wb"); writeLines(c(paste(names(ro), collapse = ","), apply(ro, 1, paste, collapse = ",")), con, sep = "\n"); close(con)
+```
+
+```{r}
+#| label: central-draw
+ci <- function(e, l, h) sprintf("%.2f (%.2f%s%.2f)", e, l, EN, h)
+draw_central <- function() {
+  par(mfrow = c(1, 1), oma = c(0, 0, 0, 0), mar = c(0, 0, 0, 0), mgp = c(3, 1, 0), tcl = -0.5, las = 0, cex = 1, xpd = FALSE)
+  plot(NA, xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i", axes = FALSE, xlab = "", ylab = "")
+  g_text(0.5, 0.955, "CETP inhibition and major adverse cardiovascular events (MACE)", cex = 1.35, font = 2)
+  g_text(0.5, 0.915, "Pre-registered meta-analysis of randomised outcome trials, frozen before the PREVAIL trial reports", cex = 1.0)
+  g_text(0.5, 0.877, "5 trials; 79,626 participants; 7,743 with MACE; torcetrapib, dalcetrapib, evacetrapib, anacetrapib (PROSPERO CRD420261498000)", cex = 0.92)
+  box <- function(x0, x1, y0, y1, title) { g_rect(x0, y0, x1, y1, label = paste("box", title), col = "#F4F8FB", border = HOUSE_COL_DIAMOND_BORDER, lwd = 1.2); g_text(x0 + 0.015, y1 - 0.035, title, cex = 1.05, font = 2, adj = c(0, 0.5)) }
+  # forest helper inside a box
+  forest_rows <- function(x0, x1, ytop, rows, ticks, label_w = 0.55) {
+    fx <- c(x0 + label_w * (x1 - x0), x1 - 0.03); lr <- log(range(ticks)); mx <- function(v) fx[1] + (log(v) - lr[1]) / diff(lr) * diff(fx)
+    n <- length(rows); yy <- ytop - (seq_len(n) - 1) * 0.062
+    g_segments(mx(1), yy[n] - 0.035, mx(1), yy[1] + 0.03, label = "ref", col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+    for (i in seq_len(n)) {
+      r <- rows[[i]]; y <- yy[i]
+      g_text(x0 + 0.015, y + 0.012, r$lab, cex = 0.86, font = 2, adj = c(0, 0.5)); g_text(x0 + 0.015, y - 0.014, r$txt, cex = 0.82, adj = c(0, 0.5))
+      if (!is.null(r$pi)) g_segments(mx(r$pi[1]), y - 0.011, mx(r$pi[2]), y - 0.011, label = "pi", col = HOUSE_COL_DIAMOND_BORDER, lwd = 1.6)
+      if (!is.null(r$lo)) { h <- 0.013; polygon(mx(c(r$lo, r$e, r$hi, r$e)), c(y, y + h, y, y - h), col = HOUSE_COL_DIAMOND_FILL, border = HOUSE_COL_DIAMOND_BORDER, lwd = 1.1); geom_record("diamond", r$lab, mx(r$lo), mx(r$hi), y - h, y + h) }
+      else points(mx(r$e), y, pch = 18, cex = 1.6, col = "grey25")
+    }
+    ya <- yy[n] - 0.045; g_segments(mx(min(ticks)), ya, mx(max(ticks)), ya, label = "axis")
+    for (v in ticks) { g_segments(mx(v), ya, mx(v), ya - 0.008, label = "tick"); g_text(mx(v), ya - 0.022, as.character(v), cex = 0.78) }
+    g_text(mx(1), ya - 0.046, "Hazard ratio", cex = 0.8)
+  }
+  # A: class effect
+  box(0.02, 0.49, 0.47, 0.85, "A  Class effect")
+  forest_rows(0.02, 0.49, 0.755, list(
+    list(lab = "MACE, 5 trials", txt = paste0("HR ", ci(V$mace$hr, V$mace$ci_lo, V$mace$ci_hi), "; PI ", sprintf("%.2f%s%.2f", V$mace$pi_lo, EN, V$mace$pi_hi)), e = V$mace$hr, lo = V$mace$ci_lo, hi = V$mace$ci_hi, pi = c(V$mace$pi_lo, V$mace$pi_hi)),
+    list(lab = "MACE without torcetrapib", txt = paste0("HR ", ci(V$s2$hr, V$s2$ci_lo, V$s2$ci_hi)), e = V$s2$hr, lo = V$s2$ci_lo, hi = V$s2$ci_hi),
+    list(lab = "All-cause death, 5 trials", txt = paste0("HR ", ci(V$death$hr, V$death$ci_lo, V$death$ci_hi)), e = V$death$hr, lo = V$death$ci_lo, hi = V$death$ci_hi)), c(0.5, 0.7, 1, 1.5, 2))
+  # B: time course
+  box(0.51, 0.98, 0.47, 0.85, "B  Time course (reconstructed patient data)")
+  forest_rows(0.51, 0.98, 0.755, list(
+    list(lab = "First 12 months", txt = paste0("HR ", ci(V$ipd$hr_0_12, V$ipd$hr_0_12_lo, V$ipd$hr_0_12_hi)), e = V$ipd$hr_0_12, lo = V$ipd$hr_0_12_lo, hi = V$ipd$hr_0_12_hi),
+    list(lab = "After 12 months", txt = paste0("HR ", ci(V$ipd$hr_after_12, V$ipd$hr_after_12_lo, V$ipd$hr_after_12_hi)), e = V$ipd$hr_after_12, lo = V$ipd$hr_after_12_lo, hi = V$ipd$hr_after_12_hi),
+    list(lab = "Whole follow-up, 4 trials", txt = paste0("HR ", ci(V$ipd$cox_hr, V$ipd$cox_lo, V$ipd$cox_hi)), e = V$ipd$cox_hr, lo = V$ipd$cox_lo, hi = V$ipd$cox_hi)), c(0.7, 1, 1.5))
+  # C: certainty and sufficiency
+  box(0.02, 0.49, 0.115, 0.45, "C  How likely is a benefit?")
+  g_text(0.035, 0.355, sprintf("Bayesian posterior (vague prior): P(HR < 1) = %.2f", V$bay$P_lt_1.00), cex = 0.9, adj = c(0, 0.5))
+  g_text(0.035, 0.322, sprintf("P(HR < 0.90), a reduction of at least 10%%: %.2f", V$bay$P_lt_0.90), cex = 0.9, adj = c(0, 0.5))
+  g_text(0.035, 0.265, "Trial sequential analysis (15% relative risk reduction):", cex = 0.9, adj = c(0, 0.5))
+  bx <- c(0.035, 0.455); by <- c(0.205, 0.235)
+  g_rect(bx[1], by[1], bx[2], by[2], label = "bar frame", col = "white", border = "grey40")
+  g_rect(bx[1], by[1], bx[1] + V$tsa$sma_timing * diff(bx), by[2], label = "bar fill", col = HOUSE_COL_DIAMOND_FILL, border = NA)
+  g_text(bx[1] + V$tsa$sma_timing * diff(bx) / 2, mean(by), sprintf("%.0f%% of the required information", 100 * V$tsa$sma_timing), cex = 0.82)
+  g_text(0.035, 0.170, sprintf("Cumulative Z = %.2f; no efficacy boundary crossed", V$tsa$z_random), cex = 0.86, adj = c(0, 0.5))
+  # D: LDL-C and PREVAIL
+  box(0.51, 0.98, 0.115, 0.45, "D  LDL-C lowering and the frozen PREVAIL reference")
+  g_text(0.525, 0.372, paste0("Across 4 trials: HR ", ci(V$l1$hr_per_1unit_lower, V$l1$hr_per_1unit_lower_ci_lo, V$l1$hr_per_1unit_lower_ci_hi), " per 1 mmol/L lower LDL-C"), cex = 0.86, adj = c(0, 0.5))
+  g_text(0.525, 0.343, "(CTT expectation 0.78): neither confirmed nor excluded", cex = 0.86, adj = c(0, 0.5))
+  forest_rows(0.51, 0.98, 0.285, list(
+    list(lab = paste0("Frozen prediction, ", MINUS, "0.75 mmol/L"), txt = paste0("HR ", sprintf("%.2f", V$pred$hr), "; 95% PI ", sprintf("%.2f%s%.2f", V$pred$pi_lo, EN, V$pred$pi_hi)), e = V$pred$hr, lo = V$pred$pi_lo, hi = V$pred$pi_hi),
+    list(lab = paste0("CTT expectation, ", MINUS, "0.75 mmol/L"), txt = sprintf("HR %.2f", CTT075), e = CTT075)), c(0.5, 0.7, 1, 1.5, 2))
+  g_text(0.5, c(0.090, 0.062), c("No class benefit of CETP inhibition on MACE or death; large heterogeneity between drugs.", "The frozen models are the reference against which PREVAIL will be judged."), cex = 0.95, font = 2)
+  g_text(0.5, 0.030, "PI: 95% prediction interval. Random effects (REML, Hartung-Knapp-Sidik-Jonkman). PREVAIL results were not read.", cex = 0.8)
+}
+```
+
+```{r}
+#| label: preview
+#| fig-width: 11
+#| fig-height: 9
+geom_reset("AT18_CENTRAL"); draw_central(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+## Export (byte-identical export_all) and guard (b) on the PNG
+
+```{r}
+#| label: export
+pc <- export_with_guards(draw_central, stub = "AT18_Central_Illustration_v02", width = 11, height = 9, analysis = ANALYSIS)
+print(pc)
+write_session_info(ANALYSIS)
+```

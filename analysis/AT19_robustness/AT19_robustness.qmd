@@ -1,0 +1,354 @@
+---
+title: "AT19: post hoc robustness and completeness sensitivity analyses"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Post hoc robustness and completeness sensitivity analyses: leave-one-out in the main set; other definitions of stroke, cancer and discontinuation; one-stage and two-stage models of the reconstructed data by period; dal-OUTCOMES with its 2 arm labels transposed; and all-cause death with the heterogeneity prior of its own outcome class. Reads `inputs/AT19_INPUT_v01.csv`, `../AT16_reconstructed_data/R_OUT/AT16_R_IPD_v06.csv` and `../AT16_reconstructed_data/inputs/AT16_TARGETS_v01.csv`; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic (REML, Cox, numerical integration); the seed is declared for the house standard
+```
+
+```{r paths}
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR  <- file.path(PROJECT_DIR, "analysis", "AT19_robustness")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT"); dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(bayesmeta); library(survival); library(digest) })
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "| bayesmeta", as.character(packageVersion("bayesmeta")), "| survival", as.character(packageVersion("survival")), "|", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT19_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  con <- file(f, open = "wb"); write.csv(diag, con, row.names = FALSE, eol = "\n"); close(con)
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+prog_line <- function(txt) cat(sprintf("%s | %s\n", format(Sys.time(), "%H:%M:%S"), txt), file = file.path(OUT_DIR, "AT19_PROGRESS.txt"), append = TRUE)   # the render console shows nothing until the end
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)
+zc <- qnorm(0.975)
+MAIN <- c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL")
+ACC  <- c("ILLUMINATE", "dal-GenE", "ACCELERATE", "REVEAL")   # accepted by the rule of SAP 7.2 in the frozen stage AT16
+prog_line("AT19 started")
+```
+
+```{r data}
+# Guard (a): the three input files exist, have the sha256 this QMD was written for, and give the hardcoded counts.
+inp      <- file.path(STEP_DIR, "inputs", "AT19_INPUT_v01.csv")
+ipd_path <- file.path(PROJECT_DIR, "analysis", "AT16_reconstructed_data", "R_OUT", "AT16_R_IPD_v06.csv")
+tgt_path <- file.path(PROJECT_DIR, "analysis", "AT16_reconstructed_data", "inputs", "AT16_TARGETS_v01.csv")
+files <- c(inp, ipd_path, tgt_path)
+if (!all(file.exists(files))) guard_fail("guard_a", data.frame(file = files, exists = file.exists(files)), "an input file is missing")
+SHA <- c("f86259b9f0c5e962c9a0bc60a67c51850e7e8c79a2420b3885bf80c9ed69c653", "385a57718f1ba186fb27321aaf174238071b472f2fd6dd185d1e23ac8b336e30", "3df064293989c0355d4f118fcb396b60aa7f8818474c4fdda92e49340bc70632")
+found <- vapply(files, sha_file, "")
+if (!identical(unname(found), SHA)) guard_fail("guard_a", data.frame(file = files, expected = SHA, found = unname(found)), "an input file differs from the one this QMD was written for (sha256)")
+d <- read.csv(inp, colClasses = "character", na.strings = character(0), stringsAsFactors = FALSE)
+num <- function(x) suppressWarnings(ifelse(x == "", NA_real_, as.numeric(x)))   # "" is not reported
+ipd <- read.csv(ipd_path, stringsAsFactors = FALSE)
+G   <- read.csv(tgt_path, stringsAsFactors = FALSE)
+cnt_ok <- c(nrow(d) == 24L, sum(d$block == "LOO") == 10L, sum(d$block == "STROKE") == 5L, sum(d$block == "CANCER") == 5L, sum(d$block == "DISCONTINUATION") == 4L, sum(d$added == "1") == 4L,
+            sum(d$est != "") == 16L, sum(num(d$events_cetp)) == 10556, sum(num(d$events_control)) == 10327,
+            nrow(ipd) == 79626L, identical(names(ipd), c("trial", "arm", "cetp", "time", "event")), setequal(unique(ipd$trial), MAIN), !anyNA(ipd$time), all(ipd$cetp %in% c(0L, 1L)), all(ipd$event %in% c(0L, 1L)),
+            identical(as.integer(tapply(ipd$event, ipd$trial, sum)[MAIN]), c(849L, 1272L, 628L, 1585L, 3459L)), identical(as.integer(table(ipd$trial)[MAIN]), c(15067L, 15871L, 6147L, 12092L, 30449L)),
+            nrow(G) == 10L, sum(G$trial == "dal-OUTCOMES") == 2L)
+if (!all(cnt_ok)) guard_fail("guard_a", data.frame(check = c("rows24", "loo10", "stroke5", "cancer5", "discontinuation4", "added4", "estimates16", "sum_events_cetp", "sum_events_control",
+                                                             "ipd_rows", "ipd_columns", "ipd_trials", "ipd_time_complete", "ipd_cetp01", "ipd_event01", "ipd_events_by_trial", "ipd_n_by_trial", "targets_rows", "targets_dalout"), ok = cnt_ok), "read-and-count guard failed")
+prog_line("inputs read and checked")
+```
+
+```{r pooled}
+# Blocks (1) and (2). Same model code as the frozen stages AT7, AT8 and AT14: metafor REML with the Hartung-Knapp-Sidik-Jonkman interval; prediction interval with t(k-2) and sqrt(tau2 + se^2); fixed effect.
+one <- function(yi, vi) {
+  k <- length(yi)
+  fe <- rma(yi = yi, vi = vi, method = "FE")
+  re <- tryCatch(rma(yi = yi, vi = vi, method = "REML", test = "knha", control = ctl_reml),   # the control of the frozen stages; the fallback is used only if its Fisher scoring does not converge
+                 error = function(err) { message("REML fallback (step halving) used: ", conditionMessage(err)); rma(yi = yi, vi = vi, method = "REML", test = "knha", control = list(threshold = 1e-10, maxiter = 10000, stepadj = 0.5)) })
+  mu <- as.numeric(re$beta)
+  if (k >= 3) { tp <- qt(0.975, k - 2); sp <- sqrt(re$tau2 + re$se^2); pl <- exp(mu - tp * sp); ph <- exp(mu + tp * sp) } else { pl <- NA_real_; ph <- NA_real_ }
+  data.frame(k = k, est = exp(mu), lo = exp(re$ci.lb), hi = exp(re$ci.ub), pi_lo = pl, pi_hi = ph, tau2 = re$tau2,
+             fe = exp(as.numeric(fe$beta)), fe_lo = exp(fe$ci.lb), fe_hi = exp(fe$ci.ub), Q = fe$QE, I2 = fe$I2, stringsAsFactors = FALSE)
+}
+yv_hr <- function(x) list(yi = log(num(x$est)), vi = ((log(num(x$hi)) - log(num(x$lo))) / (2 * zc))^2)
+yv_rr <- function(x) {
+  es <- escalc(measure = "RR", ai = num(x$events_cetp), n1i = num(x$n_cetp), ci = num(x$events_control), n2i = num(x$n_control), add = 1/2, to = "only0", drop00 = TRUE)
+  list(yi = as.numeric(es$yi), vi = as.numeric(es$vi))
+}
+# (1) leave-one-out, main set, hazard-ratio scale (hazard ratio or the REVEAL rate ratio, as printed)
+loo <- list()
+for (oc in c("MACE", "DEATH")) {
+  x <- d[d$block == "LOO" & d$outcome == oc, ]; x <- x[match(MAIN, x$trial), ]; stopifnot(nrow(x) == 5L, !anyNA(x$trial))
+  for (om in MAIN) {
+    s <- x[x$trial != om, ]; e <- yv_hr(s); stopifnot(all(is.finite(e$yi)), all(is.finite(e$vi)))
+    loo[[length(loo) + 1]] <- cbind(data.frame(outcome = oc, omitted = om, trials = paste(s$trial, collapse = ";"), stringsAsFactors = FALSE), one(e$yi, e$vi))
+  }
+}
+loo <- do.call(rbind, loo)
+print(loo[, c("outcome", "omitted", "k", "est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "I2")], digits = 4, row.names = FALSE)
+# (2) outcome definitions and completeness
+mk <- function(block, outcome, measure, variant, trials) {
+  x <- d[d$block == block, ]; x <- x[match(trials, x$trial), ]; stopifnot(nrow(x) == length(trials), !anyNA(x$trial))
+  e <- if (measure == "HR") yv_hr(x) else yv_rr(x); stopifnot(all(is.finite(e$yi)), all(is.finite(e$vi)))
+  cbind(data.frame(outcome = outcome, measure = measure, variant = variant, trials = paste(trials, collapse = ";"), stringsAsFactors = FALSE), one(e$yi, e$vi))
+}
+S_FROZEN <- c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "REVEAL"); S_ISCH <- c("ILLUMINATE", "dal-OUTCOMES", "REVEAL"); S_ALL <- c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "REVEAL", "ACCELERATE")
+C_FROZEN <- c("ILLUMINATE", "dal-OUTCOMES", "REVEAL"); D_FROZEN <- c("ILLUMINATE", "dal-OUTCOMES", "ACCELERATE")
+sens <- list(
+  mk("STROKE", "Stroke", "HR", "as frozen", S_FROZEN),
+  mk("STROKE", "Stroke", "HR", "ischemic or presumed ischemic only", S_ISCH),
+  mk("STROKE", "Stroke", "HR", "stroke as reported in the 5 trials", S_ALL),
+  mk("STROKE", "Stroke", "RR_counts", "as frozen", S_FROZEN),
+  mk("STROKE", "Stroke", "RR_counts", "ischemic or presumed ischemic only", S_ISCH),
+  mk("STROKE", "Stroke", "RR_counts", "stroke as reported in the 5 trials", S_ALL),
+  mk("CANCER", "Cancer", "RR_counts", "as frozen", C_FROZEN),
+  mk("CANCER", "Cancer", "RR_counts", "with dal-GenE neoplasm SAE", c(C_FROZEN, "dal-GenE (neoplasm SAE)")),
+  mk("CANCER", "Cancer", "RR_counts", "with dal-GenE neoplasm AE", c(C_FROZEN, "dal-GenE (neoplasm AE)")),
+  mk("DISCONTINUATION", "Discontinuation for adverse events", "RR_counts", "as frozen", D_FROZEN),
+  mk("DISCONTINUATION", "Discontinuation for adverse events", "RR_counts", "with REVEAL", c(D_FROZEN, "REVEAL")))
+sens <- do.call(rbind, sens)
+print(sens[, c("outcome", "measure", "variant", "k", "est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "I2")], digits = 4, row.names = FALSE)
+# trial-level risk ratios of the discontinuation block (shown in the report; computed from the counts)
+dx <- d[d$block == "DISCONTINUATION", ]; e <- yv_rr(dx)
+disc_trials <- data.frame(trial = dx$trial, events_cetp = dx$events_cetp, n_cetp = dx$n_cetp, events_control = dx$events_control, n_control = dx$n_control,
+                          rr = exp(e$yi), lo = exp(e$yi - zc * sqrt(e$vi)), hi = exp(e$yi + zc * sqrt(e$vi)), stringsAsFactors = FALSE)
+print(disc_trials, digits = 4, row.names = FALSE)
+prog_line("pooled blocks done")
+```
+
+```{r ipd}
+# Blocks (3) and (4). Periods as in the frozen stage AT16: 0 to 12 months (events after 12 months censored at 12) and beyond 12 months in those at risk at 12 months.
+early <- function(x) { x$event[x$time > 12] <- 0L; x$time <- pmin(x$time, 12); x }
+late  <- function(x) x[x$time > 12, ]
+PER <- list(whole = function(x) x, "0-12" = early, ">12" = late)
+per_trial <- function(dat, label) {
+  out <- list()
+  for (tr in intersect(MAIN, unique(dat$trial))) for (pn in names(PER)) {
+    x <- PER[[pn]](dat[dat$trial == tr, ]); f <- coxph(Surv(time, event) ~ cetp, data = x); b <- unname(coef(f)); se <- sqrt(f$var[1, 1])
+    out[[length(out) + 1]] <- data.frame(data = label, trial = tr, period = pn, n = nrow(x), events = as.integer(sum(x$event)), hr = exp(b), lo = exp(b - zc * se), hi = exp(b + zc * se), loghr = b, se = se, stringsAsFactors = FALSE)
+  }
+  do.call(rbind, out)
+}
+two_stage <- function(pt, trials, label) {
+  out <- list()
+  for (pn in names(PER)) {
+    x <- pt[pt$period == pn & pt$trial %in% trials, ]; x <- x[match(trials, x$trial), ]; stopifnot(nrow(x) == length(trials), !anyNA(x$trial))
+    out[[length(out) + 1]] <- cbind(data.frame(data = label, period = pn, trials = paste(trials, collapse = ";"), stringsAsFactors = FALSE), one(x$loghr, x$se^2))
+  }
+  do.call(rbind, out)
+}
+one_stage <- function(dat, label) {   # the registered model (SAP 7.3): Cox stratified by trial, common treatment effect; robust standard error for the whole follow-up, as in AT16
+  f1 <- coxph(Surv(time, event) ~ cetp + strata(trial), data = dat, robust = TRUE); b <- unname(coef(f1)); se_r <- sqrt(f1$var[1, 1]); se_n <- sqrt(f1$naive.var[1, 1])
+  z <- cox.zph(coxph(Surv(time, event) ~ cetp + strata(trial), data = dat), transform = "km")
+  e <- early(dat); l <- late(dat)
+  f3 <- coxph(Surv(time, event) ~ cetp + strata(trial), data = e); f4 <- coxph(Surv(time, event) ~ cetp + strata(trial), data = l)
+  b3 <- unname(coef(f3)); s3 <- sqrt(f3$var[1, 1]); b4 <- unname(coef(f4)); s4 <- sqrt(f4$var[1, 1])
+  data.frame(data = label, period = c("whole", "0-12", ">12"), n = c(nrow(dat), nrow(e), nrow(l)), events = as.integer(c(sum(dat$event), sum(e$event), sum(l$event))),
+             hr = exp(c(b, b3, b4)), lo_model = exp(c(b - zc * se_n, b3 - zc * s3, b4 - zc * s4)), hi_model = exp(c(b + zc * se_n, b3 + zc * s3, b4 + zc * s4)),
+             lo_robust = c(exp(b - zc * se_r), NA_real_, NA_real_), hi_robust = c(exp(b + zc * se_r), NA_real_, NA_real_), schoenfeld_p = c(z$table["cetp", "p"], NA_real_, NA_real_), stringsAsFactors = FALSE)
+}
+# (3) the 4 accepted trials, arms as labeled
+d4 <- ipd[ipd$trial %in% ACC, ]
+pt4 <- per_trial(d4, "as labeled"); ts4 <- two_stage(pt4, ACC, "accepted trials (4)"); os4 <- one_stage(d4, "accepted trials (4)")
+# (4) dal-OUTCOMES with the two arm labels transposed (assumption: the labels of the two curves in the published figure are exchanged)
+t5 <- ipd; m <- t5$trial == "dal-OUTCOMES"; t5$cetp[m] <- 1L - t5$cetp[m]
+g <- G[G$trial == "dal-OUTCOMES", ]; hp <- g$hr_published[1]; ep1 <- g$events_published[g$cetp == 1]; ep0 <- g$events_published[g$cetp == 0]
+xd <- t5[m, ]; ft <- coxph(Surv(time, event) ~ cetp, data = xd); hr_t <- exp(unname(coef(ft))); ev1 <- as.integer(sum(xd$event[xd$cetp == 1])); ev0 <- as.integer(sum(xd$event[xd$cetp == 0]))
+val <- data.frame(trial = "dal-OUTCOMES", labels = "transposed", hr_rec = hr_t, hr_pub = hp, hr_rel_diff = hr_t / hp - 1, events_cetp_rec = ev1, events_cetp_pub = ep1, events_control_rec = ev0, events_control_pub = ep0,
+                  hr_ok = abs(hr_t - hp) <= 0.05 * hp, events_ok = (abs(ev1 - ep1) <= 0.05 * ep1) && (abs(ev0 - ep0) <= 0.05 * ep0), stringsAsFactors = FALSE)
+ptd <- per_trial(t5[m, ], "labels transposed"); pt5 <- rbind(pt4, ptd)
+ts5 <- two_stage(pt5, MAIN, "5 trials with dal-OUTCOMES labels transposed"); os5 <- one_stage(t5, "5 trials with dal-OUTCOMES labels transposed")
+ts_all <- rbind(ts4, ts5); os_all <- rbind(os4, os5)
+print(pt5[, c("data", "trial", "period", "n", "events", "hr", "lo", "hi")], digits = 4, row.names = FALSE)
+print(ts_all[, c("data", "period", "k", "est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "I2")], digits = 4, row.names = FALSE)
+print(os_all, digits = 4, row.names = FALSE)
+print(val, digits = 5, row.names = FALSE)
+prog_line("reconstructed-data blocks done")
+```
+
+```{r bayes}
+# Block (5). All-cause death, main set. bayesmeta with the settings of the frozen stage AT8 (central intervals, delta = 1e-4, epsilon = 1e-6); priors on mu: vague N(0, 2^2) and sceptical N(0, sd^2) with
+# sd = log(0.80)/qnorm(0.05). Priors on tau (Turner et al 2015, pharmacological vs placebo/control): the all-cause-mortality class, tau^2 ~ LN(-3.95, 1.34^2), which is the class that matches this outcome,
+# and the class used in the frozen analysis for both outcomes (cause-specific mortality / major morbidity event / composite, tau^2 ~ LN(-3.71, 1.74^2)), refitted here as a reproduction check.
+SCEPT_SD <- log(0.80) / qnorm(0.05)
+MU_PRIORS <- c(vague = 2, sceptical = SCEPT_SD)
+TP_ACM <- TurnerEtAlPrior(outcome = "all-cause mortality", comparator1 = "pharmacological", comparator2 = "placebo / control")
+TP_CLS <- TurnerEtAlPrior(outcome = "cause-specific mortality / major morbidity event / composite (mortality or morbidity)", comparator1 = "pharmacological", comparator2 = "placebo / control")
+tp_chk <- data.frame(item = c("acm_tau2_mu", "acm_tau2_sigma", "acm_tau_mu", "acm_tau_sigma", "class_tau2_mu", "class_tau2_sigma", "class_tau_mu", "class_tau_sigma"),
+                     got = c(TP_ACM$parameters["tau^2", "mu"], TP_ACM$parameters["tau^2", "sigma"], TP_ACM$parameters["tau", "mu"], TP_ACM$parameters["tau", "sigma"],
+                             TP_CLS$parameters["tau^2", "mu"], TP_CLS$parameters["tau^2", "sigma"], TP_CLS$parameters["tau", "mu"], TP_CLS$parameters["tau", "sigma"]),
+                     target = c(-3.95, 1.34, -1.975, 0.67, -3.71, 1.74, -1.855, 0.87), stringsAsFactors = FALSE)
+tp_chk$ok <- abs(tp_chk$got - tp_chk$target) < 1e-12
+if (!all(tp_chk$ok)) guard_fail("guard_prior", tp_chk, "the Turner prior parameters in the installed bayesmeta differ from those this QMD was written for")
+cat("Turner prior classes:", TP_ACM$outcome.type, "|", TP_CLS$outcome.type, "\n")
+TAU_PRIORS <- list(turner_all_cause_mortality = TP_ACM$dprior, turner_class_frozen = TP_CLS$dprior)
+HR_CUTS <- c(1.00, 0.90, 0.85)
+bay_one <- function(yi, sei, labs, s0, tpf) {
+  bm <- bayesmeta(y = yi, sigma = sei, labels = labs, mu.prior.mean = 0, mu.prior.sd = s0, tau.prior = tpf, interval.type = "central", delta = 1e-4, epsilon = 1e-6)
+  q_mu  <- bm$qposterior(mu.p = c(0.025, 0.5, 0.975))
+  q_prd <- bm$qposterior(theta.p = c(0.025, 0.5, 0.975), predict = TRUE)
+  q_tau <- bm$qposterior(tau.p = c(0.025, 0.5, 0.975))
+  p_mu  <- vapply(HR_CUTS, function(cc) as.numeric(bm$pposterior(mu = log(cc))), numeric(1))
+  data.frame(hr_median = exp(q_mu[2]), cri_lo = exp(q_mu[1]), cri_hi = exp(q_mu[3]), P_lt_1_00 = p_mu[1], P_lt_0_90 = p_mu[2], P_lt_0_85 = p_mu[3],
+             pred_median = exp(q_prd[2]), pred_lo = exp(q_prd[1]), pred_hi = exp(q_prd[3]), tau_median = q_tau[2], tau_lo = q_tau[1], tau_hi = q_tau[3], stringsAsFactors = FALSE)
+}
+xd5 <- d[d$block == "LOO" & d$outcome == "DEATH", ]; xd5 <- xd5[match(MAIN, xd5$trial), ]; stopifnot(nrow(xd5) == 5L, !anyNA(xd5$trial))
+eD <- yv_hr(xd5)
+bay <- list()
+for (mn in names(MU_PRIORS)) for (tn in names(TAU_PRIORS)) {
+  r <- bay_one(eD$yi, sqrt(eD$vi), xd5$trial, MU_PRIORS[[mn]], TAU_PRIORS[[tn]])
+  prog_line(sprintf("Bayesian fit %d of 4 done: %s %s", length(bay) + 1L, mn, tn))
+  bay[[length(bay) + 1]] <- cbind(data.frame(set = "main", outcome = "DEATH", k = 5L, mu_prior = mn, tau_prior = tn, stringsAsFactors = FALSE), r)
+}
+bay <- do.call(rbind, bay); rownames(bay) <- NULL
+print(bay, digits = 4, row.names = FALSE)
+```
+
+```{r repro}
+# Guard (c). Two kinds of target. (i) The independent Python reference tools/REFERENCE_AT19_v01.py (own REML, Hartung-Knapp-Sidik-Jonkman, Cox with the Efron approximation and numerical integration; no
+# meta-analysis or survival package): pooled blocks relative 1e-6 (tau2 absolute 1e-7, I2 absolute 1e-5); Cox hazard ratios relative 1e-5, their limits and standard errors 1e-4; two-stage pools relative 1e-4
+# (tau2 absolute 1e-6, I2 absolute 1e-3); Bayesian quantiles relative 2e-3, probabilities and tau absolute 2e-3. (ii) Values already reported from the frozen stages (AT14, AT16, AT8), which this QMD recomputes
+# on the way: relative 1e-8 for the pooled and Cox values, absolute 1e-6 for the Bayesian values (printed with 10 decimals in the frozen file). The robust limits and the Schoenfeld p have no Python target.
+chk <- list()
+add <- function(block, item, tg, x, tol, rel = TRUE) chk[[length(chk) + 1]] <<- data.frame(block = block, item = item, target = as.numeric(tg), got = as.numeric(x), tol = tol, rel = rel,
+  ok = isTRUE(if (rel) abs(as.numeric(x) - as.numeric(tg)) <= tol * abs(as.numeric(tg)) else abs(as.numeric(x) - as.numeric(tg)) <= tol), stringsAsFactors = FALSE)
+pick <- function(v, j) if (length(j) == 1) v[j] else NA_real_
+cmp_pool <- function(block, key, tg, got, j, tol_rel, tol_tau2, tol_i2) {
+  for (nm in c("k", "est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "Q", "I2")) {
+    if (nm == "k") add(block, paste(key, nm), tg[[nm]], pick(got[[nm]], j), 0, FALSE)
+    else if (nm == "tau2") add(block, paste(key, nm), tg[[nm]], pick(got[[nm]], j), tol_tau2, FALSE)
+    else if (nm == "I2") add(block, paste(key, nm), tg[[nm]], pick(got[[nm]], j), tol_i2, FALSE)
+    else add(block, paste(key, nm), tg[[nm]], pick(got[[nm]], j), tol_rel)
+  }
+}
+T_LOO <- read.csv(text = "outcome,omitted,trials,k,est,lo,hi,pi_lo,pi_hi,tau2,fe,fe_lo,fe_hi,Q,I2
+MACE,ILLUMINATE,dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,4,0.960032198407607,0.850612049525859,1.08352782269319,0.720778788784646,1.27870275363322,0.00299211458561079,0.951495599164027,0.907793937733139,0.997301080781894,6.55852110840839,54.2579805658652
+MACE,dal-OUTCOMES,ILLUMINATE;dal-GenE;ACCELERATE;REVEAL,4,1.00033193216739,0.782493168315738,1.27881496610073,0.505490472379434,1.97959017863074,0.0192097344283922,0.966929550528089,0.920989179543199,1.01516149858371,18.4037034064468,83.6989331237043
+MACE,dal-GenE,ILLUMINATE;dal-OUTCOMES;ACCELERATE;REVEAL,4,1.03566399213873,0.842319887742122,1.2733878425783,0.58360464294132,1.83788788794915,0.0135548054182455,0.987370852822368,0.942590115496896,1.03427904130868,17.9382023765611,83.2759161870091
+MACE,ACCELERATE,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,4,1.00789810162594,0.785944051050854,1.29253295053624,0.503601308978698,2.01718813106607,0.0198953378440303,0.970660193243617,0.92346959469782,1.02026229792226,19.3112260383846,84.4649946407496
+MACE,REVEAL,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE,4,1.03888929694891,0.832804186289429,1.29597207733043,0.577931668386326,1.86750619554823,0.0137505605707542,1.03955178204846,0.978671697305819,1.10421902516962,11.2973942035809,73.4452038590537
+DEATH,ILLUMINATE,dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,4,0.95650177566535,0.868177765215266,1.05381142377462,0.839069058229049,1.09036990206975,0,0.95650177566535,0.895468925336489,1.02169446751843,2.45688607508429,0
+DEATH,dal-OUTCOMES,ILLUMINATE;dal-GenE;ACCELERATE;REVEAL,4,1.03206542431345,0.69360802954031,1.53567864658261,0.367528947133353,2.898163664036,0.0419925072033432,0.973537202003351,0.908706073403677,1.04299367135789,11.1544165746991,73.1048237269109
+DEATH,dal-GenE,ILLUMINATE;dal-OUTCOMES;ACCELERATE;REVEAL,4,1.02872474088004,0.692573391453245,1.52803241585431,0.369131965845991,2.86692752298847,0.0412854955913716,0.972890373734099,0.908897914132563,1.04138832820165,11.1205855910893,73.0230033712988
+DEATH,ACCELERATE,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,4,1.0587089474412,0.773252850820509,1.44954478241196,0.512980720520125,2.18500343298588,0.0186112056782362,0.997814881170858,0.930967129416652,1.06946261111268,8.07184150857004,62.8337598450758
+DEATH,REVEAL,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE,4,1.04143190472381,0.695529841964335,1.55935855910014,0.36350593376784,2.98366632130232,0.0437539472410345,0.984228441066556,0.887309781634154,1.09173328667722,11.1354808004869,73.0590887474851", stringsAsFactors = FALSE)
+T_SENS <- read.csv(text = "outcome,measure,variant,trials,k,est,lo,hi,pi_lo,pi_hi,tau2,fe,fe_lo,fe_hi,Q,I2
+Stroke,HR,as frozen,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,4,1.02337960335693,0.880395930319597,1.18958502248733,0.834972273920537,1.25430010705561,0,1.02337960335693,0.915509105497648,1.14396001774085,2.07719318152337,0
+Stroke,HR,ischemic or presumed ischemic only,ILLUMINATE;dal-OUTCOMES;REVEAL,3,1.04712779821395,0.80176784506287,1.36757370920308,0.366141402166654,2.99468079628241,0.00298865484880531,1.03458232577797,0.920403681360795,1.16292514957095,1.7182075160342,0
+Stroke,HR,stroke as reported in the 5 trials,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL;ACCELERATE,5,1.01468154238108,0.908929105027724,1.13273810548451,0.894417369803594,1.15111654492457,0,1.01468154238108,0.914746054107979,1.1255349261417,2.24615891600056,0
+Stroke,RR_counts,as frozen,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,4,1.02021234935884,0.882706599893526,1.1791383885765,0.838851227606051,1.24078406698487,0,1.02021234935884,0.914794065061798,1.137778738993,2.00486033897869,0
+Stroke,RR_counts,ischemic or presumed ischemic only,ILLUMINATE;dal-OUTCOMES;REVEAL,3,1.04397971170451,0.797658508121963,1.36636621731363,0.350677329206379,3.10796720425922,0.00345955684882776,1.02916918608746,0.917989304942845,1.15381432865154,1.75479738580384,0
+Stroke,RR_counts,stroke as reported in the 5 trials,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL;ACCELERATE,5,1.01234255903942,0.910850311973195,1.12514366342188,0.896887314260883,1.1426602211305,0,1.01234255903942,0.914483648734582,1.12067335294688,2.15249448012157,0
+Cancer,RR_counts,as frozen,ILLUMINATE;dal-OUTCOMES;REVEAL,3,0.995353581035453,0.89574123400401,1.10604347960124,0.729021395959017,1.35898446434046,0,0.995353581035453,0.925647348899615,1.07030906798129,0.875362850667097,0
+Cancer,RR_counts,with dal-GenE neoplasm SAE,ILLUMINATE;dal-OUTCOMES;REVEAL;dal-GenE (neoplasm SAE),4,0.95023560622087,0.804350657765966,1.12257968413655,0.668823878191343,1.3500530360425,0.0039191340708008,0.975351074265906,0.909721473924052,1.04571535941459,4.65307720518357,35.5265372201868
+Cancer,RR_counts,with dal-GenE neoplasm AE,ILLUMINATE;dal-OUTCOMES;REVEAL;dal-GenE (neoplasm AE),4,0.990493693042419,0.929546918200505,1.05543651078534,0.908998448654469,1.07929530287872,0,0.990493693042419,0.925787901703729,1.05972194511435,1.00547163577853,0
+Discontinuation for adverse events,RR_counts,as frozen,ILLUMINATE;dal-OUTCOMES;ACCELERATE,3,1.28986496391825,0.753192124469169,2.20893391087486,0.0595244078142431,27.9507463616584,0.0429690948160429,1.31112084130181,1.22184188327536,1.40692333764806,23.9742762828589,91.65772523682
+Discontinuation for adverse events,RR_counts,with REVEAL,ILLUMINATE;dal-OUTCOMES;ACCELERATE;REVEAL,4,1.20648942921543,0.850408116253598,1.71166845069774,0.431679026309203,3.37198857042906,0.0449821263021859,1.19104724629086,1.12503307384322,1.26093496793919,44.552925784137,93.2664354872331", stringsAsFactors = FALSE)
+T_PT <- read.csv(text = "data,trial,period,n,events,hr,lo,hi,loghr,se
+as labeled,ILLUMINATE,whole,15067,849,1.23848362929174,1.08177201345985,1.41789737665512,0.21388775168611,0.0690254019862372
+as labeled,ILLUMINATE,0-12,15067,581,1.27024929035732,1.07841756284731,1.49620454566143,0.239213172827754,0.0835313439699677
+as labeled,ILLUMINATE,>12,14434,268,1.17246581124561,0.922005208775236,1.49096346252306,0.159109062060811,0.122611165290298
+as labeled,dal-GenE,whole,6147,628,0.894818291391012,0.764790834431295,1.04695262882346,-0.111134607698684,0.0801128465243836
+as labeled,dal-GenE,0-12,6147,255,0.903065209748492,0.706271295788589,1.1546933563929,-0.101960513611598,0.125408085033357
+as labeled,dal-GenE,>12,5790,373,0.889178772398455,0.725027027919682,1.09049574545186,-0.117456969873348,0.10412914557084
+as labeled,ACCELERATE,whole,12092,1585,0.978830192867718,0.887040148004698,1.08011858158237,-0.0213971010690655,0.050239664971408
+as labeled,ACCELERATE,0-12,12092,779,1.04703259061332,0.909810053100246,1.20495178314506,0.0459600590193417,0.0716745278195288
+as labeled,ACCELERATE,>12,11232,806,0.917091148875344,0.79870790271552,1.05302097611154,-0.0865484126737737,0.070517400855958
+as labeled,REVEAL,whole,30449,3459,0.906953174785762,0.848413104355312,0.969532480146,-0.0976644566762508,0.0340430509425647
+as labeled,REVEAL,0-12,30449,938,0.978819665750683,0.86121997626812,1.1124776067224,-0.0214078559208475,0.0653060275583073
+as labeled,REVEAL,>12,29305,2521,0.881536116837063,0.815216407460743,0.953251085449466,-0.126089305961917,0.0399050008146196
+labels transposed,dal-OUTCOMES,whole,15871,1272,1.02557348563995,0.918816832911285,1.14473411541127,0.0252519543149408,0.056082888756087
+labels transposed,dal-OUTCOMES,0-12,15871,672,0.999140685217166,0.858924535962319,1.16224658518781,-0.000859684205430327,0.0771516869073764
+labels transposed,dal-OUTCOMES,>12,14762,600,1.05602402708861,0.899792041573574,1.23938276208599,0.0545109379500467,0.0816864730620579", stringsAsFactors = FALSE)
+T_TS <- read.csv(text = "data,period,trials,k,est,lo,hi,pi_lo,pi_hi,tau2,fe,fe_lo,fe_hi,Q,I2
+accepted trials (4),whole,ILLUMINATE;dal-GenE;ACCELERATE;REVEAL,4,0.9929479134859,0.785512374566438,1.2551623511217,0.518511687087891,1.90149148697757,0.0173798265335562,0.960681522147294,0.915086450815031,1.00854841220001,17.3236972377046,82.6826804992264
+accepted trials (4),0-12,ILLUMINATE;dal-GenE;ACCELERATE;REVEAL,4,1.0507886259163,0.842316723526789,1.31085695619571,0.6092291700836,1.8123832386482,0.0112217688732208,1.05114838002063,0.972551386217151,1.13609721036714,7.79807341942947,61.5289592872352
+accepted trials (4),>12,ILLUMINATE;dal-GenE;ACCELERATE;REVEAL,4,0.914880406668744,0.788507158458445,1.06150736810397,0.712426901191723,1.17486602078929,0.00119735531418256,0.906622608579031,0.851812036866695,0.964960013256166,4.95395172474408,39.442284327973
+5 trials with dal-OUTCOMES labels transposed,whole,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,5,0.998449498961325,0.85269512743775,1.16911821106765,0.674206571376434,1.47862902009526,0.011993617886931,0.971013436757409,0.928780492135188,1.01516677228638,18.4597654404119,78.331252296179
+5 trials with dal-OUTCOMES labels transposed,0-12,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,5,1.04055777545067,0.896693722852596,1.20750313786778,0.762262656892302,1.42045589438318,0.00669126983218884,1.04006238029256,0.970600329110406,1.1144955574982,8.14026259527057,50.8615360599795
+5 trials with dal-OUTCOMES labels transposed,>12,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,5,0.951593734077952,0.829083552919102,1.09220672819785,0.719803761813725,1.25802431548108,0.00523061013730493,0.925024302867238,0.872804767275631,0.9803681109189,7.98172120634903,49.885495915114", stringsAsFactors = FALSE)
+T_OS <- read.csv(text = "data,period,n,events,hr,lo_model,hi_model
+accepted trials (4),whole,63755,6521,0.960891898612225,0.915342920656747,1.00870746906104
+accepted trials (4),0-12,63755,2553,1.05147607099189,0.972964349672197,1.13632316357843
+accepted trials (4),>12,60761,3968,0.906688227506951,0.851906534455789,0.964992647256609
+5 trials with dal-OUTCOMES labels transposed,whole,79626,7793,0.971169855536061,0.928976753732291,1.01527932158971
+5 trials with dal-OUTCOMES labels transposed,0-12,79626,3225,1.04034657191676,0.970945793859703,1.11470794409285
+5 trials with dal-OUTCOMES labels transposed,>12,75523,4568,0.925063957652556,0.872886443939351,0.980360425676709", stringsAsFactors = FALSE)
+T_VAL <- read.csv(text = "trial,labels,hr_rec,hr_pub,hr_rel_diff,events_cetp_rec,events_cetp_pub,events_control_rec,events_control_pub,hr_ok,events_ok
+dal-OUTCOMES,transposed,1.02557348563995,1.04,-0.0138716484231203,645,656,627,633,True,True", stringsAsFactors = FALSE)
+T_BAY <- read.csv(text = "set,outcome,k,mu_prior,tau_prior,hr_median,cri_lo,cri_hi,P_lt_1_00,P_lt_0_90,P_lt_0_85,pred_median,pred_lo,pred_hi,tau_median,tau_lo,tau_hi
+main,DEATH,5,vague,turner_all_cause_mortality,1.00204933246744,0.85777074381023,1.21583374748888,0.488670422463229,0.0717259484597361,0.0206390009845528,0.999794438337466,0.696813968333934,1.50350426032071,0.130374658993958,0.0391603462199906,0.338036926953059
+main,DEATH,5,vague,turner_class_frozen,1.00083450918565,0.851270346839834,1.23330291769609,0.495382275993142,0.0751173618854677,0.0243225111626442,0.997860364542103,0.677787865001321,1.55555629546752,0.131605482227715,0.0292133190924763,0.387305119276159
+main,DEATH,5,sceptical,turner_all_cause_mortality,0.999970969758439,0.882315389006633,1.15455056906833,0.500187642349953,0.0459188888342718,0.00766256126182728,0.997629205567378,0.713639683658587,1.43634407255438,0.124380626114503,0.0380213017177226,0.314502769119559
+main,DEATH,5,sceptical,turner_class_frozen,0.998636769640994,0.881017074319628,1.15782539132766,0.508902875279285,0.0468751870396696,0.00857067569078345,0.995605425896656,0.700674750292907,1.46517382553081,0.123374513646661,0.0280088364632346,0.350673310735978", stringsAsFactors = FALSE)
+add("rows", "leave-one-out rows", nrow(T_LOO), nrow(loo), 0, FALSE); add("rows", "sensitivity rows", nrow(T_SENS), nrow(sens), 0, FALSE); add("rows", "per-trial rows", nrow(T_PT), nrow(pt5), 0, FALSE)
+add("rows", "two-stage rows", nrow(T_TS), nrow(ts_all), 0, FALSE); add("rows", "one-stage rows", nrow(T_OS), nrow(os_all), 0, FALSE); add("rows", "Bayesian rows", nrow(T_BAY), nrow(bay), 0, FALSE)
+for (i in seq_len(nrow(T_LOO))) { j <- which(loo$outcome == T_LOO$outcome[i] & loo$omitted == T_LOO$omitted[i]); cmp_pool("leave-one-out", paste(T_LOO$outcome[i], "without", T_LOO$omitted[i]), T_LOO[i, ], loo, j, 1e-6, 1e-7, 1e-5) }
+for (i in seq_len(nrow(T_SENS))) { j <- which(sens$outcome == T_SENS$outcome[i] & sens$measure == T_SENS$measure[i] & sens$variant == T_SENS$variant[i]); cmp_pool("sensitivity", paste(T_SENS$outcome[i], T_SENS$measure[i], T_SENS$variant[i]), T_SENS[i, ], sens, j, 1e-6, 1e-7, 1e-5) }
+for (i in seq_len(nrow(T_PT))) {
+  j <- which(pt5$data == T_PT$data[i] & pt5$trial == T_PT$trial[i] & pt5$period == T_PT$period[i]); key <- paste(T_PT$trial[i], T_PT$period[i])
+  for (nm in c("n", "events")) add("per-trial Cox", paste(key, nm), T_PT[[nm]][i], pick(pt5[[nm]], j), 0, FALSE)
+  add("per-trial Cox", paste(key, "hr"), T_PT$hr[i], pick(pt5$hr, j), 1e-5); for (nm in c("lo", "hi", "se")) add("per-trial Cox", paste(key, nm), T_PT[[nm]][i], pick(pt5[[nm]], j), 1e-4)
+}
+for (i in seq_len(nrow(T_TS))) { j <- which(ts_all$data == T_TS$data[i] & ts_all$period == T_TS$period[i]); cmp_pool("two-stage", paste(T_TS$data[i], T_TS$period[i]), T_TS[i, ], ts_all, j, 1e-4, 1e-6, 1e-3) }
+for (i in seq_len(nrow(T_OS))) {
+  j <- which(os_all$data == T_OS$data[i] & os_all$period == T_OS$period[i]); key <- paste(T_OS$data[i], T_OS$period[i])
+  for (nm in c("n", "events")) add("one-stage Cox", paste(key, nm), T_OS[[nm]][i], pick(os_all[[nm]], j), 0, FALSE)
+  add("one-stage Cox", paste(key, "hr"), T_OS$hr[i], pick(os_all$hr, j), 1e-5); for (nm in c("lo_model", "hi_model")) add("one-stage Cox", paste(key, nm), T_OS[[nm]][i], pick(os_all[[nm]], j), 1e-4)
+}
+add("dal-OUTCOMES transposed", "hr_rec", T_VAL$hr_rec[1], val$hr_rec[1], 1e-5)
+for (nm in c("events_cetp_rec", "events_control_rec", "events_cetp_pub", "events_control_pub", "hr_pub")) add("dal-OUTCOMES transposed", nm, T_VAL[[nm]][1], val[[nm]][1], 0, FALSE)
+for (nm in c("hr_ok", "events_ok")) add("dal-OUTCOMES transposed", nm, as.numeric(T_VAL[[nm]][1] %in% c(TRUE, "True")), as.numeric(val[[nm]][1]), 0, FALSE)
+for (i in seq_len(nrow(T_BAY))) {
+  j <- which(bay$mu_prior == T_BAY$mu_prior[i] & bay$tau_prior == T_BAY$tau_prior[i]); key <- paste(T_BAY$mu_prior[i], T_BAY$tau_prior[i])
+  for (nm in c("hr_median", "cri_lo", "cri_hi", "pred_median", "pred_lo", "pred_hi")) add("Bayesian", paste(key, nm), T_BAY[[nm]][i], pick(bay[[nm]], j), 2e-3)
+  for (nm in c("P_lt_1_00", "P_lt_0_90", "P_lt_0_85", "tau_median", "tau_lo", "tau_hi")) add("Bayesian", paste(key, nm), T_BAY[[nm]][i], pick(bay[[nm]], j), 2e-3, FALSE)
+}
+# (ii) values already reported from the frozen stages
+FZ14 <- read.csv(text = "outcome,measure,est,lo,hi
+Stroke,HR,1.0233796033569338,0.880395930319574,1.189585022487365
+Stroke,RR_counts,1.0202123493588429,0.8827065998935034,1.1791383885765254
+Cancer,RR_counts,0.9953535810354535,0.89574123400518,1.1060434795997922
+Discontinuation for adverse events,RR_counts,1.2898649638935118,0.7531921244590885,2.208933910819697", stringsAsFactors = FALSE)
+for (i in seq_len(nrow(FZ14))) { j <- which(sens$outcome == FZ14$outcome[i] & sens$measure == FZ14$measure[i] & sens$variant == "as frozen"); for (nm in c("est", "lo", "hi")) add("frozen AT14", paste(FZ14$outcome[i], FZ14$measure[i], nm), FZ14[[nm]][i], pick(sens[[nm]], j), 1e-8) }
+FZ16 <- c(hr = 0.96089189861211799, lo_robust = 0.91533305098125328, hi_robust = 1.0087183455558528, lo_model = 0.91534292065664447, hi_model = 1.0087074690609272, schoenfeld_p = 8.7531367669151065e-05)
+w4 <- which(os_all$data == "accepted trials (4)" & os_all$period == "whole"); e4 <- which(os_all$data == "accepted trials (4)" & os_all$period == "0-12"); l4 <- which(os_all$data == "accepted trials (4)" & os_all$period == ">12")
+for (nm in names(FZ16)) add("frozen AT16", paste("stacked whole", nm), FZ16[[nm]], pick(os_all[[nm]], w4), if (nm == "schoenfeld_p") 1e-6 else 1e-8)
+add("frozen AT16", "stacked 0-12 hr", 1.0514760709911837, pick(os_all$hr, e4), 1e-8); add("frozen AT16", "stacked 0-12 lo", 0.97296434967154366, pick(os_all$lo_model, e4), 1e-8); add("frozen AT16", "stacked 0-12 hi", 1.136323163577668, pick(os_all$hi_model, e4), 1e-8)
+add("frozen AT16", "stacked >12 hr", 0.90668822760273027, pick(os_all$hr, l4), 1e-8); add("frozen AT16", "stacked >12 lo", 0.85190653454591303, pick(os_all$lo_model, l4), 1e-8); add("frozen AT16", "stacked >12 hi", 0.9649926473583994, pick(os_all$hi_model, l4), 1e-8)
+add("frozen AT16", "n at risk at 12 months", 60761, pick(os_all$n, l4), 0, FALSE); add("frozen AT16", "events 0-12", 2553, pick(os_all$events, e4), 0, FALSE); add("frozen AT16", "events >12", 3968, pick(os_all$events, l4), 0, FALSE)
+FV <- c(ILLUMINATE = 1.2384836292913526, "dal-GenE" = 0.89481829161534587, ACCELERATE = 0.97883019286758044, REVEAL = 0.90695317488034843)
+for (tr in names(FV)) add("frozen AT16", paste(tr, "hr_rec"), FV[[tr]], pick(pt5$hr, which(pt5$trial == tr & pt5$period == "whole")), 1e-8)
+add("frozen AT16", "dal-OUTCOMES: transposed hr_rec times the frozen hr_rec equals 1", 1, val$hr_rec[1] * 0.97506420944181915, 1e-8)
+FZ8 <- read.csv(text = "mu_prior,hr_median,cri_lo,cri_hi,P_lt_1_00,P_lt_0_90,P_lt_0_85,pred_median,pred_lo,pred_hi,tau_median,tau_lo,tau_hi
+vague,1.0008344038,0.8512698854,1.2333044515,0.4953828562,0.0751175757,0.0243227595,0.9978602051,0.6777863737,1.5555608805,0.1316179815,0.0292258190,0.3873176186
+sceptical,0.9986366770,0.8810168828,1.1578257172,0.5089034848,0.0468753503,0.0085707962,0.9956052779,0.7006732219,1.4651771056,0.1233870131,0.0280213361,0.3506858103", stringsAsFactors = FALSE)
+for (i in seq_len(nrow(FZ8))) { j <- which(bay$mu_prior == FZ8$mu_prior[i] & bay$tau_prior == "turner_class_frozen"); for (nm in setdiff(names(FZ8), "mu_prior")) add("frozen AT8", paste(FZ8$mu_prior[i], nm), FZ8[[nm]][i], pick(bay[[nm]], j), 1e-6, FALSE) }
+chk <- do.call(rbind, chk)
+con <- file(file.path(OUT_DIR, "AT19_REPRO_COMPARISON_v01.csv"), open = "wb"); write.csv(chk, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("[guard c] %d of %d comparisons within tolerance\n", sum(chk$ok), nrow(chk)))
+print(aggregate(ok ~ block, data = chk, FUN = function(v) sprintf("%d of %d", sum(v), length(v))), row.names = FALSE)
+if (!all(chk$ok)) guard_fail("guard_c", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons. STOP and report; never adjust the data.", sum(!chk$ok), nrow(chk)))
+prog_line("guard c passed")
+```
+
+```{r write}
+w17 <- function(df, name) {
+  o <- df
+  for (nm in names(o)) o[[nm]] <- if (is.double(o[[nm]])) ifelse(is.na(o[[nm]]), "", formatC(o[[nm]], digits = 17, format = "g")) else gsub(",", ";", ifelse(is.na(o[[nm]]), "", as.character(o[[nm]])), fixed = TRUE)
+  con <- file(file.path(OUT_DIR, name), open = "wb")
+  writeLines(c(paste(names(o), collapse = ","), apply(o, 1, function(r) paste(trimws(r), collapse = ","))), con, sep = "\n", useBytes = TRUE); close(con)
+}
+w17(loo, "AT19_R_LOO_v01.csv"); w17(sens, "AT19_R_SENS_v01.csv"); w17(disc_trials, "AT19_R_DISCONTINUATION_TRIALS_v01.csv"); w17(pt5, "AT19_R_PER_TRIAL_v01.csv")
+w17(ts_all, "AT19_R_TWO_STAGE_v01.csv"); w17(os_all, "AT19_R_ONE_STAGE_v01.csv"); w17(val, "AT19_R_DALOUT_TRANSPOSED_v01.csv"); w17(bay, "AT19_R_BAYES_DEATH_v01.csv")
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT19.txt"))
+fl <- list.files(OUT_DIR, pattern = "^(AT19_R_|AT19_REPRO|SESSION_INFO)", full.names = TRUE); fl <- fl[basename(fl) != "AT19_R_OUT_MANIFEST.txt"]
+writeLines(sprintf("%s | %s | %d | %s | %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(fl), file.size(fl), vapply(fl, sha_file, ""), R.version.string), file.path(OUT_DIR, "AT19_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat("AT19 outputs written:", basename(fl), sep = "\n")
+prog_line("AT19 finished")
+```

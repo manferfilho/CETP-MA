@@ -1,0 +1,519 @@
+trial,form,item,field,status,value,extraction_1_status,extraction_1_value,extraction_2_status,extraction_2_value,extractions_identical,source_document,pdf_page,printed_page,table_or_figure,row_label_as_printed,column_header_as_printed
+ILLUMINATE,C,HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,HDL-C|TP:12.0,cetp,VALUE,34.2,VALUE,34.2,VALUE,34.2,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,High-density lipoprotein,Change at 12 Months Torcetrapib plus Atorvastatin
+ILLUMINATE,C,HDL-C|TP:12.0,control,VALUE,0.5,VALUE,0.5,VALUE,0.5,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,High-density lipoprotein,Change at 12 Months Atorvastatin Only
+ILLUMINATE,C,HDL-C|TP:12.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,HDL-C|TP:12.0,statistic,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 12 Months
+ILLUMINATE,C,HDL-C|TP:12.0,timepoint_as_reported,VALUE,Change at 12 Months,VALUE,12 Months,VALUE,Change at 12 Months,FALSE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Variable,Change at 12 Months
+ILLUMINATE,C,HDL-C|TP:12.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 12 Months
+ILLUMINATE,C,HDL-C|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,HDL-C|TP:3.0,cetp,VALUE,29.0,VALUE,29.0,VALUE,29.0,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,High-density lipoprotein,Change at 3 Months Torcetrapib plus Atorvastatin
+ILLUMINATE,C,HDL-C|TP:3.0,control,VALUE,0.5,VALUE,0.5,VALUE,0.5,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,High-density lipoprotein,Change at 3 Months Atorvastatin Only
+ILLUMINATE,C,HDL-C|TP:3.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,HDL-C|TP:3.0,statistic,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 3 Months
+ILLUMINATE,C,HDL-C|TP:3.0,timepoint_as_reported,VALUE,Change at 3 Months,VALUE,3 Months,VALUE,Change at 3 Months,FALSE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Variable,Change at 3 Months
+ILLUMINATE,C,HDL-C|TP:3.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 3 Months
+ILLUMINATE,C,LDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,LDL-C|TP:12.0,cetp,VALUE,-21.5,VALUE,-21.5,VALUE,-21.5,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Low-density lipoprotein,Change at 12 Months Torcetrapib plus Atorvastatin
+ILLUMINATE,C,LDL-C|TP:12.0,control,VALUE,0.9,VALUE,0.9,VALUE,0.9,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Low-density lipoprotein,Change at 12 Months Atorvastatin Only
+ILLUMINATE,C,LDL-C|TP:12.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,LDL-C|TP:12.0,statistic,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 12 Months
+ILLUMINATE,C,LDL-C|TP:12.0,timepoint_as_reported,VALUE,Change at 12 Months,VALUE,12 Months,VALUE,Change at 12 Months,FALSE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Variable,Change at 12 Months
+ILLUMINATE,C,LDL-C|TP:12.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 12 Months
+ILLUMINATE,C,LDL-C|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,LDL-C|TP:3.0,cetp,VALUE,-20.5,VALUE,-20.5,VALUE,-20.5,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Low-density lipoprotein,Change at 3 Months Torcetrapib plus Atorvastatin
+ILLUMINATE,C,LDL-C|TP:3.0,control,VALUE,0.6,VALUE,0.6,VALUE,0.6,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Low-density lipoprotein,Change at 3 Months Atorvastatin Only
+ILLUMINATE,C,LDL-C|TP:3.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,LDL-C|TP:3.0,statistic,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 3 Months
+ILLUMINATE,C,LDL-C|TP:3.0,timepoint_as_reported,VALUE,Change at 3 Months,VALUE,3 Months,VALUE,Change at 3 Months,FALSE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Variable,Change at 3 Months
+ILLUMINATE,C,LDL-C|TP:3.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 3 Months
+ILLUMINATE,C,Lp(a)|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,Lp(a)|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,Lp(a)|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,Lp(a)|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,Lp(a)|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,Lp(a)|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,Lp(a)|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,apoB|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,apoB|TP:3.0,cetp,VALUE,-10.1,VALUE,-10.1,VALUE,-10.1,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,B,Change at 3 Months Torcetrapib plus Atorvastatin
+ILLUMINATE,C,apoB|TP:3.0,control,VALUE,0.6,VALUE,0.6,VALUE,0.6,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,B,Change at 3 Months Atorvastatin Only
+ILLUMINATE,C,apoB|TP:3.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,apoB|TP:3.0,statistic,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,VALUE,CHANGE_MEAN_ABS,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 3 Months
+ILLUMINATE,C,apoB|TP:3.0,timepoint_as_reported,VALUE,Change at 3 Months,VALUE,3 Months,VALUE,Change at 3 Months,FALSE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Variable,Change at 3 Months
+ILLUMINATE,C,apoB|TP:3.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,Lipids (absolute change),Change at 3 Months
+ILLUMINATE,C,non-HDL-C|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,non-HDL-C|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,non-HDL-C|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,non-HDL-C|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,non-HDL-C|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,non-HDL-C|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+ILLUMINATE,C,non-HDL-C|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,ILLUMINATE_17984165_primary.pdf,6,2114,Table 2,,
+dal-GenE,C,HDL-C|TP:6.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,HDL-C|TP:6.0,cetp,VALUE,11.0,VALUE,11.0,VALUE,11.0,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in HDL-C[a] - mg/dL,Dalcetrapib (N=3071)
+dal-GenE,C,HDL-C|TP:6.0,control,VALUE,1.4,VALUE,1.4,VALUE,1.4,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in HDL-C[a] - mg/dL,Placebo (N=3076)
+dal-GenE,C,HDL-C|TP:6.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,HDL-C|TP:6.0,statistic,VALUE,CHANGE_LSMEAN_ABS,VALUE,CHANGE_LSMEAN_ABS,VALUE,CHANGE_LSMEAN_ABS,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Adjusted mean change from baseline,Endpoint
+dal-GenE,C,HDL-C|TP:6.0,timepoint_as_reported,VALUE,6 months,VALUE,6 months,VALUE,6 months,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Adjusted mean change from baseline,Endpoint
+dal-GenE,C,HDL-C|TP:6.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in HDL-C[a] - mg/dL,Endpoint
+dal-GenE,C,LDL-C|TP:6.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,LDL-C|TP:6.0,cetp,VALUE,6.8,VALUE,6.8,VALUE,6.8,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in LDL-C[a] - mg/dL,Dalcetrapib (N=3071)
+dal-GenE,C,LDL-C|TP:6.0,control,VALUE,6.8,VALUE,6.8,VALUE,6.8,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in LDL-C[a] - mg/dL,Placebo (N=3076)
+dal-GenE,C,LDL-C|TP:6.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,LDL-C|TP:6.0,statistic,VALUE,CHANGE_LSMEAN_ABS,VALUE,CHANGE_LSMEAN_ABS,VALUE,CHANGE_LSMEAN_ABS,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Adjusted mean change from baseline,Endpoint
+dal-GenE,C,LDL-C|TP:6.0,timepoint_as_reported,VALUE,6 months,VALUE,6 months,VALUE,6 months,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Adjusted mean change from baseline,Endpoint
+dal-GenE,C,LDL-C|TP:6.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,Change in LDL-C[a] - mg/dL,Endpoint
+dal-GenE,C,Lp(a)|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,Lp(a)|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,Lp(a)|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,Lp(a)|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,Lp(a)|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,Lp(a)|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,Lp(a)|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,apoB|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,apoB|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,apoB|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,apoB|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,apoB|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,apoB|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,apoB|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,non-HDL-C|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,non-HDL-C|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,non-HDL-C|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,non-HDL-C|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,non-HDL-C|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,non-HDL-C|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+dal-GenE,C,non-HDL-C|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,dal-GenE_35856777_supplement.pdf,16,16,Supplementary Table 7,,
+REVEAL,C,HDL-C|TP:23.5,abs_diff,VALUE,43,VALUE,43,VALUE,43,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean HDL cholesterol (mg/dl),Absolute Difference†
+REVEAL,C,HDL-C|TP:23.5,cetp,VALUE,85,VALUE,85,VALUE,85,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean HDL cholesterol (mg/dl),"Anacetrapib (N = 15,225)"
+REVEAL,C,HDL-C|TP:23.5,control,VALUE,42,VALUE,42,VALUE,42,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean HDL cholesterol (mg/dl),"Placebo (N = 15,224)"
+REVEAL,C,HDL-C|TP:23.5,pct_diff,VALUE,104,VALUE,104,VALUE,104,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean HDL cholesterol (mg/dl),Relative Difference percent
+REVEAL,C,HDL-C|TP:23.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean HDL cholesterol (mg/dl),Lipid or Lipoprotein
+REVEAL,C,HDL-C|TP:23.5,timepoint_as_reported,VALUE,716 days,VALUE,716 days,VALUE,716 days,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,,
+REVEAL,C,HDL-C|TP:23.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean HDL cholesterol (mg/dl),Lipid or Lipoprotein
+REVEAL,C,LDL-C|TP:23.5,abs_diff,VALUE,-26,VALUE,-26,AMBIGUOUS,-26,FALSE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Direct method,Absolute Difference†
+REVEAL,C,LDL-C|TP:23.5,cetp,VALUE,38,VALUE,38,AMBIGUOUS,38,FALSE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Direct method,"Anacetrapib (N = 15,225)"
+REVEAL,C,LDL-C|TP:23.5,control,VALUE,64,VALUE,64,AMBIGUOUS,64,FALSE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Direct method,"Placebo (N = 15,224)"
+REVEAL,C,LDL-C|TP:23.5,pct_diff,VALUE,-41,VALUE,-41,AMBIGUOUS,-41,FALSE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Direct method,Relative Difference percent
+REVEAL,C,LDL-C|TP:23.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean LDL cholesterol (mg/dl),Lipid or Lipoprotein
+REVEAL,C,LDL-C|TP:23.5,timepoint_as_reported,VALUE,716 days,VALUE,716 days,VALUE,716 days,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,,
+REVEAL,C,LDL-C|TP:23.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean LDL cholesterol (mg/dl),Lipid or Lipoprotein
+REVEAL,C,Lp(a)|TP:23.5,abs_diff,VALUE,-15,VALUE,-15,VALUE,-15,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean lipoprotein(a) (nmol/liter),Absolute Difference†
+REVEAL,C,Lp(a)|TP:23.5,cetp,VALUE,43,VALUE,43,VALUE,43,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean lipoprotein(a) (nmol/liter),"Anacetrapib (N = 15,225)"
+REVEAL,C,Lp(a)|TP:23.5,control,VALUE,58,VALUE,58,VALUE,58,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean lipoprotein(a) (nmol/liter),"Placebo (N = 15,224)"
+REVEAL,C,Lp(a)|TP:23.5,pct_diff,VALUE,-25,VALUE,-25,VALUE,-25,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean lipoprotein(a) (nmol/liter),Relative Difference percent
+REVEAL,C,Lp(a)|TP:23.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean lipoprotein(a) (nmol/liter),Lipid or Lipoprotein
+REVEAL,C,Lp(a)|TP:23.5,timepoint_as_reported,VALUE,716 days,VALUE,716 days,VALUE,716 days,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,,
+REVEAL,C,Lp(a)|TP:23.5,unit,VALUE,nmol/L,VALUE,nmol/L,VALUE,nmol/L,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean lipoprotein(a) (nmol/liter),Lipid or Lipoprotein
+REVEAL,C,apoB|TP:23.5,abs_diff,VALUE,-12,VALUE,-12,VALUE,-12,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean apolipoprotein B (mg/dl),Absolute Difference†
+REVEAL,C,apoB|TP:23.5,cetp,VALUE,54,VALUE,54,VALUE,54,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean apolipoprotein B (mg/dl),"Anacetrapib (N = 15,225)"
+REVEAL,C,apoB|TP:23.5,control,VALUE,66,VALUE,66,VALUE,66,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean apolipoprotein B (mg/dl),"Placebo (N = 15,224)"
+REVEAL,C,apoB|TP:23.5,pct_diff,VALUE,-18,VALUE,-18,VALUE,-18,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean apolipoprotein B (mg/dl),Relative Difference percent
+REVEAL,C,apoB|TP:23.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean apolipoprotein B (mg/dl),Lipid or Lipoprotein
+REVEAL,C,apoB|TP:23.5,timepoint_as_reported,VALUE,716 days,VALUE,716 days,VALUE,716 days,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,,
+REVEAL,C,apoB|TP:23.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean apolipoprotein B (mg/dl),Lipid or Lipoprotein
+REVEAL,C,non-HDL-C|TP:23.5,abs_diff,VALUE,-17,VALUE,-17,VALUE,-17,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean non-HDL cholesterol (mg/dl),Absolute Difference†
+REVEAL,C,non-HDL-C|TP:23.5,cetp,VALUE,79,VALUE,79,VALUE,79,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean non-HDL cholesterol (mg/dl),"Anacetrapib (N = 15,225)"
+REVEAL,C,non-HDL-C|TP:23.5,control,VALUE,96,VALUE,96,VALUE,96,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean non-HDL cholesterol (mg/dl),"Placebo (N = 15,224)"
+REVEAL,C,non-HDL-C|TP:23.5,pct_diff,VALUE,-18,VALUE,-18,VALUE,-18,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean non-HDL cholesterol (mg/dl),Relative Difference percent
+REVEAL,C,non-HDL-C|TP:23.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean non-HDL cholesterol (mg/dl),Lipid or Lipoprotein
+REVEAL,C,non-HDL-C|TP:23.5,timepoint_as_reported,VALUE,716 days,VALUE,716 days,VALUE,716 days,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,,
+REVEAL,C,non-HDL-C|TP:23.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,REVEAL_28847206_primary.pdf,6,1222,Table 2,Mean non-HDL cholesterol (mg/dl),Lipid or Lipoprotein
+BROADWAY,C,HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,HDL-C|TP:12.0,cetp,VALUE,125.4,VALUE,125.4,VALUE,125.4,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Obicetrapib (N = 1686)
+BROADWAY,C,HDL-C|TP:12.0,control,VALUE,3.4,VALUE,3.4,VALUE,3.4,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Placebo (N = 844)
+BROADWAY,C,HDL-C|TP:12.0,pct_diff,VALUE,122.0,VALUE,122.0,VALUE,122.0,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Between-Group Difference
+BROADWAY,C,HDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in HDL cholesterol (95% CI),End Point
+BROADWAY,C,HDL-C|TP:12.0,timepoint_as_reported,VALUE,Day 365,VALUE,Day 365,VALUE,Day 365,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,End Point
+BROADWAY,C,HDL-C|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in HDL cholesterol (95% CI),End Point
+BROADWAY,C,HDL-C|TP:2.8,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Between-Group Difference
+BROADWAY,C,HDL-C|TP:2.8,cetp,VALUE,136.9,,,VALUE,136.9,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Obicetrapib (N = 1686)
+BROADWAY,C,HDL-C|TP:2.8,control,VALUE,0.6,,,VALUE,0.6,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Placebo (N = 844)
+BROADWAY,C,HDL-C|TP:2.8,pct_diff,VALUE,136.3,,,VALUE,136.3,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Between-Group Difference
+BROADWAY,C,HDL-C|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in HDL cholesterol (95% CI),End Point
+BROADWAY,C,HDL-C|TP:2.8,timepoint_as_reported,VALUE,Day 84,,,VALUE,Day 84,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,End Point
+BROADWAY,C,HDL-C|TP:2.8,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in HDL cholesterol (95% CI),End Point
+BROADWAY,C,HDL-C|TP:5.9,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Between-Group Difference
+BROADWAY,C,HDL-C|TP:5.9,cetp,VALUE,141.8,,,VALUE,141.8,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Obicetrapib (N = 1686)
+BROADWAY,C,HDL-C|TP:5.9,control,VALUE,1.9,,,VALUE,1.9,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Placebo (N = 844)
+BROADWAY,C,HDL-C|TP:5.9,pct_diff,VALUE,139.9,,,VALUE,139.9,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Between-Group Difference
+BROADWAY,C,HDL-C|TP:5.9,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in HDL cholesterol (95% CI),End Point
+BROADWAY,C,HDL-C|TP:5.9,timepoint_as_reported,VALUE,Day 180,,,VALUE,Day 180,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,End Point
+BROADWAY,C,HDL-C|TP:5.9,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in HDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:1.0,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,LDL-C|TP:1.0,cetp,VALUE,-34.8,,,VALUE,-34.8,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 30,Obicetrapib (N = 1686)
+BROADWAY,C,LDL-C|TP:1.0,control,VALUE,1.9,,,VALUE,1.9,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 30,Placebo (N = 844)
+BROADWAY,C,LDL-C|TP:1.0,pct_diff,VALUE,-36.6,,,VALUE,-36.6,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 30,Between-Group Difference
+BROADWAY,C,LDL-C|TP:1.0,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:1.0,timepoint_as_reported,VALUE,Day 30,,,VALUE,Day 30,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 30,End Point
+BROADWAY,C,LDL-C|TP:1.0,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,LDL-C|TP:12.0,cetp,VALUE,-25.3,VALUE,-25.3,VALUE,-25.3,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Obicetrapib (N = 1686)
+BROADWAY,C,LDL-C|TP:12.0,control,VALUE,-1.3,VALUE,-1.3,VALUE,-1.3,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Placebo (N = 844)
+BROADWAY,C,LDL-C|TP:12.0,pct_diff,VALUE,-24.0,VALUE,-24.0,VALUE,-24.0,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Between-Group Difference
+BROADWAY,C,LDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:12.0,timepoint_as_reported,VALUE,Day 365,VALUE,Day 365,VALUE,Day 365,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,End Point
+BROADWAY,C,LDL-C|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:2.8,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,LDL-C|TP:2.8,cetp,VALUE,-29.9,,,VALUE,-29.9,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol at day 84 (95% CI),Obicetrapib (N = 1686)
+BROADWAY,C,LDL-C|TP:2.8,control,VALUE,2.7,,,VALUE,2.7,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol at day 84 (95% CI),Placebo (N = 844)
+BROADWAY,C,LDL-C|TP:2.8,pct_diff,VALUE,-32.6,,,VALUE,-32.6,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol at day 84 (95% CI),Between-Group Difference
+BROADWAY,C,LDL-C|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol at day 84 (95% CI),End Point
+BROADWAY,C,LDL-C|TP:2.8,timepoint_as_reported,VALUE,day 84,,,VALUE,day 84,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol at day 84 (95% CI),End Point
+BROADWAY,C,LDL-C|TP:2.8,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol at day 84 (95% CI),End Point
+BROADWAY,C,LDL-C|TP:5.9,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,LDL-C|TP:5.9,cetp,VALUE,-28.5,,,VALUE,-28.5,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Obicetrapib (N = 1686)
+BROADWAY,C,LDL-C|TP:5.9,control,VALUE,4.2,,,VALUE,4.2,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Placebo (N = 844)
+BROADWAY,C,LDL-C|TP:5.9,pct_diff,VALUE,-32.7,,,VALUE,-32.7,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Between-Group Difference
+BROADWAY,C,LDL-C|TP:5.9,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:5.9,timepoint_as_reported,VALUE,Day 180,,,VALUE,Day 180,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,End Point
+BROADWAY,C,LDL-C|TP:5.9,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:8.9,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,LDL-C|TP:8.9,cetp,VALUE,-26.6,,,VALUE,-26.6,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 270,Obicetrapib (N = 1686)
+BROADWAY,C,LDL-C|TP:8.9,control,VALUE,3.6,,,VALUE,3.6,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 270,Placebo (N = 844)
+BROADWAY,C,LDL-C|TP:8.9,pct_diff,VALUE,-30.2,,,VALUE,-30.2,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 270,Between-Group Difference
+BROADWAY,C,LDL-C|TP:8.9,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,LDL-C|TP:8.9,timepoint_as_reported,VALUE,Day 270,,,VALUE,Day 270,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 270,End Point
+BROADWAY,C,LDL-C|TP:8.9,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in LDL cholesterol (95% CI),End Point
+BROADWAY,C,Lp(a)|TP:2.8,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,Lp(a)|TP:2.8,cetp,VALUE,-32.3,VALUE,-32.3,VALUE,-32.3,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Median percent change in lipoprotein(a) at day 84 (IQR)†,Obicetrapib (N = 1686)
+BROADWAY,C,Lp(a)|TP:2.8,control,VALUE,-0.9,VALUE,-0.9,VALUE,-0.9,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Median percent change in lipoprotein(a) at day 84 (IQR)†,Placebo (N = 844)
+BROADWAY,C,Lp(a)|TP:2.8,pct_diff,VALUE,-33.5,VALUE,-33.5,VALUE,-33.5,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Median percent change in lipoprotein(a) at day 84 (IQR)†,Between-Group Difference
+BROADWAY,C,Lp(a)|TP:2.8,statistic,VALUE,PCT_CHANGE_MEDIAN,VALUE,PCT_CHANGE_MEDIAN,VALUE,PCT_CHANGE_MEDIAN,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Median percent change in lipoprotein(a) at day 84 (IQR)†,End Point
+BROADWAY,C,Lp(a)|TP:2.8,timepoint_as_reported,VALUE,day 84,VALUE,day 84,VALUE,day 84,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Median percent change in lipoprotein(a) at day 84 (IQR)†,End Point
+BROADWAY,C,Lp(a)|TP:2.8,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Median percent change in lipoprotein(a) at day 84 (IQR)†,End Point
+BROADWAY,C,apoB|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,apoB|TP:12.0,cetp,VALUE,-15.6,VALUE,-15.6,VALUE,-15.6,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Obicetrapib (N = 1686)
+BROADWAY,C,apoB|TP:12.0,control,VALUE,-1.8,VALUE,-1.8,VALUE,-1.8,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Placebo (N = 844)
+BROADWAY,C,apoB|TP:12.0,pct_diff,VALUE,-13.8,VALUE,-13.8,VALUE,-13.8,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Between-Group Difference
+BROADWAY,C,apoB|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in apolipoprotein B (95% CI),End Point
+BROADWAY,C,apoB|TP:12.0,timepoint_as_reported,VALUE,Day 365,VALUE,Day 365,VALUE,Day 365,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,End Point
+BROADWAY,C,apoB|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in apolipoprotein B (95% CI),End Point
+BROADWAY,C,apoB|TP:2.8,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,apoB|TP:2.8,cetp,VALUE,-17.8,,,VALUE,-17.8,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Obicetrapib (N = 1686)
+BROADWAY,C,apoB|TP:2.8,control,VALUE,1.1,,,VALUE,1.1,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Placebo (N = 844)
+BROADWAY,C,apoB|TP:2.8,pct_diff,VALUE,-18.9,,,VALUE,-18.9,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Between-Group Difference
+BROADWAY,C,apoB|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in apolipoprotein B (95% CI),End Point
+BROADWAY,C,apoB|TP:2.8,timepoint_as_reported,VALUE,Day 84,,,VALUE,Day 84,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,End Point
+BROADWAY,C,apoB|TP:2.8,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in apolipoprotein B (95% CI),End Point
+BROADWAY,C,apoB|TP:5.9,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,apoB|TP:5.9,cetp,VALUE,-16.1,,,VALUE,-16.1,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Obicetrapib (N = 1686)
+BROADWAY,C,apoB|TP:5.9,control,VALUE,2.2,,,VALUE,2.2,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Placebo (N = 844)
+BROADWAY,C,apoB|TP:5.9,pct_diff,VALUE,-18.3,,,VALUE,-18.3,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Between-Group Difference
+BROADWAY,C,apoB|TP:5.9,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in apolipoprotein B (95% CI),End Point
+BROADWAY,C,apoB|TP:5.9,timepoint_as_reported,VALUE,Day 180,,,VALUE,Day 180,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,End Point
+BROADWAY,C,apoB|TP:5.9,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in apolipoprotein B (95% CI),End Point
+BROADWAY,C,non-HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,non-HDL-C|TP:12.0,cetp,VALUE,-22.4,VALUE,-22.4,VALUE,-22.4,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Obicetrapib (N = 1686)
+BROADWAY,C,non-HDL-C|TP:12.0,control,VALUE,0.6,VALUE,0.6,VALUE,0.6,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Placebo (N = 844)
+BROADWAY,C,non-HDL-C|TP:12.0,pct_diff,VALUE,-23.0,VALUE,-23.0,VALUE,-23.0,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,Between-Group Difference
+BROADWAY,C,non-HDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in non-HDL cholesterol (95% CI),End Point
+BROADWAY,C,non-HDL-C|TP:12.0,timepoint_as_reported,VALUE,Day 365,VALUE,Day 365,VALUE,Day 365,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 365,End Point
+BROADWAY,C,non-HDL-C|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in non-HDL cholesterol (95% CI),End Point
+BROADWAY,C,non-HDL-C|TP:2.8,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,non-HDL-C|TP:2.8,cetp,VALUE,-26.6,,,VALUE,-26.6,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Obicetrapib (N = 1686)
+BROADWAY,C,non-HDL-C|TP:2.8,control,VALUE,2.8,,,VALUE,2.8,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Placebo (N = 844)
+BROADWAY,C,non-HDL-C|TP:2.8,pct_diff,VALUE,-29.4,,,VALUE,-29.4,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,Between-Group Difference
+BROADWAY,C,non-HDL-C|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in non-HDL cholesterol (95% CI),End Point
+BROADWAY,C,non-HDL-C|TP:2.8,timepoint_as_reported,VALUE,Day 84,,,VALUE,Day 84,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 84,End Point
+BROADWAY,C,non-HDL-C|TP:2.8,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in non-HDL cholesterol (95% CI),End Point
+BROADWAY,C,non-HDL-C|TP:5.9,abs_diff,NR,NR,,,NR,NR,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,,
+BROADWAY,C,non-HDL-C|TP:5.9,cetp,VALUE,-24.6,,,VALUE,-24.6,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Obicetrapib (N = 1686)
+BROADWAY,C,non-HDL-C|TP:5.9,control,VALUE,3.7,,,VALUE,3.7,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Placebo (N = 844)
+BROADWAY,C,non-HDL-C|TP:5.9,pct_diff,VALUE,-28.3,,,VALUE,-28.3,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,Between-Group Difference
+BROADWAY,C,non-HDL-C|TP:5.9,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in non-HDL cholesterol (95% CI),End Point
+BROADWAY,C,non-HDL-C|TP:5.9,timepoint_as_reported,VALUE,Day 180,,,VALUE,Day 180,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Day 180,End Point
+BROADWAY,C,non-HDL-C|TP:5.9,unit,VALUE,%,,,VALUE,%,FALSE,BROADWAY_40337982_primary.pdf,7,57,Table 2,Least-squares mean percent change in non-HDL cholesterol (95% CI),End Point
+ACCELERATE,C,HDL-C|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,HDL-C|TP:3.0,cetp,VALUE,133.2,VALUE,133.2,VALUE,133.2,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,HDL cholesterol,Evacetrapib (N = 6038)
+ACCELERATE,C,HDL-C|TP:3.0,control,VALUE,1.6,VALUE,1.6,VALUE,1.6,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,HDL cholesterol,Placebo (N = 6054)
+ACCELERATE,C,HDL-C|TP:3.0,pct_diff,VALUE,131.6,AMBIGUOUS,131.6,AMBIGUOUS,131.6,TRUE,ACCELERATE_28514624_primary.pdf,6,1938,"text, Discussion, paragraph 1",,
+ACCELERATE,C,HDL-C|TP:3.0,statistic,VALUE,PCT_CHANGE_MEAN,VALUE,PCT_CHANGE_MEAN,VALUE,PCT_CHANGE_MEAN,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Trial Outcomes and Lipid Levels",,
+ACCELERATE,C,HDL-C|TP:3.0,timepoint_as_reported,VALUE,month 3,VALUE,3 months,VALUE,month 3,FALSE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,HDL-C|TP:3.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Trial Outcomes and Lipid Levels",,
+ACCELERATE,C,LDL-C|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,LDL-C|TP:3.0,cetp,VALUE,-31.1,VALUE,-31.1,VALUE,-31.1,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,LDL cholesterol,Evacetrapib (N = 6038)
+ACCELERATE,C,LDL-C|TP:3.0,control,VALUE,6.0,VALUE,6.0,VALUE,6.0,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,LDL cholesterol,Placebo (N = 6054)
+ACCELERATE,C,LDL-C|TP:3.0,pct_diff,VALUE,-37.1,AMBIGUOUS,-37.1,AMBIGUOUS,-37.1,TRUE,ACCELERATE_28514624_primary.pdf,6,1938,"text, Discussion, paragraph 1",,
+ACCELERATE,C,LDL-C|TP:3.0,statistic,VALUE,PCT_CHANGE_MEAN,VALUE,PCT_CHANGE_MEAN,VALUE,PCT_CHANGE_MEAN,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Trial Outcomes and Lipid Levels",,
+ACCELERATE,C,LDL-C|TP:3.0,timepoint_as_reported,VALUE,month 3,VALUE,3 months,VALUE,month 3,FALSE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,LDL-C|TP:3.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,ACCELERATE_28514624_primary.pdf,4,1936,"text, Results, Trial Outcomes and Lipid Levels",,
+ACCELERATE,C,Lp(a)|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,Lp(a)|TP:3.0,cetp,VALUE,-22.3,VALUE,-22.3,VALUE,-22.3,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Median lipoprotein(a) (IQR),Evacetrapib (N = 6038)
+ACCELERATE,C,Lp(a)|TP:3.0,control,VALUE,0,VALUE,0,VALUE,0,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Median lipoprotein(a) (IQR),Placebo (N = 6054)
+ACCELERATE,C,Lp(a)|TP:3.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,Lp(a)|TP:3.0,statistic,VALUE,PCT_CHANGE_MEDIAN,VALUE,PCT_CHANGE_MEDIAN,VALUE,PCT_CHANGE_MEDIAN,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Median lipoprotein(a) (IQR),Lipids — % change§
+ACCELERATE,C,Lp(a)|TP:3.0,timepoint_as_reported,VALUE,month 3,VALUE,3 months,VALUE,month 3,FALSE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,Lp(a)|TP:3.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Median lipoprotein(a) (IQR),Lipids — % change§
+ACCELERATE,C,apoB|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,apoB|TP:3.0,cetp,VALUE,-15.5,VALUE,-15.5,VALUE,-15.5,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Apolipoprotein B,Evacetrapib (N = 6038)
+ACCELERATE,C,apoB|TP:3.0,control,VALUE,3.8,VALUE,3.8,VALUE,3.8,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Apolipoprotein B,Placebo (N = 6054)
+ACCELERATE,C,apoB|TP:3.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,apoB|TP:3.0,statistic,VALUE,PCT_CHANGE_MEAN,VALUE,PCT_CHANGE_MEAN,VALUE,PCT_CHANGE_MEAN,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Apolipoprotein B,Lipids — % change§
+ACCELERATE,C,apoB|TP:3.0,timepoint_as_reported,VALUE,month 3,VALUE,3 months,VALUE,month 3,FALSE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,apoB|TP:3.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,Apolipoprotein B,Lipids — % change§
+ACCELERATE,C,non-HDL-C|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,non-HDL-C|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,non-HDL-C|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,non-HDL-C|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,non-HDL-C|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,non-HDL-C|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+ACCELERATE,C,non-HDL-C|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,ACCELERATE_28514624_primary.pdf,7,1939,Table 2,,
+dal-OUTCOMES,C,HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,HDL-C|TP:12.0,cetp,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,HDL-C|TP:12.0,control,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,HDL-C|TP:12.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,HDL-C|TP:12.0,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,HDL-C|TP:12.0,timepoint_as_reported,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,HDL-C|TP:12.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,LDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,LDL-C|TP:12.0,cetp,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,LDL-C|TP:12.0,control,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,LDL-C|TP:12.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,LDL-C|TP:12.0,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,LDL-C|TP:12.0,timepoint_as_reported,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,FIGURE_ONLY,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,LDL-C|TP:12.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,dal-OUTCOMES_23126252_primary.pdf,6,2094,Figure 1,,
+dal-OUTCOMES,C,Lp(a)|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,Lp(a)|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,Lp(a)|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,Lp(a)|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,Lp(a)|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,Lp(a)|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,Lp(a)|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,apoB|TP:3.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,0,,,,
+dal-OUTCOMES,C,apoB|TP:3.0,cetp,VALUE,80.0,AMBIGUOUS,80.0,AMBIGUOUS,80.0,TRUE,dal-OUTCOMES_23126252_supplement.pdf,23,22,Table S3,Month 3,"Dalcetrapib Absolute Value Median (Q1, Q3)"
+dal-OUTCOMES,C,apoB|TP:3.0,control,VALUE,80.0,AMBIGUOUS,80.0,AMBIGUOUS,80.0,TRUE,dal-OUTCOMES_23126252_supplement.pdf,23,22,Table S3,Month 3,"Placebo Absolute Value Median (Q1, Q3)"
+dal-OUTCOMES,C,apoB|TP:3.0,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,0,,,,
+dal-OUTCOMES,C,apoB|TP:3.0,statistic,VALUE,ACHIEVED_MEDIAN,VALUE,ACHIEVED_MEDIAN,VALUE,ACHIEVED_MEDIAN,TRUE,dal-OUTCOMES_23126252_supplement.pdf,23,22,Table S3,,"Absolute Value Median (Q1, Q3)"
+dal-OUTCOMES,C,apoB|TP:3.0,timepoint_as_reported,VALUE,Month 3,AMBIGUOUS,Month 3,AMBIGUOUS,Month 3,TRUE,dal-OUTCOMES_23126252_supplement.pdf,23,22,Table S3,Month 3,Parameter
+dal-OUTCOMES,C,apoB|TP:3.0,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,dal-OUTCOMES_23126252_supplement.pdf,23,22,Table S3,,"Apolipoprotein B, mg/dl"
+dal-OUTCOMES,C,non-HDL-C|TP:NR,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,non-HDL-C|TP:NR,cetp,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,20,19,Table S2,,
+dal-OUTCOMES,C,non-HDL-C|TP:NR,control,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,20,19,Table S2,,
+dal-OUTCOMES,C,non-HDL-C|TP:NR,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_primary.pdf,0,,,,
+dal-OUTCOMES,C,non-HDL-C|TP:NR,statistic,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,20,19,Table S2,,
+dal-OUTCOMES,C,non-HDL-C|TP:NR,timepoint_as_reported,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,20,19,Table S2,,
+dal-OUTCOMES,C,non-HDL-C|TP:NR,unit,NR,NR,NR,NR,NR,NR,TRUE,dal-OUTCOMES_23126252_supplement.pdf,20,19,Table S2,,
+BROOKLYN,C,HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,HDL-C|TP:12.0,cetp,VALUE,127.7,VALUE,127.7,AMBIGUOUS,118.8,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,HDL-C|TP:12.0,control,VALUE,6.3,VALUE,6.3,AMBIGUOUS,54.2,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,HDL-C|TP:12.0,pct_diff,VALUE,121.4,VALUE,121.4,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,HDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:12.0,timepoint_as_reported,VALUE,day 365,VALUE,day 365,VALUE,day 365,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:12.0,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:2.8,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,HDL-C|TP:2.8,cetp,VALUE,139.9,VALUE,139.9,AMBIGUOUS,122.0,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,HDL-C|TP:2.8,control,VALUE,1.3,VALUE,1.3,AMBIGUOUS,51.4,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,HDL-C|TP:2.8,pct_diff,VALUE,138.7,VALUE,138.7,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,HDL-C|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:2.8,timepoint_as_reported,VALUE,day 84,VALUE,day 84,VALUE,day 84,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:2.8,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:5.9,abs_diff,NR,NR,NR,NR,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,HDL-C|TP:5.9,cetp,VALUE,133.8,VALUE,133.8,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,HDL-C|TP:5.9,control,VALUE,2.6,VALUE,2.6,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,HDL-C|TP:5.9,pct_diff,VALUE,131.2,VALUE,131.2,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,HDL-C|TP:5.9,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:5.9,timepoint_as_reported,VALUE,day 180,VALUE,day 180,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,HDL-C|TP:5.9,unit,VALUE,%,VALUE,%,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,LDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,5,1056,Table 2,,
+BROOKLYN,C,LDL-C|TP:12.0,cetp,VALUE,-31.1,AMBIGUOUS,-31.1,AMBIGUOUS,81.1,FALSE,BROOKLYN_41760952_primary.pdf,5,1056,Table 2,"−31.1 (−36.1, −26.2)",Obicetrapib (n = 1686)
+BROOKLYN,C,LDL-C|TP:12.0,control,VALUE,10.3,AMBIGUOUS,10.3,AMBIGUOUS,122.9,FALSE,BROOKLYN_41760952_primary.pdf,5,1056,Table 2,"10.3 (2.0, 18.6)",Placebo (n = 844)
+BROOKLYN,C,LDL-C|TP:12.0,pct_diff,VALUE,-41.5,AMBIGUOUS,-41.5,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,5,1056,Table 2,"−41.5 (−51.1, −31.8)",Placebo-adjusted change
+BROOKLYN,C,LDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,LDL-C|TP:12.0,timepoint_as_reported,VALUE,day 365,VALUE,day 365,VALUE,day 365,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,LDL-C|TP:12.0,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,LDL-C|TP:2.8,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,5,1056,Table 2,,
+BROOKLYN,C,LDL-C|TP:2.8,cetp,VALUE,-36.1,VALUE,-36.1,AMBIGUOUS,77.0,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,LDL-C|TP:2.8,control,VALUE,0.3,VALUE,0.3,AMBIGUOUS,118.2,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,LDL-C|TP:2.8,pct_diff,VALUE,-36.3,VALUE,-36.3,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,1,1052,"text, Abstract",,
+BROOKLYN,C,LDL-C|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,LDL-C|TP:2.8,timepoint_as_reported,VALUE,day 84,VALUE,day 84,VALUE,day 84,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,LDL-C|TP:2.8,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on LDL cholesterol",,
+BROOKLYN,C,Lp(a)|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),,
+BROOKLYN,C,Lp(a)|TP:12.0,cetp,VALUE,-29.9,VALUE,-29.9,AMBIGUOUS,20.4,FALSE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,Lp(a)|TP:12.0,control,VALUE,24.4,VALUE,24.4,AMBIGUOUS,49.2,FALSE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),LS mean change,Placebo (n = 118)
+BROOKLYN,C,Lp(a)|TP:12.0,pct_diff,VALUE,-54.3,VALUE,-54.3,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),LS mean change,Placebo-adjusted changes
+BROOKLYN,C,Lp(a)|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,AMBIGUOUS,ACHIEVED_MEDIAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,Lp(a)|TP:12.0,timepoint_as_reported,VALUE,day 365,VALUE,day 365,VALUE,day 365,TRUE,BROOKLYN_41760952_primary.pdf,2,1053,"text, Results, Patient disposition and clinical characteristics",,
+BROOKLYN,C,Lp(a)|TP:12.0,unit,VALUE,%,VALUE,%,AMBIGUOUS,nmol/L,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,Lp(a)|TP:2.8,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),,
+BROOKLYN,C,Lp(a)|TP:2.8,cetp,VALUE,-35.4,VALUE,-35.4,AMBIGUOUS,18.8,FALSE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,Lp(a)|TP:2.8,control,VALUE,10.5,VALUE,10.5,AMBIGUOUS,39.9,FALSE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),LS mean change,Placebo (n = 118)
+BROOKLYN,C,Lp(a)|TP:2.8,pct_diff,VALUE,-45.9,VALUE,-45.9,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,7,1058,Table 3 (continued),LS mean change,Placebo-adjusted changes
+BROOKLYN,C,Lp(a)|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,AMBIGUOUS,ACHIEVED_MEDIAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,Lp(a)|TP:2.8,timepoint_as_reported,VALUE,day 84,VALUE,day 84,VALUE,day 84,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,Lp(a)|TP:2.8,unit,VALUE,%,VALUE,%,AMBIGUOUS,nmol/L,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,apoB|TP:12.0,cetp,VALUE,-17.6,VALUE,-17.6,AMBIGUOUS,84.1,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,apoB|TP:12.0,control,VALUE,8.2,VALUE,8.2,AMBIGUOUS,107.9,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,apoB|TP:12.0,pct_diff,VALUE,-25.8,VALUE,-25.8,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,apoB|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:12.0,timepoint_as_reported,VALUE,day 365,VALUE,day 365,VALUE,day 365,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:12.0,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:2.8,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,apoB|TP:2.8,cetp,VALUE,-21.5,VALUE,-21.5,AMBIGUOUS,81.4,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,apoB|TP:2.8,control,VALUE,2.9,VALUE,2.9,AMBIGUOUS,107.1,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,apoB|TP:2.8,pct_diff,VALUE,-24.4,VALUE,-24.4,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,apoB|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:2.8,timepoint_as_reported,VALUE,day 84,VALUE,day 84,VALUE,day 84,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:2.8,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:5.9,abs_diff,NR,NR,NR,NR,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,apoB|TP:5.9,cetp,VALUE,-18.3,VALUE,-18.3,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,apoB|TP:5.9,control,VALUE,6.0,VALUE,6.0,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,apoB|TP:5.9,pct_diff,VALUE,-24.3,VALUE,-24.3,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,apoB|TP:5.9,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:5.9,timepoint_as_reported,VALUE,day 180,VALUE,day 180,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,apoB|TP:5.9,unit,VALUE,%,VALUE,%,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,non-HDL-C|TP:12.0,cetp,VALUE,-25.8,VALUE,-25.8,AMBIGUOUS,104.6,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,non-HDL-C|TP:12.0,control,VALUE,11.6,VALUE,11.6,AMBIGUOUS,152.4,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,non-HDL-C|TP:12.0,pct_diff,VALUE,-37.5,VALUE,-37.5,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,non-HDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:12.0,timepoint_as_reported,VALUE,day 365,VALUE,day 365,VALUE,day 365,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:12.0,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:2.8,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,non-HDL-C|TP:2.8,cetp,VALUE,-31.6,VALUE,-31.6,AMBIGUOUS,98.0,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,non-HDL-C|TP:2.8,control,VALUE,2.8,VALUE,2.8,AMBIGUOUS,148.4,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,non-HDL-C|TP:2.8,pct_diff,VALUE,-34.5,VALUE,-34.5,NR,NR,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,non-HDL-C|TP:2.8,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,ACHIEVED_MEAN,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:2.8,timepoint_as_reported,VALUE,day 84,VALUE,day 84,VALUE,day 84,TRUE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:2.8,unit,VALUE,%,VALUE,%,AMBIGUOUS,mg/dL,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:5.9,abs_diff,NR,NR,NR,NR,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,,
+BROOKLYN,C,non-HDL-C|TP:5.9,cetp,VALUE,-27.1,VALUE,-27.1,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Obicetrapib (n = 236)
+BROOKLYN,C,non-HDL-C|TP:5.9,control,VALUE,5.9,VALUE,5.9,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo (n = 118)
+BROOKLYN,C,non-HDL-C|TP:5.9,pct_diff,VALUE,-33.0,VALUE,-33.0,,,FALSE,BROOKLYN_41760952_primary.pdf,6,1057,Table 3,LS mean change,Placebo-adjusted changes
+BROOKLYN,C,non-HDL-C|TP:5.9,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:5.9,timepoint_as_reported,VALUE,day 180,VALUE,day 180,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+BROOKLYN,C,non-HDL-C|TP:5.9,unit,VALUE,%,VALUE,%,,,FALSE,BROOKLYN_41760952_primary.pdf,3,1054,"text, Results, Effects of obicetrapib on other lipid and inflammatory parameters",,
+DEFINE,C,HDL-C|TP:17.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,HDL-C|TP:17.5,cetp,VALUE,102.3,VALUE,102.3,VALUE,102.3,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,HDL-C|TP:17.5,control,VALUE,44.9,VALUE,44.9,VALUE,44.9,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,HDL-C|TP:17.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,HDL-C|TP:17.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,HDL cholesterol — mg/dl,Level
+DEFINE,C,HDL-C|TP:17.5,timepoint_as_reported,VALUE,Week 76,VALUE,Week 76,VALUE,Week 76,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 76,Week 76
+DEFINE,C,HDL-C|TP:17.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,HDL cholesterol — mg/dl,Variable
+DEFINE,C,HDL-C|TP:5.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,HDL-C|TP:5.5,cetp,VALUE,101.2,VALUE,101.2,VALUE,101.2,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,HDL-C|TP:5.5,control,VALUE,45.5,VALUE,45.5,VALUE,45.5,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,HDL-C|TP:5.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,HDL-C|TP:5.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,HDL cholesterol — mg/dl,Level
+DEFINE,C,HDL-C|TP:5.5,timepoint_as_reported,VALUE,Week 24,VALUE,Week 24,VALUE,Week 24,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 24,Week 24
+DEFINE,C,HDL-C|TP:5.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,HDL cholesterol — mg/dl,Variable
+DEFINE,C,LDL-C|TP:17.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,LDL-C|TP:17.5,cetp,VALUE,48.9,VALUE,48.9,VALUE,48.9,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,LDL-C|TP:17.5,control,VALUE,76.7,VALUE,76.7,VALUE,76.7,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,LDL-C|TP:17.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,LDL-C|TP:17.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,LDL cholesterol — mg/dl,Level
+DEFINE,C,LDL-C|TP:17.5,timepoint_as_reported,VALUE,Week 76,VALUE,Week 76,VALUE,Week 76,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 76,Week 76
+DEFINE,C,LDL-C|TP:17.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,LDL cholesterol — mg/dl,Variable
+DEFINE,C,LDL-C|TP:5.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,LDL-C|TP:5.5,cetp,VALUE,44.7,VALUE,44.7,VALUE,44.7,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,LDL-C|TP:5.5,control,VALUE,76.8,VALUE,76.8,VALUE,76.8,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,LDL-C|TP:5.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,LDL-C|TP:5.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,LDL cholesterol — mg/dl,Level
+DEFINE,C,LDL-C|TP:5.5,timepoint_as_reported,VALUE,Week 24,VALUE,Week 24,VALUE,Week 24,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 24,Week 24
+DEFINE,C,LDL-C|TP:5.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,LDL cholesterol — mg/dl,Variable
+DEFINE,C,Lp(a)|TP:17.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,Lp(a)|TP:17.5,cetp,VALUE,16.4,VALUE,16.4,VALUE,16.4,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,Lp(a)|TP:17.5,control,VALUE,31.3,VALUE,31.3,VALUE,31.3,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,Lp(a)|TP:17.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,Lp(a)|TP:17.5,statistic,VALUE,ACHIEVED_MEDIAN,AMBIGUOUS,ACHIEVED_MEDIAN,AMBIGUOUS,ACHIEVED_MEDIAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,Lp(a)|TP:17.5,timepoint_as_reported,VALUE,Week 76,VALUE,Week 76,VALUE,Week 76,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 76,Week 76
+DEFINE,C,Lp(a)|TP:17.5,unit,VALUE,nmol/L,VALUE,nmol/L,VALUE,nmol/L,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Lipoprotein(a) — nmol/liter,Variable
+DEFINE,C,Lp(a)|TP:5.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,Lp(a)|TP:5.5,cetp,VALUE,14.8,VALUE,14.8,VALUE,14.8,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,Lp(a)|TP:5.5,control,VALUE,29.6,VALUE,29.6,VALUE,29.6,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,Lp(a)|TP:5.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,Lp(a)|TP:5.5,statistic,VALUE,ACHIEVED_MEDIAN,AMBIGUOUS,ACHIEVED_MEDIAN,AMBIGUOUS,ACHIEVED_MEDIAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,Lp(a)|TP:5.5,timepoint_as_reported,VALUE,Week 24,VALUE,Week 24,VALUE,Week 24,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 24,Week 24
+DEFINE,C,Lp(a)|TP:5.5,unit,VALUE,nmol/L,VALUE,nmol/L,VALUE,nmol/L,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Lipoprotein(a) — nmol/liter,Variable
+DEFINE,C,apoB|TP:17.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,apoB|TP:17.5,cetp,VALUE,69.6,VALUE,69.6,VALUE,69.6,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,apoB|TP:17.5,control,VALUE,85.5,VALUE,85.5,VALUE,85.5,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,apoB|TP:17.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,apoB|TP:17.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Apolipoprotein B — mg/dl,Level
+DEFINE,C,apoB|TP:17.5,timepoint_as_reported,VALUE,Week 76,VALUE,Week 76,VALUE,Week 76,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 76,Week 76
+DEFINE,C,apoB|TP:17.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Apolipoprotein B — mg/dl,Variable
+DEFINE,C,apoB|TP:5.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,apoB|TP:5.5,cetp,VALUE,70.1,VALUE,70.1,VALUE,70.1,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,apoB|TP:5.5,control,VALUE,89.2,VALUE,89.2,VALUE,89.2,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,apoB|TP:5.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,apoB|TP:5.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Apolipoprotein B — mg/dl,Level
+DEFINE,C,apoB|TP:5.5,timepoint_as_reported,VALUE,Week 24,VALUE,Week 24,VALUE,Week 24,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 24,Week 24
+DEFINE,C,apoB|TP:5.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Apolipoprotein B — mg/dl,Variable
+DEFINE,C,non-HDL-C|TP:17.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,non-HDL-C|TP:17.5,cetp,VALUE,73.0,VALUE,73.0,VALUE,73.0,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,non-HDL-C|TP:17.5,control,VALUE,104.8,VALUE,104.8,VALUE,104.8,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,non-HDL-C|TP:17.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,non-HDL-C|TP:17.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Non-HDL cholesterol — mg/dl,Level
+DEFINE,C,non-HDL-C|TP:17.5,timepoint_as_reported,VALUE,Week 76,VALUE,Week 76,VALUE,Week 76,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 76,Week 76
+DEFINE,C,non-HDL-C|TP:17.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Non-HDL cholesterol — mg/dl,Variable
+DEFINE,C,non-HDL-C|TP:5.5,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,non-HDL-C|TP:5.5,cetp,VALUE,69.7,VALUE,69.7,VALUE,69.7,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Anacetrapib,Level
+DEFINE,C,non-HDL-C|TP:5.5,control,VALUE,104.8,VALUE,104.8,VALUE,104.8,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Placebo,Level
+DEFINE,C,non-HDL-C|TP:5.5,pct_diff,NR,NR,NR,NR,NR,NR,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,,
+DEFINE,C,non-HDL-C|TP:5.5,statistic,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,VALUE,ACHIEVED_MEAN,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Non-HDL cholesterol — mg/dl,Level
+DEFINE,C,non-HDL-C|TP:5.5,timepoint_as_reported,VALUE,Week 24,VALUE,Week 24,VALUE,Week 24,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Week 24,Week 24
+DEFINE,C,non-HDL-C|TP:5.5,unit,VALUE,mg/dL,VALUE,mg/dL,VALUE,mg/dL,TRUE,DEFINE_21082868_primary.pdf,6,2411,Table 2,Non-HDL cholesterol — mg/dl,Variable
+REALIZE,C,HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,
+REALIZE,C,HDL-C|TP:12.0,cetp,VALUE,105.8,VALUE,105.8,VALUE,105.8,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Anacetrapib 100 mg,LS mean change from baseline (%)†
+REALIZE,C,HDL-C|TP:12.0,control,VALUE,3.7,VALUE,3.7,VALUE,3.7,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Placebo,LS mean change from baseline (%)†
+REALIZE,C,HDL-C|TP:12.0,pct_diff,VALUE,102.1,VALUE,102.1,VALUE,102.1,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,HDL-C (mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,HDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,HDL-C (mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,HDL-C|TP:12.0,timepoint_as_reported,VALUE,Week 52,VALUE,Week 52,VALUE,Week 52,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,Week 52
+REALIZE,C,HDL-C|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,HDL-C (mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,HDL-C|TP:14.7,abs_diff,NR,NR,,,NR,NR,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,,
+REALIZE,C,HDL-C|TP:14.7,cetp,VALUE,58.1,,,VALUE,58.1,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,LS mean % Change
+REALIZE,C,HDL-C|TP:14.7,control,VALUE,5.2,,,VALUE,5.2,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Placebo,LS mean % Change
+REALIZE,C,HDL-C|TP:14.7,pct_diff,VALUE,53.0,,,VALUE,53.0,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,Difference in LS Mean % Change (95% CI); p-value†
+REALIZE,C,HDL-C|TP:14.7,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,HDL-C (mmol/L),LS mean % Change from Baseline (95% CI)†
+REALIZE,C,HDL-C|TP:14.7,timepoint_as_reported,VALUE,Week 64,,,VALUE,Week 64,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Week 64,Week 64 Mean ± SD
+REALIZE,C,HDL-C|TP:14.7,unit,VALUE,%,,,AMBIGUOUS,%,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,HDL-C (mmol/L),LS mean % Change
+REALIZE,C,LDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,
+REALIZE,C,LDL-C|TP:12.0,cetp,VALUE,-36.0,VALUE,-36.0,VALUE,-36.0,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Anacetrapib 100 mg,LS mean change from baseline (%)†
+REALIZE,C,LDL-C|TP:12.0,control,VALUE,3.7,VALUE,3.7,VALUE,3.7,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Placebo,LS mean change from baseline (%)†
+REALIZE,C,LDL-C|TP:12.0,pct_diff,VALUE,-39.7,VALUE,-39.7,VALUE,-39.7,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,LDL-C (BQ; mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,LDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,LDL-C (BQ; mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,LDL-C|TP:12.0,timepoint_as_reported,VALUE,Week 52,VALUE,Week 52,VALUE,Week 52,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,Week 52
+REALIZE,C,LDL-C|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,LDL-C (BQ; mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,LDL-C|TP:14.7,abs_diff,NR,NR,,,NR,NR,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,,
+REALIZE,C,LDL-C|TP:14.7,cetp,VALUE,-20.0,,,VALUE,-20.0,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,LS mean % Change
+REALIZE,C,LDL-C|TP:14.7,control,VALUE,1.9,,,VALUE,1.9,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Placebo,LS mean % Change
+REALIZE,C,LDL-C|TP:14.7,pct_diff,VALUE,-21.9,,,VALUE,-21.9,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,Difference in LS Mean % Change (95% CI); p-value†
+REALIZE,C,LDL-C|TP:14.7,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,LDL-C (BQ) (mmol/L),LS mean % Change from Baseline (95% CI)†
+REALIZE,C,LDL-C|TP:14.7,timepoint_as_reported,VALUE,Week 64,,,VALUE,Week 64,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Week 64,Week 64 Mean ± SD
+REALIZE,C,LDL-C|TP:14.7,unit,VALUE,%,,,AMBIGUOUS,%,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,LDL-C (BQ) (mmol/L),LS mean % Change
+REALIZE,C,Lp(a)|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,
+REALIZE,C,Lp(a)|TP:12.0,cetp,VALUE,-31.8,VALUE,-31.8,VALUE,-31.8,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Anacetrapib 100 mg,LS mean change from baseline (%)†
+REALIZE,C,Lp(a)|TP:12.0,control,VALUE,0.0,VALUE,0.0,VALUE,0.0,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Placebo,LS mean change from baseline (%)†
+REALIZE,C,Lp(a)|TP:12.0,pct_diff,VALUE,-27.9,VALUE,-27.9,VALUE,-27.9,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Lp(a)‡ (μmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,Lp(a)|TP:12.0,statistic,VALUE,PCT_CHANGE_MEDIAN,VALUE,PCT_CHANGE_MEDIAN,VALUE,PCT_CHANGE_MEDIAN,TRUE,REALIZE_25743173_supplement.pdf,9,8,"text, Supplementary methods, Statistical Analysis",,
+REALIZE,C,Lp(a)|TP:12.0,timepoint_as_reported,VALUE,Week 52,VALUE,Week 52,VALUE,Week 52,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,Week 52
+REALIZE,C,Lp(a)|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Lp(a)‡ (μmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,apoB|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,
+REALIZE,C,apoB|TP:12.0,cetp,VALUE,-19.6,VALUE,-19.6,VALUE,-19.6,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Anacetrapib 100 mg,LS mean change from baseline (%)†
+REALIZE,C,apoB|TP:12.0,control,VALUE,5.2,VALUE,5.2,VALUE,5.2,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Placebo,LS mean change from baseline (%)†
+REALIZE,C,apoB|TP:12.0,pct_diff,VALUE,-24.8,VALUE,-24.8,VALUE,-24.8,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,apo B (g/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,apoB|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,apo B (g/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,apoB|TP:12.0,timepoint_as_reported,VALUE,Week 52,VALUE,Week 52,VALUE,Week 52,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,Week 52
+REALIZE,C,apoB|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,apo B (g/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,apoB|TP:14.7,abs_diff,NR,NR,,,NR,NR,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,,
+REALIZE,C,apoB|TP:14.7,cetp,VALUE,-12.9,,,VALUE,-12.9,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,LS mean % Change
+REALIZE,C,apoB|TP:14.7,control,VALUE,4.2,,,VALUE,4.2,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Placebo,LS mean % Change
+REALIZE,C,apoB|TP:14.7,pct_diff,VALUE,-17.1,,,VALUE,-17.1,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,Difference in LS Mean % Change (95% CI); p-value†
+REALIZE,C,apoB|TP:14.7,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Apo B (g/L),LS mean % Change from Baseline (95% CI)†
+REALIZE,C,apoB|TP:14.7,timepoint_as_reported,VALUE,Week 64,,,VALUE,Week 64,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Week 64,Week 64 Mean ± SD
+REALIZE,C,apoB|TP:14.7,unit,VALUE,%,,,AMBIGUOUS,%,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Apo B (g/L),LS mean % Change
+REALIZE,C,non-HDL-C|TP:12.0,abs_diff,NR,NR,NR,NR,NR,NR,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,
+REALIZE,C,non-HDL-C|TP:12.0,cetp,VALUE,-32.0,VALUE,-32.0,VALUE,-32.0,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Anacetrapib 100 mg,LS mean change from baseline (%)†
+REALIZE,C,non-HDL-C|TP:12.0,control,VALUE,4.4,VALUE,4.4,VALUE,4.4,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Placebo,LS mean change from baseline (%)†
+REALIZE,C,non-HDL-C|TP:12.0,pct_diff,VALUE,-36.4,VALUE,-36.4,VALUE,-36.4,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Non-HDL-C (mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,non-HDL-C|TP:12.0,statistic,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,VALUE,PCT_CHANGE_LSMEAN,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Non-HDL-C (mmol/L),LS mean change from baseline (%)†
+REALIZE,C,non-HDL-C|TP:12.0,timepoint_as_reported,VALUE,Week 52,VALUE,Week 52,VALUE,Week 52,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,,Week 52
+REALIZE,C,non-HDL-C|TP:12.0,unit,VALUE,%,VALUE,%,VALUE,%,TRUE,REALIZE_25743173_primary.pdf,5,2157,Table 2,Non-HDL-C (mmol/L),Diﬀerence in LS mean change from baseline† % diﬀerence (95% CI)
+REALIZE,C,non-HDL-C|TP:14.7,abs_diff,NR,NR,,,NR,NR,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,,
+REALIZE,C,non-HDL-C|TP:14.7,cetp,VALUE,-18.3,,,VALUE,-18.3,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,LS mean % Change
+REALIZE,C,non-HDL-C|TP:14.7,control,VALUE,4.5,,,VALUE,4.5,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Placebo,LS mean % Change
+REALIZE,C,non-HDL-C|TP:14.7,pct_diff,VALUE,-22.8,,,VALUE,-22.8,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Anacetrapib 100 mg,Difference in LS Mean % Change (95% CI); p-value†
+REALIZE,C,non-HDL-C|TP:14.7,statistic,VALUE,PCT_CHANGE_LSMEAN,,,VALUE,PCT_CHANGE_LSMEAN,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Non-HDL-C (mmol/L),LS mean % Change from Baseline (95% CI)†
+REALIZE,C,non-HDL-C|TP:14.7,timepoint_as_reported,VALUE,Week 64,,,VALUE,Week 64,FALSE,REALIZE_25743173_supplement.pdf,14,13,Supplementary Table 2,Week 64,Week 64 Mean ± SD
+REALIZE,C,non-HDL-C|TP:14.7,unit,VALUE,%,,,VALUE,%,FALSE,REALIZE_25743173_supplement.pdf,7,6,"text, Supplementary methods, Efficacy Assessments",percent change from baseline at,Apo A-I and Apo B

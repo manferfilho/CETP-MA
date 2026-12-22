@@ -1,0 +1,4 @@
+2026-12-22 04:35:51 | AT11_R_FROZEN_v01.csv | 1777 bytes | sha256 777560c72c772a7e24dd79b2fcf3a19a32f3b9689ce8c81372e4c044564d35d2 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:35:51 | AT11_R_MODELS_v01.csv | 4734 bytes | sha256 0e811216cdaee0134417293d5088d7da5e732f460eee2b310be53c697dafadf7 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:35:51 | AT11_R_PRED_v01.csv | 32818 bytes | sha256 138cfe34ffd2f66cc6e968e1228589e67eea26f6f7d24d83623c55c70adeeb41 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:35:51 | AT11_REPRO_COMPARISON_v01.csv | 232281 bytes | sha256 7ff1287bbaed24aa7f416dcd9d0d3d19764ca44ea97ce35be864ee1eb279b2b8 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1

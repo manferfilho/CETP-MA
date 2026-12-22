@@ -1,0 +1,7 @@
+2026-12-22 04:22:40 | AT7_R_INFO_v03.csv | 1770 bytes | sha256 8bac3fad8d8a84e473ab0d4bbc1f4d49e6134ec3aecf8e79346fd1e78479cb9b | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:22:40 | AT7_R_POOLED_v03.csv | 1189 bytes | sha256 b64849a87ff7bf357bf07bc696fb3f53810f4d4cebc2c738ed9ec240055c09d3 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:22:40 | AT7_R_SETS_primary_for_GRADE_v03.csv | 1338 bytes | sha256 8ea0362177d1e6f76397369c557602bf8f39874c68caa06a43e3970f490e3695 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:22:40 | AT7_R_SETS_sensB_for_GRADE_v03.csv | 1338 bytes | sha256 555ba85ba8317c086c168755bace3ea3dd5c999ada4ff33d3f556166829dae51 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:22:40 | AT7_R_SETS_unadj_for_GRADE_v03.csv | 1332 bytes | sha256 02af2942ff9b1cf22e797544391c58778bb815d4062d07a02a4380fe453dd6ee | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:22:40 | AT7_R_TRIALS_for_GRADE_v03.csv | 1714 bytes | sha256 33d55cf1a06035f3c7ce4be1ac9bb1b882bc8637f0ed366a92de2a28e213fe61 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1
+2026-12-22 04:22:40 | AT7_REPRO_COMPARISON_v03.csv | 7775 bytes | sha256 9bb83b972531253fa739d71113d6bae2d65c0e2f69c8066d6c1f732ae7c3ba16 | R version 4.5.2 (2025-10-31 ucrt) | metafor 5.0.1

@@ -1,0 +1,2 @@
+trial,labels,hr_rec,hr_pub,hr_rel_diff,events_cetp_rec,events_cetp_pub,events_control_rec,events_control_pub,hr_ok,events_ok
+dal-OUTCOMES,transposed,1.0255734856395422,1.04,-0.01387164842351718,645,656,627,633,TRUE,TRUE

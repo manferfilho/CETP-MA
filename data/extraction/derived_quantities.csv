@@ -1,0 +1,323 @@
+trial,form,item,quantity,derived_value,rule,inputs
+ACCELERATE,B,All-cause death,ln_estimate_SE,0.09099,SE=(ln hi - ln lo)/(2*1.959964),HR=0.84; lo=0.7; hi=1.0; type=HR
+ACCELERATE,B,All-cause death,event_proportion_cetp,0.03826,events/N,events=231.0; N=6038.0
+ACCELERATE,B,All-cause death,event_proportion_control,0.04559,events/N,events=276.0; N=6054.0
+ACCELERATE,B,Cardiovascular death,ln_estimate_SE,0.114294,SE=(ln hi - ln lo)/(2*1.959964),HR=0.86; lo=0.69; hi=1.08; type=HR
+ACCELERATE,B,Cardiovascular death,event_proportion_cetp,0.02368,events/N,events=143.0; N=6038.0
+ACCELERATE,B,Cardiovascular death,event_proportion_control,0.02742,events/N,events=166.0; N=6054.0
+ACCELERATE,B,Coronary revascularisation,ln_estimate_SE,0.063155,SE=(ln hi - ln lo)/(2*1.959964),HR=1.01; lo=0.89; hi=1.14; type=HR
+ACCELERATE,B,Coronary revascularisation,event_proportion_cetp,0.08066,events/N,events=487.0; N=6038.0
+ACCELERATE,B,Coronary revascularisation,event_proportion_control,0.08011,events/N,events=485.0; N=6054.0
+ACCELERATE,B,Hospitalisation for unstable angina,ln_estimate_SE,0.114211,SE=(ln hi - ln lo)/(2*1.959964),HR=1.06; lo=0.85; hi=1.33; type=HR
+ACCELERATE,B,Hospitalisation for unstable angina,event_proportion_cetp,0.02567,events/N,events=155.0; N=6038.0
+ACCELERATE,B,Hospitalisation for unstable angina,event_proportion_control,0.02412,events/N,events=146.0; N=6054.0
+ACCELERATE,B,"MACE, harmonised 3-point (CV death, MI, stroke)",ln_estimate_SE,0.065774,SE=(ln hi - ln lo)/(2*1.959964),HR=0.97; lo=0.85; hi=1.1; type=HR
+ACCELERATE,B,"MACE, harmonised 3-point (CV death, MI, stroke)",event_proportion_cetp,0.07237,events/N,events=437.0; N=6038.0
+ACCELERATE,B,"MACE, harmonised 3-point (CV death, MI, stroke)",event_proportion_control,0.07483,events/N,events=453.0; N=6054.0
+ACCELERATE,B,"MACE, trial-defined primary composite",ln_estimate_SE,0.050682,SE=(ln hi - ln lo)/(2*1.959964),HR=1.01; lo=0.91; hi=1.11; type=HR
+ACCELERATE,B,"MACE, trial-defined primary composite",event_proportion_cetp,0.12902,events/N,events=779.0; N=6038.0
+ACCELERATE,B,"MACE, trial-defined primary composite",event_proportion_control,0.12818,events/N,events=776.0; N=6054.0
+ACCELERATE,B,Myocardial infarction,ln_estimate_SE,0.086703,SE=(ln hi - ln lo)/(2*1.959964),HR=1.0; lo=0.84; hi=1.18; type=HR
+ACCELERATE,B,Myocardial infarction,event_proportion_cetp,0.04273,events/N,events=258.0; N=6038.0
+ACCELERATE,B,Myocardial infarction,event_proportion_control,0.04278,events/N,events=259.0; N=6054.0
+ACCELERATE,D,Change in systolic blood pressure,SBP_mean_difference,1.2,mean_cetp - mean_control,1.2; 0.0
+ACCELERATE,D,Change in systolic blood pressure,SBP_SE_difference,0.261,sqrt(sd1^2/n1+sd0^2/n0),14.4;14.3;6038.0;6054.0
+ACCELERATE,D,Discontinuation due to adverse events,event_proportion_cetp,0.07022,events/N,events=424.0; N=6038.0
+ACCELERATE,D,Discontinuation due to adverse events,event_proportion_control,0.0669,events/N,events=405.0; N=6054.0
+ACCELERATE,C,HDL-C|TP:3.0,pct_diff_points,131.6,"difference of percentage changes, CETP - control (rule 8)",133.2; 1.6
+ACCELERATE,C,LDL-C|TP:3.0,pct_diff_points,-37.1,"difference of percentage changes, CETP - control (rule 8)",-31.1; 6.0
+ACCELERATE,C,Lp(a)|TP:3.0,pct_diff_points,-22.3,"difference of percentage changes, CETP - control (rule 8)",-22.3; 0.0
+ACCELERATE,C,apoB|TP:3.0,pct_diff_points,-19.3,"difference of percentage changes, CETP - control (rule 8)",-15.5; 3.8
+BROADWAY,B,All-cause death,event_proportion_cetp,0.01127,events/N,events=19.0; N=1686.0
+BROADWAY,B,All-cause death,event_proportion_control,0.01422,events/N,events=12.0; N=844.0
+BROADWAY,B,Coronary heart disease death,event_proportion_cetp,0.00297,events/N,events=5.0; N=1686.0
+BROADWAY,B,Coronary heart disease death,event_proportion_control,0.00474,events/N,events=4.0; N=844.0
+BROADWAY,B,Coronary revascularisation,event_proportion_cetp,0.01839,events/N,events=31.0; N=1686.0
+BROADWAY,B,Coronary revascularisation,event_proportion_control,0.02844,events/N,events=24.0; N=844.0
+BROADWAY,B,Ischaemic stroke,event_proportion_cetp,0.0083,events/N,events=14.0; N=1686.0
+BROADWAY,B,Ischaemic stroke,event_proportion_control,0.00592,events/N,events=5.0; N=844.0
+BROADWAY,B,"MACE, harmonised 3-point (CV death, MI, stroke)",event_proportion_cetp,0.02611,events/N,events=44.0; N=1685.0
+BROADWAY,B,"MACE, harmonised 3-point (CV death, MI, stroke)",event_proportion_control,0.0261,events/N,events=22.0; N=843.0
+BROADWAY,B,"MACE, trial-defined primary composite",ln_estimate_SE,0.192847,SE=(ln hi - ln lo)/(2*1.959964),HR=0.79; lo=0.54; hi=1.15; type=HR
+BROADWAY,B,"MACE, trial-defined primary composite",event_proportion_cetp,0.04152,events/N,events=70.0; N=1686.0
+BROADWAY,B,"MACE, trial-defined primary composite",event_proportion_control,0.05213,events/N,events=44.0; N=844.0
+BROADWAY,B,Myocardial infarction,event_proportion_cetp,0.01186,events/N,events=20.0; N=1686.0
+BROADWAY,B,Myocardial infarction,event_proportion_control,0.01303,events/N,events=11.0; N=844.0
+BROADWAY,B,S1 adjudicated cardiovascular events (SAP 2.2 source),ln_estimate_SE,0.194736,SE=(ln hi - ln lo)/(2*1.959964),HR=0.81; lo=0.55; hi=1.18; type=HR
+BROADWAY,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_cetp,0.04152,events/N,events=70.0; N=1686.0
+BROADWAY,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_control,0.05095,events/N,events=43.0; N=844.0
+BROADWAY,D,Change in systolic blood pressure,SBP_mean_difference,0.3,mean_cetp - mean_control,0.0; -0.3
+BROADWAY,D,Change in systolic blood pressure,SBP_SE_difference,0.5271,sqrt(sd1^2/n1+sd0^2/n0),12.5;12.5;1686.0;844.0
+BROADWAY,D,Discontinuation due to adverse events,event_proportion_cetp,0.04033,events/N,events=68.0; N=1686.0
+BROADWAY,D,Discontinuation due to adverse events,event_proportion_control,0.05095,events/N,events=43.0; N=844.0
+BROADWAY,D,Hepatic adverse events,event_proportion_cetp,0.00593,events/N,events=10.0; N=1686.0
+BROADWAY,D,Hepatic adverse events,event_proportion_control,0.00948,events/N,events=8.0; N=844.0
+BROADWAY,D,Renal adverse events,event_proportion_cetp,0.06821,events/N,events=115.0; N=1686.0
+BROADWAY,D,Renal adverse events,event_proportion_control,0.08294,events/N,events=70.0; N=844.0
+BROADWAY,C,HDL-C|TP:12.0,pct_diff_points,122.0,"difference of percentage changes, CETP - control (rule 8)",125.4; 3.4
+BROADWAY,C,HDL-C|TP:2.8,pct_diff_points,136.3,"difference of percentage changes, CETP - control (rule 8)",136.9; 0.6
+BROADWAY,C,HDL-C|TP:5.9,pct_diff_points,139.9,"difference of percentage changes, CETP - control (rule 8)",141.8; 1.9
+BROADWAY,C,LDL-C|TP:1.0,pct_diff_points,-36.7,"difference of percentage changes, CETP - control (rule 8)",-34.8; 1.9
+BROADWAY,C,LDL-C|TP:12.0,pct_diff_points,-24.0,"difference of percentage changes, CETP - control (rule 8)",-25.3; -1.3
+BROADWAY,C,LDL-C|TP:2.8,pct_diff_points,-32.6,"difference of percentage changes, CETP - control (rule 8)",-29.9; 2.7
+BROADWAY,C,LDL-C|TP:5.9,pct_diff_points,-32.7,"difference of percentage changes, CETP - control (rule 8)",-28.5; 4.2
+BROADWAY,C,LDL-C|TP:8.9,pct_diff_points,-30.2,"difference of percentage changes, CETP - control (rule 8)",-26.6; 3.6
+BROADWAY,C,Lp(a)|TP:2.8,pct_diff_points,-31.4,"difference of percentage changes, CETP - control (rule 8)",-32.3; -0.9
+BROADWAY,C,apoB|TP:12.0,pct_diff_points,-13.8,"difference of percentage changes, CETP - control (rule 8)",-15.6; -1.8
+BROADWAY,C,apoB|TP:2.8,pct_diff_points,-18.9,"difference of percentage changes, CETP - control (rule 8)",-17.8; 1.1
+BROADWAY,C,apoB|TP:5.9,pct_diff_points,-18.3,"difference of percentage changes, CETP - control (rule 8)",-16.1; 2.2
+BROADWAY,C,non-HDL-C|TP:12.0,pct_diff_points,-23.0,"difference of percentage changes, CETP - control (rule 8)",-22.4; 0.6
+BROADWAY,C,non-HDL-C|TP:2.8,pct_diff_points,-29.4,"difference of percentage changes, CETP - control (rule 8)",-26.6; 2.8
+BROADWAY,C,non-HDL-C|TP:5.9,pct_diff_points,-28.3,"difference of percentage changes, CETP - control (rule 8)",-24.6; 3.7
+BROOKLYN,B,Cardiovascular death,event_proportion_cetp,0.00427,events/N,events=1.0; N=234.0
+BROOKLYN,B,Cardiovascular death,event_proportion_control,0.01695,events/N,events=2.0; N=118.0
+BROOKLYN,B,Coronary revascularisation,event_proportion_cetp,0.00855,events/N,events=2.0; N=234.0
+BROOKLYN,B,Coronary revascularisation,event_proportion_control,0.02542,events/N,events=3.0; N=118.0
+BROOKLYN,B,Myocardial infarction,event_proportion_cetp,0.00427,events/N,events=1.0; N=234.0
+BROOKLYN,B,Myocardial infarction,event_proportion_control,0.0,events/N,events=0.0; N=118.0
+BROOKLYN,B,S1 adjudicated cardiovascular events (SAP 2.2 source),ln_estimate_SE,0.626209,SE=(ln hi - ln lo)/(2*1.959964),HR=0.47; lo=0.14; hi=1.63; type=HR
+BROOKLYN,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_cetp,0.02119,events/N,events=5.0; N=236.0
+BROOKLYN,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_control,0.04237,events/N,events=5.0; N=118.0
+BROOKLYN,D,Change in systolic blood pressure,SBP_mean_difference,1.1,mean_cetp - mean_control,-0.6; -1.7
+BROOKLYN,D,Change in systolic blood pressure,SBP_SE_difference,1.311,sqrt(sd1^2/n1+sd0^2/n0),10.8;12.0;234.0;118.0
+BROOKLYN,D,Discontinuation due to adverse events,event_proportion_cetp,0.04274,events/N,events=10.0; N=234.0
+BROOKLYN,D,Discontinuation due to adverse events,event_proportion_control,0.0678,events/N,events=8.0; N=118.0
+BROOKLYN,C,HDL-C|TP:12.0,pct_diff_points,121.4,"difference of percentage changes, CETP - control (rule 8)",127.7; 6.3
+BROOKLYN,C,HDL-C|TP:2.8,pct_diff_points,138.6,"difference of percentage changes, CETP - control (rule 8)",139.9; 1.3
+BROOKLYN,C,HDL-C|TP:5.9,pct_diff_points,131.2,"difference of percentage changes, CETP - control (rule 8)",133.8; 2.6
+BROOKLYN,C,LDL-C|TP:12.0,pct_diff_points,-41.4,"difference of percentage changes, CETP - control (rule 8)",-31.1; 10.3
+BROOKLYN,C,LDL-C|TP:2.8,pct_diff_points,-36.4,"difference of percentage changes, CETP - control (rule 8)",-36.1; 0.3
+BROOKLYN,C,Lp(a)|TP:12.0,pct_diff_points,-54.3,"difference of percentage changes, CETP - control (rule 8)",-29.9; 24.4
+BROOKLYN,C,Lp(a)|TP:2.8,pct_diff_points,-45.9,"difference of percentage changes, CETP - control (rule 8)",-35.4; 10.5
+BROOKLYN,C,apoB|TP:12.0,pct_diff_points,-25.8,"difference of percentage changes, CETP - control (rule 8)",-17.6; 8.2
+BROOKLYN,C,apoB|TP:2.8,pct_diff_points,-24.4,"difference of percentage changes, CETP - control (rule 8)",-21.5; 2.9
+BROOKLYN,C,apoB|TP:5.9,pct_diff_points,-24.3,"difference of percentage changes, CETP - control (rule 8)",-18.3; 6.0
+BROOKLYN,C,non-HDL-C|TP:12.0,pct_diff_points,-37.4,"difference of percentage changes, CETP - control (rule 8)",-25.8; 11.6
+BROOKLYN,C,non-HDL-C|TP:2.8,pct_diff_points,-34.4,"difference of percentage changes, CETP - control (rule 8)",-31.6; 2.8
+BROOKLYN,C,non-HDL-C|TP:5.9,pct_diff_points,-33.0,"difference of percentage changes, CETP - control (rule 8)",-27.1; 5.9
+DEFINE,B,All-cause death,event_proportion_cetp,0.01361,events/N,events=11.0; N=808.0
+DEFINE,B,All-cause death,event_proportion_control,0.00995,events/N,events=8.0; N=804.0
+DEFINE,B,Cardiovascular death,event_proportion_cetp,0.00495,events/N,events=4.0; N=808.0
+DEFINE,B,Cardiovascular death,event_proportion_control,0.00124,events/N,events=1.0; N=804.0
+DEFINE,B,Coronary revascularisation,event_proportion_cetp,0.0099,events/N,events=8.0; N=808.0
+DEFINE,B,Coronary revascularisation,event_proportion_control,0.03483,events/N,events=28.0; N=804.0
+DEFINE,B,Hospitalisation for unstable angina,event_proportion_cetp,0.00124,events/N,events=1.0; N=808.0
+DEFINE,B,Hospitalisation for unstable angina,event_proportion_control,0.00746,events/N,events=6.0; N=804.0
+DEFINE,B,"MACE, trial-defined primary composite",ln_estimate_SE,0.334999,SE=(ln hi - ln lo)/(2*1.959964),HR=0.76; lo=0.39; hi=1.45; type=HR
+DEFINE,B,"MACE, trial-defined primary composite",event_proportion_cetp,0.0198,events/N,events=16.0; N=808.0
+DEFINE,B,"MACE, trial-defined primary composite",event_proportion_control,0.02612,events/N,events=21.0; N=804.0
+DEFINE,B,Myocardial infarction,event_proportion_cetp,0.00743,events/N,events=6.0; N=808.0
+DEFINE,B,Myocardial infarction,event_proportion_control,0.01119,events/N,events=9.0; N=804.0
+DEFINE,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_cetp,0.0198,events/N,events=16.0; N=808.0
+DEFINE,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_control,0.02612,events/N,events=21.0; N=804.0
+DEFINE,D,Change in systolic blood pressure,mean_difference_SE,0.76532,SE=(hi-lo)/(2*1.959964),estimate=0.2; lo=-1.3; hi=1.7; type=MEAN_DIFFERENCE
+DEFINE,D,Discontinuation due to adverse events,event_proportion_cetp,0.05446,events/N,events=44.0; N=808.0
+DEFINE,D,Discontinuation due to adverse events,event_proportion_control,0.05721,events/N,events=46.0; N=804.0
+DEFINE,D,Hepatic adverse events,event_proportion_cetp,0.00125,events/N,events=1.0; N=800.0
+DEFINE,D,Hepatic adverse events,event_proportion_control,0.01004,events/N,events=8.0; N=797.0
+DEFINE,C,HDL-C|TP:17.5,cetp_mmolL,2.6455,mmol/L = mg/dL / 38.67,102.3 mg/dL
+DEFINE,C,HDL-C|TP:17.5,control_mmolL,1.1611,mmol/L = mg/dL / 38.67,44.9 mg/dL
+DEFINE,C,HDL-C|TP:17.5,abs_diff_derived,57.4,CETP - control on achieved values,102.3; 44.9
+DEFINE,C,HDL-C|TP:17.5,pct_diff_derived,127.84,100*(CETP-control)/control on achieved values (rule 8),102.3; 44.9
+DEFINE,C,HDL-C|TP:5.5,cetp_mmolL,2.617,mmol/L = mg/dL / 38.67,101.2 mg/dL
+DEFINE,C,HDL-C|TP:5.5,control_mmolL,1.1766,mmol/L = mg/dL / 38.67,45.5 mg/dL
+DEFINE,C,HDL-C|TP:5.5,abs_diff_derived,55.7,CETP - control on achieved values,101.2; 45.5
+DEFINE,C,HDL-C|TP:5.5,pct_diff_derived,122.42,100*(CETP-control)/control on achieved values (rule 8),101.2; 45.5
+DEFINE,C,LDL-C|TP:17.5,cetp_mmolL,1.2645,mmol/L = mg/dL / 38.67,48.9 mg/dL
+DEFINE,C,LDL-C|TP:17.5,control_mmolL,1.9834,mmol/L = mg/dL / 38.67,76.7 mg/dL
+DEFINE,C,LDL-C|TP:17.5,abs_diff_derived,-27.8,CETP - control on achieved values,48.9; 76.7
+DEFINE,C,LDL-C|TP:17.5,pct_diff_derived,-36.25,100*(CETP-control)/control on achieved values (rule 8),48.9; 76.7
+DEFINE,C,LDL-C|TP:5.5,cetp_mmolL,1.1559,mmol/L = mg/dL / 38.67,44.7 mg/dL
+DEFINE,C,LDL-C|TP:5.5,control_mmolL,1.986,mmol/L = mg/dL / 38.67,76.8 mg/dL
+DEFINE,C,LDL-C|TP:5.5,abs_diff_derived,-32.1,CETP - control on achieved values,44.7; 76.8
+DEFINE,C,LDL-C|TP:5.5,pct_diff_derived,-41.8,100*(CETP-control)/control on achieved values (rule 8),44.7; 76.8
+DEFINE,C,Lp(a)|TP:17.5,abs_diff_derived,-14.9,CETP - control on achieved values,16.4; 31.3
+DEFINE,C,Lp(a)|TP:17.5,pct_diff_derived,-47.6,100*(CETP-control)/control on achieved values (rule 8),16.4; 31.3
+DEFINE,C,Lp(a)|TP:5.5,abs_diff_derived,-14.8,CETP - control on achieved values,14.8; 29.6
+DEFINE,C,Lp(a)|TP:5.5,pct_diff_derived,-50.0,100*(CETP-control)/control on achieved values (rule 8),14.8; 29.6
+DEFINE,C,apoB|TP:17.5,abs_diff_derived,-15.9,CETP - control on achieved values,69.6; 85.5
+DEFINE,C,apoB|TP:17.5,pct_diff_derived,-18.6,100*(CETP-control)/control on achieved values (rule 8),69.6; 85.5
+DEFINE,C,apoB|TP:5.5,abs_diff_derived,-19.1,CETP - control on achieved values,70.1; 89.2
+DEFINE,C,apoB|TP:5.5,pct_diff_derived,-21.41,100*(CETP-control)/control on achieved values (rule 8),70.1; 89.2
+DEFINE,C,non-HDL-C|TP:17.5,cetp_mmolL,1.8878,mmol/L = mg/dL / 38.67,73.0 mg/dL
+DEFINE,C,non-HDL-C|TP:17.5,control_mmolL,2.7101,mmol/L = mg/dL / 38.67,104.8 mg/dL
+DEFINE,C,non-HDL-C|TP:17.5,abs_diff_derived,-31.8,CETP - control on achieved values,73.0; 104.8
+DEFINE,C,non-HDL-C|TP:17.5,pct_diff_derived,-30.34,100*(CETP-control)/control on achieved values (rule 8),73.0; 104.8
+DEFINE,C,non-HDL-C|TP:5.5,cetp_mmolL,1.8024,mmol/L = mg/dL / 38.67,69.7 mg/dL
+DEFINE,C,non-HDL-C|TP:5.5,control_mmolL,2.7101,mmol/L = mg/dL / 38.67,104.8 mg/dL
+DEFINE,C,non-HDL-C|TP:5.5,abs_diff_derived,-35.1,CETP - control on achieved values,69.7; 104.8
+DEFINE,C,non-HDL-C|TP:5.5,pct_diff_derived,-33.49,100*(CETP-control)/control on achieved values (rule 8),69.7; 104.8
+dal-GenE,B,All-cause death,ln_estimate_SE,0.105503,SE=(ln hi - ln lo)/(2*1.959964),HR=1.0; lo=0.82; hi=1.24; type=HR
+dal-GenE,B,All-cause death,event_proportion_cetp,0.05861,events/N,events=180.0; N=3071.0
+dal-GenE,B,All-cause death,event_proportion_control,0.05819,events/N,events=179.0; N=3076.0
+dal-GenE,B,Cardiovascular death,ln_estimate_SE,0.14396,SE=(ln hi - ln lo)/(2*1.959964),HR=1.21; lo=0.91; hi=1.6; type=HR
+dal-GenE,B,Cardiovascular death,event_proportion_cetp,0.03387,events/N,events=104.0; N=3071.0
+dal-GenE,B,Cardiovascular death,event_proportion_control,0.02796,events/N,events=86.0; N=3076.0
+dal-GenE,B,Coronary revascularisation,ln_estimate_SE,0.078357,SE=(ln hi - ln lo)/(2*1.959964),HR=1.04; lo=0.89; hi=1.21; type=HR
+dal-GenE,B,Coronary revascularisation,event_proportion_cetp,0.10355,events/N,events=318.0; N=3071.0
+dal-GenE,B,Coronary revascularisation,event_proportion_control,0.0998,events/N,events=307.0; N=3076.0
+dal-GenE,B,Ischaemic stroke,ln_estimate_SE,0.186602,SE=(ln hi - ln lo)/(2*1.959964),HR=0.92; lo=0.64; hi=1.33; type=HR
+dal-GenE,B,Ischaemic stroke,event_proportion_cetp,0.01791,events/N,events=55.0; N=3071.0
+dal-GenE,B,Ischaemic stroke,event_proportion_control,0.01918,events/N,events=59.0; N=3076.0
+dal-GenE,B,"MACE, trial-defined primary composite",ln_estimate_SE,0.08093,SE=(ln hi - ln lo)/(2*1.959964),HR=0.88; lo=0.75; hi=1.03; type=HR
+dal-GenE,B,"MACE, trial-defined primary composite",event_proportion_cetp,0.09508,events/N,events=292.0; N=3071.0
+dal-GenE,B,"MACE, trial-defined primary composite",event_proportion_control,0.10631,events/N,events=327.0; N=3076.0
+dal-GenE,B,Myocardial infarction,ln_estimate_SE,0.099482,SE=(ln hi - ln lo)/(2*1.959964),HR=0.79; lo=0.65; hi=0.96; type=HR
+dal-GenE,B,Myocardial infarction,event_proportion_cetp,0.05861,events/N,events=180.0; N=3071.0
+dal-GenE,B,Myocardial infarction,event_proportion_control,0.07347,events/N,events=226.0; N=3076.0
+dal-GenE,D,Change in systolic blood pressure,SBP_mean_difference,0.1,mean_cetp - mean_control,1.5; 1.4
+dal-GenE,D,New-onset diabetes,event_proportion_cetp,0.05987,events/N,events=118.0; N=1971.0
+dal-GenE,D,New-onset diabetes,event_proportion_control,0.07376,events/N,events=147.0; N=1993.0
+dal-GenE,D,Serious infection,event_proportion_cetp,0.06643,events/N,events=204.0; N=3071.0
+dal-GenE,D,Serious infection,event_proportion_control,0.0686,events/N,events=211.0; N=3076.0
+dal-GenE,C,HDL-C|TP:6.0,cetp_mmolL,0.2845,mmol/L = mg/dL / 38.67,11.0 mg/dL
+dal-GenE,C,HDL-C|TP:6.0,control_mmolL,0.0362,mmol/L = mg/dL / 38.67,1.4 mg/dL
+dal-GenE,C,HDL-C|TP:6.0,abs_diff_derived,9.6,"difference of absolute changes, CETP - control",11.0; 1.4
+dal-GenE,C,LDL-C|TP:6.0,cetp_mmolL,0.1758,mmol/L = mg/dL / 38.67,6.8 mg/dL
+dal-GenE,C,LDL-C|TP:6.0,control_mmolL,0.1758,mmol/L = mg/dL / 38.67,6.8 mg/dL
+dal-GenE,C,LDL-C|TP:6.0,abs_diff_derived,0.0,"difference of absolute changes, CETP - control",6.8; 6.8
+dal-OUTCOMES,B,All-cause death,ln_estimate_SE,0.095003,SE=(ln hi - ln lo)/(2*1.959964),HR=0.99; lo=0.82; hi=1.19; type=HR
+dal-OUTCOMES,B,All-cause death,event_proportion_cetp,0.02847,events/N,events=226.0; N=7938.0
+dal-OUTCOMES,B,All-cause death,event_proportion_control,0.02887,events/N,events=229.0; N=7933.0
+dal-OUTCOMES,B,Coronary heart disease death,ln_estimate_SE,0.128913,SE=(ln hi - ln lo)/(2*1.959964),HR=0.94; lo=0.73; hi=1.21; type=HR
+dal-OUTCOMES,B,Coronary heart disease death,event_proportion_cetp,0.01487,events/N,events=118.0; N=7938.0
+dal-OUTCOMES,B,Coronary heart disease death,event_proportion_control,0.01576,events/N,events=125.0; N=7933.0
+dal-OUTCOMES,B,Coronary revascularisation,ln_estimate_SE,0.053501,SE=(ln hi - ln lo)/(2*1.959964),HR=1.0; lo=0.9; hi=1.11; type=HR
+dal-OUTCOMES,B,Coronary revascularisation,event_proportion_cetp,0.08491,events/N,events=674.0; N=7938.0
+dal-OUTCOMES,B,Coronary revascularisation,event_proportion_control,0.08471,events/N,events=672.0; N=7933.0
+dal-OUTCOMES,B,Hospitalisation for unstable angina,ln_estimate_SE,0.149113,SE=(ln hi - ln lo)/(2*1.959964),HR=0.91; lo=0.68; hi=1.22; type=HR
+dal-OUTCOMES,B,Hospitalisation for unstable angina,event_proportion_cetp,0.01058,events/N,events=84.0; N=7938.0
+dal-OUTCOMES,B,Hospitalisation for unstable angina,event_proportion_control,0.0116,events/N,events=92.0; N=7933.0
+dal-OUTCOMES,B,Ischaemic stroke,ln_estimate_SE,0.156638,SE=(ln hi - ln lo)/(2*1.959964),HR=1.25; lo=0.92; hi=1.7; type=HR
+dal-OUTCOMES,B,Ischaemic stroke,event_proportion_cetp,0.01146,events/N,events=91.0; N=7938.0
+dal-OUTCOMES,B,Ischaemic stroke,event_proportion_control,0.0092,events/N,events=73.0; N=7933.0
+dal-OUTCOMES,B,"MACE, trial-defined primary composite",ln_estimate_SE,0.056376,SE=(ln hi - ln lo)/(2*1.959964),HR=1.04; lo=0.93; hi=1.16; type=HR
+dal-OUTCOMES,B,"MACE, trial-defined primary composite",event_proportion_cetp,0.08264,events/N,events=656.0; N=7938.0
+dal-OUTCOMES,B,"MACE, trial-defined primary composite",event_proportion_control,0.07979,events/N,events=633.0; N=7933.0
+dal-OUTCOMES,B,Myocardial infarction,ln_estimate_SE,0.069781,SE=(ln hi - ln lo)/(2*1.959964),HR=1.02; lo=0.89; hi=1.17; type=HR
+dal-OUTCOMES,B,Myocardial infarction,event_proportion_cetp,0.05215,events/N,events=414.0; N=7938.0
+dal-OUTCOMES,B,Myocardial infarction,event_proportion_control,0.0513,events/N,events=407.0; N=7933.0
+dal-OUTCOMES,D,Cancer,event_proportion_cetp,0.03413,events/N,events=270.0; N=7912.0
+dal-OUTCOMES,D,Cancer,event_proportion_control,0.03617,events/N,events=286.0; N=7907.0
+dal-OUTCOMES,D,Discontinuation due to adverse events,event_proportion_cetp,0.0704,events/N,events=557.0; N=7912.0
+dal-OUTCOMES,D,Discontinuation due to adverse events,event_proportion_control,0.0559,events/N,events=442.0; N=7907.0
+dal-OUTCOMES,D,Serious infection,event_proportion_cetp,0.03501,events/N,events=277.0; N=7912.0
+dal-OUTCOMES,D,Serious infection,event_proportion_control,0.03642,events/N,events=288.0; N=7907.0
+dal-OUTCOMES,C,apoB|TP:3.0,abs_diff_derived,0.0,CETP - control on achieved values,80.0; 80.0
+dal-OUTCOMES,C,apoB|TP:3.0,pct_diff_derived,0.0,100*(CETP-control)/control on achieved values (rule 8),80.0; 80.0
+ILLUMINATE,B,All-cause death,ln_estimate_SE,0.166552,SE=(ln hi - ln lo)/(2*1.959964),HR=1.58; lo=1.14; hi=2.19; type=HR
+ILLUMINATE,B,All-cause death,event_proportion_cetp,0.01235,events/N,events=93.0; N=7533.0
+ILLUMINATE,B,All-cause death,event_proportion_control,0.00783,events/N,events=59.0; N=7534.0
+ILLUMINATE,B,Cardiovascular death,event_proportion_cetp,0.0065,events/N,events=49.0; N=7533.0
+ILLUMINATE,B,Cardiovascular death,event_proportion_control,0.00465,events/N,events=35.0; N=7534.0
+ILLUMINATE,B,Coronary heart disease death,ln_estimate_SE,0.233088,SE=(ln hi - ln lo)/(2*1.959964),HR=1.21; lo=0.77; hi=1.92; type=HR
+ILLUMINATE,B,Coronary heart disease death,event_proportion_cetp,0.00531,events/N,events=40.0; N=7533.0
+ILLUMINATE,B,Coronary heart disease death,event_proportion_control,0.00438,events/N,events=33.0; N=7534.0
+ILLUMINATE,B,Coronary revascularisation,ln_estimate_SE,0.0664,SE=(ln hi - ln lo)/(2*1.959964),HR=1.27; lo=1.11; hi=1.44; type=HR
+ILLUMINATE,B,Coronary revascularisation,event_proportion_cetp,0.06704,events/N,events=505.0; N=7533.0
+ILLUMINATE,B,Coronary revascularisation,event_proportion_control,0.05349,events/N,events=403.0; N=7534.0
+ILLUMINATE,B,Hospitalisation for unstable angina,ln_estimate_SE,0.091892,SE=(ln hi - ln lo)/(2*1.959964),HR=1.35; lo=1.13; hi=1.62; type=HR
+ILLUMINATE,B,Hospitalisation for unstable angina,event_proportion_cetp,0.03584,events/N,events=270.0; N=7533.0
+ILLUMINATE,B,Hospitalisation for unstable angina,event_proportion_control,0.02668,events/N,events=201.0; N=7534.0
+ILLUMINATE,B,Ischaemic stroke,ln_estimate_SE,0.254731,SE=(ln hi - ln lo)/(2*1.959964),HR=1.03; lo=0.63; hi=1.71; type=HR
+ILLUMINATE,B,Ischaemic stroke,event_proportion_cetp,0.00412,events/N,events=31.0; N=7533.0
+ILLUMINATE,B,Ischaemic stroke,event_proportion_control,0.00398,events/N,events=30.0; N=7534.0
+ILLUMINATE,B,"MACE, trial-defined primary composite",ln_estimate_SE,0.071038,SE=(ln hi - ln lo)/(2*1.959964),HR=1.25; lo=1.09; hi=1.44; type=HR
+ILLUMINATE,B,"MACE, trial-defined primary composite",event_proportion_cetp,0.0616,events/N,events=464.0; N=7533.0
+ILLUMINATE,B,"MACE, trial-defined primary composite",event_proportion_control,0.04951,events/N,events=373.0; N=7534.0
+ILLUMINATE,B,Myocardial infarction,ln_estimate_SE,0.123236,SE=(ln hi - ln lo)/(2*1.959964),HR=1.21; lo=0.95; hi=1.54; type=HR
+ILLUMINATE,B,Myocardial infarction,event_proportion_cetp,0.01885,events/N,events=142.0; N=7533.0
+ILLUMINATE,B,Myocardial infarction,event_proportion_control,0.01566,events/N,events=118.0; N=7534.0
+ILLUMINATE,D,Cancer,event_proportion_cetp,0.01699,events/N,events=128.0; N=7533.0
+ILLUMINATE,D,Cancer,event_proportion_control,0.01805,events/N,events=136.0; N=7534.0
+ILLUMINATE,D,Change in systolic blood pressure,SBP_mean_difference,4.5,mean_cetp - mean_control,5.4; 0.9
+ILLUMINATE,D,Change in systolic blood pressure,SBP_SE_difference,0.2017,sqrt(sd1^2/n1+sd0^2/n0),13.2;11.5;7533.0;7534.0
+ILLUMINATE,D,Hepatic adverse events,event_proportion_cetp,0.00531,events/N,events=40.0; N=7533.0
+ILLUMINATE,D,Hepatic adverse events,event_proportion_control,0.00557,events/N,events=42.0; N=7534.0
+ILLUMINATE,D,Non-cardiovascular death,event_proportion_cetp,0.00531,events/N,events=40.0; N=7533.0
+ILLUMINATE,D,Non-cardiovascular death,event_proportion_control,0.00265,events/N,events=20.0; N=7534.0
+ILLUMINATE,D,Renal adverse events,event_proportion_cetp,0.0077,events/N,events=58.0; N=7533.0
+ILLUMINATE,D,Renal adverse events,event_proportion_control,0.00717,events/N,events=54.0; N=7534.0
+ILLUMINATE,D,Serious infection,event_proportion_cetp,0.02416,events/N,events=182.0; N=7533.0
+ILLUMINATE,D,Serious infection,event_proportion_control,0.02349,events/N,events=177.0; N=7534.0
+ILLUMINATE,C,HDL-C|TP:12.0,cetp_mmolL,0.8844,mmol/L = mg/dL / 38.67,34.2 mg/dL
+ILLUMINATE,C,HDL-C|TP:12.0,control_mmolL,0.0129,mmol/L = mg/dL / 38.67,0.5 mg/dL
+ILLUMINATE,C,HDL-C|TP:12.0,abs_diff_derived,33.7,"difference of absolute changes, CETP - control",34.2; 0.5
+ILLUMINATE,C,HDL-C|TP:3.0,cetp_mmolL,0.7499,mmol/L = mg/dL / 38.67,29.0 mg/dL
+ILLUMINATE,C,HDL-C|TP:3.0,control_mmolL,0.0129,mmol/L = mg/dL / 38.67,0.5 mg/dL
+ILLUMINATE,C,HDL-C|TP:3.0,abs_diff_derived,28.5,"difference of absolute changes, CETP - control",29.0; 0.5
+ILLUMINATE,C,LDL-C|TP:12.0,cetp_mmolL,-0.556,mmol/L = mg/dL / 38.67,-21.5 mg/dL
+ILLUMINATE,C,LDL-C|TP:12.0,control_mmolL,0.0233,mmol/L = mg/dL / 38.67,0.9 mg/dL
+ILLUMINATE,C,LDL-C|TP:12.0,abs_diff_derived,-22.4,"difference of absolute changes, CETP - control",-21.5; 0.9
+ILLUMINATE,C,LDL-C|TP:3.0,cetp_mmolL,-0.5301,mmol/L = mg/dL / 38.67,-20.5 mg/dL
+ILLUMINATE,C,LDL-C|TP:3.0,control_mmolL,0.0155,mmol/L = mg/dL / 38.67,0.6 mg/dL
+ILLUMINATE,C,LDL-C|TP:3.0,abs_diff_derived,-21.1,"difference of absolute changes, CETP - control",-20.5; 0.6
+ILLUMINATE,C,apoB|TP:3.0,abs_diff_derived,-10.7,"difference of absolute changes, CETP - control",-10.1; 0.6
+REALIZE,B,All-cause death,event_proportion_cetp,0.0,events/N,events=0.0; N=203.0
+REALIZE,B,All-cause death,event_proportion_control,0.0,events/N,events=0.0; N=102.0
+REALIZE,B,Myocardial infarction,event_proportion_control,0.0,events/N,events=0.0; N=102.0
+REALIZE,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_cetp,0.0197,events/N,events=4.0; N=203.0
+REALIZE,B,S1 adjudicated cardiovascular events (SAP 2.2 source),event_proportion_control,0.0,events/N,events=0.0; N=102.0
+REALIZE,D,Change in systolic blood pressure,mean_difference_SE,1.4286,SE=(hi-lo)/(2*1.959964),estimate=-0.6; lo=-3.4; hi=2.2; type=MEAN_DIFFERENCE
+REALIZE,D,Change in systolic blood pressure,SBP_mean_difference,-0.6,mean_cetp - mean_control,1.9; 2.5
+REALIZE,D,Discontinuation due to adverse events,event_proportion_cetp,0.05911,events/N,events=12.0; N=203.0
+REALIZE,D,Discontinuation due to adverse events,event_proportion_control,0.04902,events/N,events=5.0; N=102.0
+REALIZE,D,Hepatic adverse events,event_proportion_cetp,0.01485,events/N,events=3.0; N=202.0
+REALIZE,D,Hepatic adverse events,event_proportion_control,0.0099,events/N,events=1.0; N=101.0
+REALIZE,C,HDL-C|TP:12.0,pct_diff_points,102.1,"difference of percentage changes, CETP - control (rule 8)",105.8; 3.7
+REALIZE,C,HDL-C|TP:14.7,pct_diff_points,52.9,"difference of percentage changes, CETP - control (rule 8)",58.1; 5.2
+REALIZE,C,LDL-C|TP:12.0,pct_diff_points,-39.7,"difference of percentage changes, CETP - control (rule 8)",-36.0; 3.7
+REALIZE,C,LDL-C|TP:14.7,pct_diff_points,-21.9,"difference of percentage changes, CETP - control (rule 8)",-20.0; 1.9
+REALIZE,C,Lp(a)|TP:12.0,pct_diff_points,-31.8,"difference of percentage changes, CETP - control (rule 8)",-31.8; 0.0
+REALIZE,C,apoB|TP:12.0,pct_diff_points,-24.8,"difference of percentage changes, CETP - control (rule 8)",-19.6; 5.2
+REALIZE,C,apoB|TP:14.7,pct_diff_points,-17.1,"difference of percentage changes, CETP - control (rule 8)",-12.9; 4.2
+REALIZE,C,non-HDL-C|TP:12.0,pct_diff_points,-36.4,"difference of percentage changes, CETP - control (rule 8)",-32.0; 4.4
+REALIZE,C,non-HDL-C|TP:14.7,pct_diff_points,-22.8,"difference of percentage changes, CETP - control (rule 8)",-18.3; 4.5
+REVEAL,B,Coronary heart disease death,ln_estimate_SE,0.07179,SE=(ln hi - ln lo)/(2*1.959964),HR=0.92; lo=0.8; hi=1.06; type=RATE_RATIO
+REVEAL,B,Coronary heart disease death,event_proportion_cetp,0.02548,events/N,events=388.0; N=15225.0
+REVEAL,B,Coronary heart disease death,event_proportion_control,0.02759,events/N,events=420.0; N=15224.0
+REVEAL,B,Coronary revascularisation,ln_estimate_SE,0.039764,SE=(ln hi - ln lo)/(2*1.959964),HR=0.9; lo=0.83; hi=0.97; type=RATE_RATIO
+REVEAL,B,Coronary revascularisation,event_proportion_cetp,0.071,events/N,events=1081.0; N=15225.0
+REVEAL,B,Coronary revascularisation,event_proportion_control,0.07889,events/N,events=1201.0; N=15224.0
+REVEAL,B,Ischaemic stroke,ln_estimate_SE,0.066705,SE=(ln hi - ln lo)/(2*1.959964),HR=1.0; lo=0.87; hi=1.13; type=RATE_RATIO
+REVEAL,B,Ischaemic stroke,event_proportion_cetp,0.03021,events/N,events=460.0; N=15225.0
+REVEAL,B,Ischaemic stroke,event_proportion_control,0.03035,events/N,events=462.0; N=15224.0
+REVEAL,B,"MACE, harmonised 3-point (CV death, MI, stroke)",ln_estimate_SE,0.035527,SE=(ln hi - ln lo)/(2*1.959964),HR=0.93; lo=0.87; hi=1.0; type=RATE_RATIO
+REVEAL,B,"MACE, harmonised 3-point (CV death, MI, stroke)",event_proportion_cetp,0.09833,events/N,events=1497.0; N=15225.0
+REVEAL,B,"MACE, harmonised 3-point (CV death, MI, stroke)",event_proportion_control,0.10536,events/N,events=1604.0; N=15224.0
+REVEAL,B,"MACE, trial-defined primary composite",ln_estimate_SE,0.033689,SE=(ln hi - ln lo)/(2*1.959964),HR=0.91; lo=0.85; hi=0.97; type=RATE_RATIO
+REVEAL,B,"MACE, trial-defined primary composite",event_proportion_cetp,0.10772,events/N,events=1640.0; N=15225.0
+REVEAL,B,"MACE, trial-defined primary composite",event_proportion_control,0.11843,events/N,events=1803.0; N=15224.0
+REVEAL,B,Myocardial infarction,ln_estimate_SE,0.05297,SE=(ln hi - ln lo)/(2*1.959964),HR=0.87; lo=0.78; hi=0.96; type=RATE_RATIO
+REVEAL,B,Myocardial infarction,event_proportion_cetp,0.04394,events/N,events=669.0; N=15225.0
+REVEAL,B,Myocardial infarction,event_proportion_control,0.05051,events/N,events=769.0; N=15224.0
+REVEAL,D,Change in systolic blood pressure,SBP_mean_difference,0.7,mean_cetp - mean_control,132.4; 131.7
+REVEAL,D,Hepatic adverse events,ln_estimate_SE,0.091995,SE=(ln hi - ln lo)/(2*1.959964),estimate=0.91; lo=0.76; hi=1.09; type=RATE_RATIO
+REVEAL,D,Hepatic adverse events,event_proportion_cetp,0.01425,events/N,events=217.0; N=15225.0
+REVEAL,D,Hepatic adverse events,event_proportion_control,0.01563,events/N,events=238.0; N=15224.0
+REVEAL,D,New-onset diabetes,ln_estimate_SE,0.060134,SE=(ln hi - ln lo)/(2*1.959964),estimate=0.89; lo=0.79; hi=1.0; type=RATE_RATIO
+REVEAL,D,Renal adverse events,ln_estimate_SE,0.068436,SE=(ln hi - ln lo)/(2*1.959964),estimate=1.04; lo=0.91; hi=1.19; type=RATE_RATIO
+REVEAL,D,Renal adverse events,event_proportion_cetp,0.02726,events/N,events=415.0; N=15225.0
+REVEAL,D,Renal adverse events,event_proportion_control,0.02614,events/N,events=398.0; N=15224.0
+REVEAL,D,Serious infection,ln_estimate_SE,0.037769,SE=(ln hi - ln lo)/(2*1.959964),estimate=1.01; lo=0.94; hi=1.09; type=RATE_RATIO
+REVEAL,D,Serious infection,event_proportion_cetp,0.1024,events/N,events=1559.0; N=15225.0
+REVEAL,D,Serious infection,event_proportion_control,0.10096,events/N,events=1537.0; N=15224.0
+REVEAL,C,HDL-C|TP:23.5,cetp_mmolL,2.1981,mmol/L = mg/dL / 38.67,85.0 mg/dL
+REVEAL,C,HDL-C|TP:23.5,control_mmolL,1.0861,mmol/L = mg/dL / 38.67,42.0 mg/dL
+REVEAL,C,HDL-C|TP:23.5,abs_diff_mmolL,1.112,mmol/L = mg/dL / 38.67,43.0 mg/dL
+REVEAL,C,HDL-C|TP:23.5,abs_diff_derived,43.0,CETP - control on achieved values,85.0; 42.0
+REVEAL,C,HDL-C|TP:23.5,pct_diff_derived,102.38,100*(CETP-control)/control on achieved values (rule 8),85.0; 42.0
+REVEAL,C,LDL-C|TP:23.5,cetp_mmolL,0.9827,mmol/L = mg/dL / 38.67,38.0 mg/dL
+REVEAL,C,LDL-C|TP:23.5,control_mmolL,1.655,mmol/L = mg/dL / 38.67,64.0 mg/dL
+REVEAL,C,LDL-C|TP:23.5,abs_diff_mmolL,-0.6724,mmol/L = mg/dL / 38.67,-26.0 mg/dL
+REVEAL,C,LDL-C|TP:23.5,abs_diff_derived,-26.0,CETP - control on achieved values,38.0; 64.0
+REVEAL,C,LDL-C|TP:23.5,pct_diff_derived,-40.62,100*(CETP-control)/control on achieved values (rule 8),38.0; 64.0
+REVEAL,C,Lp(a)|TP:23.5,abs_diff_derived,-15.0,CETP - control on achieved values,43.0; 58.0
+REVEAL,C,Lp(a)|TP:23.5,pct_diff_derived,-25.86,100*(CETP-control)/control on achieved values (rule 8),43.0; 58.0
+REVEAL,C,apoB|TP:23.5,abs_diff_derived,-12.0,CETP - control on achieved values,54.0; 66.0
+REVEAL,C,apoB|TP:23.5,pct_diff_derived,-18.18,100*(CETP-control)/control on achieved values (rule 8),54.0; 66.0
+REVEAL,C,non-HDL-C|TP:23.5,cetp_mmolL,2.0429,mmol/L = mg/dL / 38.67,79.0 mg/dL
+REVEAL,C,non-HDL-C|TP:23.5,control_mmolL,2.4825,mmol/L = mg/dL / 38.67,96.0 mg/dL
+REVEAL,C,non-HDL-C|TP:23.5,abs_diff_mmolL,-0.4396,mmol/L = mg/dL / 38.67,-17.0 mg/dL
+REVEAL,C,non-HDL-C|TP:23.5,abs_diff_derived,-17.0,CETP - control on achieved values,79.0; 96.0
+REVEAL,C,non-HDL-C|TP:23.5,pct_diff_derived,-17.71,100*(CETP-control)/control on achieved values (rule 8),79.0; 96.0

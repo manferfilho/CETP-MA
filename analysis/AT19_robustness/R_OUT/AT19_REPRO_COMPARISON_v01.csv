@@ -1,0 +1,563 @@
+"block","item","target","got","tol","rel","ok"
+"rows","leave-one-out rows",10,10,0,FALSE,TRUE
+"rows","sensitivity rows",11,11,0,FALSE,TRUE
+"rows","per-trial rows",15,15,0,FALSE,TRUE
+"rows","two-stage rows",6,6,0,FALSE,TRUE
+"rows","one-stage rows",6,6,0,FALSE,TRUE
+"rows","Bayesian rows",4,4,0,FALSE,TRUE
+"leave-one-out","MACE without ILLUMINATE k",4,4,0,FALSE,TRUE
+"leave-one-out","MACE without ILLUMINATE est",0.960032198407607,0.960032198368669,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE lo",0.850612049525859,0.850612049563946,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE hi",1.08352782269319,1.08352782255678,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE pi_lo",0.720778788784646,0.720778790629566,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE pi_hi",1.27870275363322,1.2787027502565,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE tau2",0.00299211458561079,0.00299211450713265,1e-07,FALSE,TRUE
+"leave-one-out","MACE without ILLUMINATE fe",0.951495599164027,0.951495599164027,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE fe_lo",0.907793937733139,0.907793937733139,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE fe_hi",0.997301080781894,0.997301080781894,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE Q",6.55852110840839,6.55852110840839,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ILLUMINATE I2",54.2579805658652,54.2579805658652,1e-05,FALSE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES k",4,4,0,FALSE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES est",1.00033193216739,1.00033193210487,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES lo",0.782493168315738,0.782493168372316,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES hi",1.27881496610073,1.27881496584842,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES pi_lo",0.505490472379434,0.505490475678778,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES pi_hi",1.97959017863074,1.97959016546249,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES tau2",0.0192097344283922,0.0192097339490264,1e-07,FALSE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES fe",0.966929550528089,0.966929550528089,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES fe_lo",0.920989179543199,0.920989179543199,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES fe_hi",1.01516149858371,1.01516149858371,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES Q",18.4037034064468,18.4037034064467,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-OUTCOMES I2",83.6989331237043,83.6989331237043,1e-05,FALSE,TRUE
+"leave-one-out","MACE without dal-GenE k",4,4,0,FALSE,TRUE
+"leave-one-out","MACE without dal-GenE est",1.03566399213873,1.03566399225193,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE lo",0.842319887742122,0.842319887797469,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE hi",1.2733878425783,1.27338784277299,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE pi_lo",0.58360464294132,0.58360464116333,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE pi_hi",1.83788788794915,1.83788789395014,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE tau2",0.0135548054182455,0.0135548056120201,1e-07,FALSE,TRUE
+"leave-one-out","MACE without dal-GenE fe",0.987370852822368,0.987370852822368,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE fe_lo",0.942590115496896,0.942590115496896,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE fe_hi",1.03427904130868,1.03427904130868,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE Q",17.9382023765611,17.9382023765611,1e-06,TRUE,TRUE
+"leave-one-out","MACE without dal-GenE I2",83.2759161870091,83.2759161870091,1e-05,FALSE,TRUE
+"leave-one-out","MACE without ACCELERATE k",4,4,0,FALSE,TRUE
+"leave-one-out","MACE without ACCELERATE est",1.00789810162594,1.00789810168542,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE lo",0.785944051050854,0.785944051015215,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE hi",1.29253295053624,1.29253295074742,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE pi_lo",0.503601308978698,0.503601305648194,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE pi_hi",2.01718813106607,2.01718814464459,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE tau2",0.0198953378440303,0.01989533833905,1e-07,FALSE,TRUE
+"leave-one-out","MACE without ACCELERATE fe",0.970660193243617,0.970660193243617,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE fe_lo",0.92346959469782,0.92346959469782,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE fe_hi",1.02026229792226,1.02026229792226,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE Q",19.3112260383846,19.3112260383846,1e-06,TRUE,TRUE
+"leave-one-out","MACE without ACCELERATE I2",84.4649946407496,84.4649946407496,1e-05,FALSE,TRUE
+"leave-one-out","MACE without REVEAL k",4,4,0,FALSE,TRUE
+"leave-one-out","MACE without REVEAL est",1.03888929694891,1.03888929698209,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL lo",0.832804186289429,0.832804186472325,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL hi",1.29597207733043,1.29597207712861,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL pi_lo",0.577931668386326,0.577931671965638,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL pi_hi",1.86750619554823,1.86750618410149,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL tau2",0.0137505605707542,0.013750560188587,1e-07,FALSE,TRUE
+"leave-one-out","MACE without REVEAL fe",1.03955178204846,1.03955178204846,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL fe_lo",0.978671697305819,0.978671697305819,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL fe_hi",1.10421902516962,1.10421902516962,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL Q",11.2973942035809,11.2973942035809,1e-06,TRUE,TRUE
+"leave-one-out","MACE without REVEAL I2",73.4452038590537,73.4452038590537,1e-05,FALSE,TRUE
+"leave-one-out","DEATH without ILLUMINATE k",4,4,0,FALSE,TRUE
+"leave-one-out","DEATH without ILLUMINATE est",0.95650177566535,0.95650177566535,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE lo",0.868177765215266,0.868177765215266,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE hi",1.05381142377462,1.05381142377462,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE pi_lo",0.839069058229049,0.839069058229049,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE pi_hi",1.09036990206975,1.09036990206975,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE tau2",0,0,1e-07,FALSE,TRUE
+"leave-one-out","DEATH without ILLUMINATE fe",0.95650177566535,0.95650177566535,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE fe_lo",0.895468925336489,0.895468925336489,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE fe_hi",1.02169446751843,1.02169446751843,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE Q",2.45688607508429,2.45688607508429,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ILLUMINATE I2",0,0,1e-05,FALSE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES k",4,4,0,FALSE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES est",1.03206542431345,1.03206542396871,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES lo",0.69360802954031,0.693608029642071,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES hi",1.53567864658261,1.5356786453314,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES pi_lo",0.367528947133353,0.367528949365248,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES pi_hi",2.898163664036,2.8981636445002,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES tau2",0.0419925072033432,0.0419925065264257,1e-07,FALSE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES fe",0.973537202003351,0.973537202003351,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES fe_lo",0.908706073403677,0.908706073403677,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES fe_hi",1.04299367135789,1.04299367135789,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES Q",11.1544165746991,11.1544165746991,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-OUTCOMES I2",73.1048237269109,73.1048237269109,1e-05,FALSE,TRUE
+"leave-one-out","DEATH without dal-GenE k",4,4,0,FALSE,TRUE
+"leave-one-out","DEATH without dal-GenE est",1.02872474088004,1.02872474095392,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE lo",0.692573391453245,0.692573391426721,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE hi",1.52803241585431,1.52803241613231,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE pi_lo",0.369131965845991,0.369131965369961,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE pi_hi",2.86692752298847,2.86692752709743,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE tau2",0.0412854955913716,0.0412854957335111,1e-07,FALSE,TRUE
+"leave-one-out","DEATH without dal-GenE fe",0.972890373734099,0.972890373734099,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE fe_lo",0.908897914132563,0.908897914132563,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE fe_hi",1.04138832820165,1.04138832820165,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE Q",11.1205855910893,11.1205855910893,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without dal-GenE I2",73.0230033712988,73.0230033712988,1e-05,FALSE,TRUE
+"leave-one-out","DEATH without ACCELERATE k",4,4,0,FALSE,TRUE
+"leave-one-out","DEATH without ACCELERATE est",1.0587089474412,1.05870894911935,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE lo",0.773252850820509,0.773252850080404,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE hi",1.44954478241196,1.44954478839469,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE pi_lo",0.512980720520125,0.512980712033734,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE pi_hi",2.18500343298588,2.1850034760599,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE tau2",0.0186112056782362,0.0186112069395435,1e-07,FALSE,TRUE
+"leave-one-out","DEATH without ACCELERATE fe",0.997814881170858,0.997814881170858,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE fe_lo",0.930967129416652,0.930967129416652,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE fe_hi",1.06946261111268,1.06946261111268,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE Q",8.07184150857004,8.07184150857003,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without ACCELERATE I2",62.8337598450758,62.8337598450757,1e-05,FALSE,TRUE
+"leave-one-out","DEATH without REVEAL k",4,4,0,FALSE,TRUE
+"leave-one-out","DEATH without REVEAL est",1.04143190472381,1.04143190457222,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL lo",0.695529841964335,0.6955298419793,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL hi",1.55935855910014,1.55935855861264,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL pi_lo",0.36350593376784,0.363505934867496,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL pi_hi",2.98366632130232,2.98366631140772,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL tau2",0.0437539472410345,0.0437539468938096,1e-07,FALSE,TRUE
+"leave-one-out","DEATH without REVEAL fe",0.984228441066556,0.984228441066556,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL fe_lo",0.887309781634154,0.887309781634154,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL fe_hi",1.09173328667722,1.09173328667722,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL Q",11.1354808004869,11.1354808004869,1e-06,TRUE,TRUE
+"leave-one-out","DEATH without REVEAL I2",73.0590887474851,73.0590887474851,1e-05,FALSE,TRUE
+"sensitivity","Stroke HR as frozen k",4,4,0,FALSE,TRUE
+"sensitivity","Stroke HR as frozen est",1.02337960335693,1.02337960335693,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen lo",0.880395930319597,0.880395930319597,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen hi",1.18958502248733,1.18958502248733,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen pi_lo",0.834972273920537,0.834972273920537,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen pi_hi",1.25430010705561,1.25430010705561,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen tau2",0,0,1e-07,FALSE,TRUE
+"sensitivity","Stroke HR as frozen fe",1.02337960335693,1.02337960335693,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen fe_lo",0.915509105497648,0.915509105497648,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen fe_hi",1.14396001774085,1.14396001774085,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen Q",2.07719318152337,2.07719318152336,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR as frozen I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only k",3,3,0,FALSE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only est",1.04712779821395,1.04712779862789,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only lo",0.80176784506287,0.801767844729828,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only hi",1.36757370920308,1.36757371085239,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only pi_lo",0.366141402166654,0.366141398228193,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only pi_hi",2.99468079628241,2.99468083086284,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only tau2",0.00298865484880531,0.00298865497058795,1e-07,FALSE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only fe",1.03458232577797,1.03458232577797,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only fe_lo",0.920403681360795,0.920403681360795,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only fe_hi",1.16292514957095,1.16292514957095,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only Q",1.7182075160342,1.7182075160342,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR ischemic or presumed ischemic only I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials k",5,5,0,FALSE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials est",1.01468154238108,1.01468154238108,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials lo",0.908929105027724,0.908929105027724,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials hi",1.13273810548451,1.13273810548451,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials pi_lo",0.894417369803594,0.894417369803594,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials pi_hi",1.15111654492457,1.15111654492457,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials tau2",0,0,1e-07,FALSE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials fe",1.01468154238108,1.01468154238108,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials fe_lo",0.914746054107979,0.914746054107979,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials fe_hi",1.1255349261417,1.1255349261417,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials Q",2.24615891600056,2.24615891600056,1e-06,TRUE,TRUE
+"sensitivity","Stroke HR stroke as reported in the 5 trials I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Stroke RR_counts as frozen k",4,4,0,FALSE,TRUE
+"sensitivity","Stroke RR_counts as frozen est",1.02021234935884,1.02021234935884,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen lo",0.882706599893526,0.882706599893526,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen hi",1.1791383885765,1.1791383885765,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen pi_lo",0.838851227606051,0.838851227606052,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen pi_hi",1.24078406698487,1.24078406698487,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen tau2",0,0,1e-07,FALSE,TRUE
+"sensitivity","Stroke RR_counts as frozen fe",1.02021234935884,1.02021234935884,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen fe_lo",0.914794065061798,0.914794065061798,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen fe_hi",1.137778738993,1.137778738993,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen Q",2.00486033897869,2.00486033897869,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts as frozen I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only k",3,3,0,FALSE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only est",1.04397971170451,1.04397971118767,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only lo",0.797658508121963,0.797658508501217,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only hi",1.36636621731363,1.36636621531109,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only pi_lo",0.350677329206379,0.35067733375472,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only pi_hi",3.10796720425922,3.10796716087109,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only tau2",0.00345955684882776,0.00345955669507061,1e-07,FALSE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only fe",1.02916918608746,1.02916918608746,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only fe_lo",0.917989304942845,0.917989304942845,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only fe_hi",1.15381432865154,1.15381432865154,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only Q",1.75479738580384,1.75479738580384,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts ischemic or presumed ischemic only I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials k",5,5,0,FALSE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials est",1.01234255903942,1.01234255903942,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials lo",0.910850311973195,0.910850311973196,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials hi",1.12514366342188,1.12514366342188,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials pi_lo",0.896887314260883,0.896887314260883,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials pi_hi",1.1426602211305,1.1426602211305,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials tau2",0,0,1e-07,FALSE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials fe",1.01234255903942,1.01234255903942,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials fe_lo",0.914483648734582,0.914483648734582,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials fe_hi",1.12067335294688,1.12067335294688,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials Q",2.15249448012157,2.15249448012156,1e-06,TRUE,TRUE
+"sensitivity","Stroke RR_counts stroke as reported in the 5 trials I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Cancer RR_counts as frozen k",3,3,0,FALSE,TRUE
+"sensitivity","Cancer RR_counts as frozen est",0.995353581035453,0.995353581035453,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen lo",0.89574123400401,0.89574123400401,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen hi",1.10604347960124,1.10604347960124,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen pi_lo",0.729021395959017,0.729021395959018,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen pi_hi",1.35898446434046,1.35898446434046,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen tau2",0,0,1e-07,FALSE,TRUE
+"sensitivity","Cancer RR_counts as frozen fe",0.995353581035453,0.995353581035453,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen fe_lo",0.925647348899615,0.925647348899615,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen fe_hi",1.07030906798129,1.07030906798129,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen Q",0.875362850667097,0.875362850667093,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts as frozen I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE k",4,4,0,FALSE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE est",0.95023560622087,0.950235605689066,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE lo",0.804350657765966,0.804350656968785,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE hi",1.12257968413655,1.12257968399261,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE pi_lo",0.668823878191343,0.668823874949126,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE pi_hi",1.3500530360425,1.35005304107595,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE tau2",0.0039191340708008,0.00391913421928742,1e-07,FALSE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE fe",0.975351074265906,0.975351074265906,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE fe_lo",0.909721473924052,0.909721473924052,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE fe_hi",1.04571535941459,1.04571535941459,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE Q",4.65307720518357,4.65307720518357,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm SAE I2",35.5265372201868,35.5265372201868,1e-05,FALSE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE k",4,4,0,FALSE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE est",0.990493693042419,0.990493693042419,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE lo",0.929546918200505,0.929546918200505,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE hi",1.05543651078534,1.05543651078534,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE pi_lo",0.908998448654469,0.908998448654469,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE pi_hi",1.07929530287872,1.07929530287872,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE tau2",0,0,1e-07,FALSE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE fe",0.990493693042419,0.990493693042419,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE fe_lo",0.925787901703729,0.925787901703729,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE fe_hi",1.05972194511435,1.05972194511435,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE Q",1.00547163577853,1.00547163577852,1e-06,TRUE,TRUE
+"sensitivity","Cancer RR_counts with dal-GenE neoplasm AE I2",0,0,1e-05,FALSE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen k",3,3,0,FALSE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen est",1.28986496391825,1.28986496389351,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen lo",0.753192124469169,0.753192124454067,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen hi",2.20893391087486,2.20893391083442,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen pi_lo",0.0595244078142431,0.0595244068888728,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen pi_hi",27.9507463616584,27.9507467951104,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen tau2",0.0429690948160429,0.0429690954076299,1e-07,FALSE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen fe",1.31112084130181,1.31112084130181,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen fe_lo",1.22184188327536,1.22184188327536,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen fe_hi",1.40692333764806,1.40692333764806,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen Q",23.9742762828589,23.9742762828589,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts as frozen I2",91.65772523682,91.65772523682,1e-05,FALSE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL k",4,4,0,FALSE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL est",1.20648942921543,1.20648942920816,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL lo",0.850408116253598,0.850408116240379,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL hi",1.71166845069774,1.71166845070371,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL pi_lo",0.431679026309203,0.431679028786265,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL pi_hi",3.37198857042906,3.37198855103925,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL tau2",0.0449821263021859,0.0449821256637164,1e-07,FALSE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL fe",1.19104724629086,1.19104724629086,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL fe_lo",1.12503307384322,1.12503307384322,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL fe_hi",1.26093496793919,1.26093496793919,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL Q",44.552925784137,44.552925784137,1e-06,TRUE,TRUE
+"sensitivity","Discontinuation for adverse events RR_counts with REVEAL I2",93.2664354872331,93.2664354872331,1e-05,FALSE,TRUE
+"per-trial Cox","ILLUMINATE whole n",15067,15067,0,FALSE,TRUE
+"per-trial Cox","ILLUMINATE whole events",849,849,0,FALSE,TRUE
+"per-trial Cox","ILLUMINATE whole hr",1.23848362929174,1.23848362929135,1e-05,TRUE,TRUE
+"per-trial Cox","ILLUMINATE whole lo",1.08177201345985,1.08177201345951,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE whole hi",1.41789737665512,1.41789737665467,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE whole se",0.0690254019862372,0.069025401986236,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE 0-12 n",15067,15067,0,FALSE,TRUE
+"per-trial Cox","ILLUMINATE 0-12 events",581,581,0,FALSE,TRUE
+"per-trial Cox","ILLUMINATE 0-12 hr",1.27024929035732,1.27024929035813,1e-05,TRUE,TRUE
+"per-trial Cox","ILLUMINATE 0-12 lo",1.07841756284731,1.07841756284799,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE 0-12 hi",1.49620454566143,1.4962045456624,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE 0-12 se",0.0835313439699677,0.0835313439699736,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE >12 n",14434,14434,0,FALSE,TRUE
+"per-trial Cox","ILLUMINATE >12 events",268,268,0,FALSE,TRUE
+"per-trial Cox","ILLUMINATE >12 hr",1.17246581124561,1.17246581124558,1e-05,TRUE,TRUE
+"per-trial Cox","ILLUMINATE >12 lo",0.922005208775236,0.92200520877521,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE >12 hi",1.49096346252306,1.49096346252302,1e-04,TRUE,TRUE
+"per-trial Cox","ILLUMINATE >12 se",0.122611165290298,0.122611165290298,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE whole n",6147,6147,0,FALSE,TRUE
+"per-trial Cox","dal-GenE whole events",628,628,0,FALSE,TRUE
+"per-trial Cox","dal-GenE whole hr",0.894818291391012,0.894818291615346,1e-05,TRUE,TRUE
+"per-trial Cox","dal-GenE whole lo",0.764790834431295,0.764790834623825,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE whole hi",1.04695262882346,1.04695262908484,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE whole se",0.0801128465243836,0.0801128465238536,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE 0-12 n",6147,6147,0,FALSE,TRUE
+"per-trial Cox","dal-GenE 0-12 events",255,255,0,FALSE,TRUE
+"per-trial Cox","dal-GenE 0-12 hr",0.903065209748492,0.903065209928307,1e-05,TRUE,TRUE
+"per-trial Cox","dal-GenE 0-12 lo",0.706271295788589,0.706271295930101,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE 0-12 hi",1.1546933563929,1.15469335662138,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE 0-12 se",0.125408085033357,0.12540808503272,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE >12 n",5790,5790,0,FALSE,TRUE
+"per-trial Cox","dal-GenE >12 events",373,373,0,FALSE,TRUE
+"per-trial Cox","dal-GenE >12 hr",0.889178772398455,0.889178772653506,1e-05,TRUE,TRUE
+"per-trial Cox","dal-GenE >12 lo",0.725027027919682,0.725027028128795,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE >12 hi",1.09049574545186,1.09049574576294,1e-04,TRUE,TRUE
+"per-trial Cox","dal-GenE >12 se",0.10412914557084,0.104129145570033,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE whole n",12092,12092,0,FALSE,TRUE
+"per-trial Cox","ACCELERATE whole events",1585,1585,0,FALSE,TRUE
+"per-trial Cox","ACCELERATE whole hr",0.978830192867718,0.97883019286758,1e-05,TRUE,TRUE
+"per-trial Cox","ACCELERATE whole lo",0.887040148004698,0.887040148004573,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE whole hi",1.08011858158237,1.08011858158222,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE whole se",0.050239664971408,0.0502396649714081,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE 0-12 n",12092,12092,0,FALSE,TRUE
+"per-trial Cox","ACCELERATE 0-12 events",779,779,0,FALSE,TRUE
+"per-trial Cox","ACCELERATE 0-12 hr",1.04703259061332,1.04703259061272,1e-05,TRUE,TRUE
+"per-trial Cox","ACCELERATE 0-12 lo",0.909810053100246,0.909810053099723,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE 0-12 hi",1.20495178314506,1.20495178314436,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE 0-12 se",0.0716745278195288,0.0716745278195279,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE >12 n",11232,11232,0,FALSE,TRUE
+"per-trial Cox","ACCELERATE >12 events",806,806,0,FALSE,TRUE
+"per-trial Cox","ACCELERATE >12 hr",0.917091148875344,0.917091148947402,1e-05,TRUE,TRUE
+"per-trial Cox","ACCELERATE >12 lo",0.79870790271552,0.798707902778469,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE >12 hi",1.05302097611154,1.05302097619402,1e-04,TRUE,TRUE
+"per-trial Cox","ACCELERATE >12 se",0.070517400855958,0.0705174008558344,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL whole n",30449,30449,0,FALSE,TRUE
+"per-trial Cox","REVEAL whole events",3459,3459,0,FALSE,TRUE
+"per-trial Cox","REVEAL whole hr",0.906953174785762,0.906953174880348,1e-05,TRUE,TRUE
+"per-trial Cox","REVEAL whole lo",0.848413104355312,0.848413104443932,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL whole hi",0.969532480146,0.969532480246955,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL whole se",0.0340430509425647,0.0340430509424818,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL 0-12 n",30449,30449,0,FALSE,TRUE
+"per-trial Cox","REVEAL 0-12 events",938,938,0,FALSE,TRUE
+"per-trial Cox","REVEAL 0-12 hr",0.978819665750683,0.978819665750513,1e-05,TRUE,TRUE
+"per-trial Cox","REVEAL 0-12 lo",0.86121997626812,0.861219976267971,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL 0-12 hi",1.1124776067224,1.1124776067222,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL 0-12 se",0.0653060275583073,0.0653060275583072,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL >12 n",29305,29305,0,FALSE,TRUE
+"per-trial Cox","REVEAL >12 events",2521,2521,0,FALSE,TRUE
+"per-trial Cox","REVEAL >12 hr",0.881536116837063,0.881536117372009,1e-05,TRUE,TRUE
+"per-trial Cox","REVEAL >12 lo",0.815216407460743,0.815216407956603,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL >12 hi",0.953251085449466,0.953251086026578,1e-04,TRUE,TRUE
+"per-trial Cox","REVEAL >12 se",0.0399050008146196,0.039905000813895,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES whole n",15871,15871,0,FALSE,TRUE
+"per-trial Cox","dal-OUTCOMES whole events",1272,1272,0,FALSE,TRUE
+"per-trial Cox","dal-OUTCOMES whole hr",1.02557348563995,1.02557348563954,1e-05,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES whole lo",0.918816832911285,0.918816832910916,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES whole hi",1.14473411541127,1.14473411541081,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES whole se",0.056082888756087,0.0560828887560867,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES 0-12 n",15871,15871,0,FALSE,TRUE
+"per-trial Cox","dal-OUTCOMES 0-12 events",672,672,0,FALSE,TRUE
+"per-trial Cox","dal-OUTCOMES 0-12 hr",0.999140685217166,0.999140685217189,1e-05,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES 0-12 lo",0.858924535962319,0.858924535962338,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES 0-12 hi",1.16224658518781,1.16224658518783,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES 0-12 se",0.0771516869073764,0.0771516869073764,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES >12 n",14762,14762,0,FALSE,TRUE
+"per-trial Cox","dal-OUTCOMES >12 events",600,600,0,FALSE,TRUE
+"per-trial Cox","dal-OUTCOMES >12 hr",1.05602402708861,1.05602402708389,1e-05,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES >12 lo",0.899792041573574,0.899792041569563,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES >12 hi",1.23938276208599,1.23938276208044,1e-04,TRUE,TRUE
+"per-trial Cox","dal-OUTCOMES >12 se",0.0816864730620579,0.0816864730620524,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole k",4,4,0,FALSE,TRUE
+"two-stage","accepted trials (4) whole est",0.9929479134859,0.99294791358669,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole lo",0.785512374566438,0.785512374719929,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole hi",1.2551623511217,1.25516235113125,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole pi_lo",0.518511687087891,0.518511686430075,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole pi_hi",1.90149148697757,1.90149148977594,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole tau2",0.0173798265335562,0.0173798266340747,1e-06,FALSE,TRUE
+"two-stage","accepted trials (4) whole fe",0.960681522147294,0.960681522223299,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole fe_lo",0.915086450815031,0.915086450887514,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole fe_hi",1.00854841220001,1.00854841227971,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole Q",17.3236972377046,17.3236972217873,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) whole I2",82.6826804992264,82.6826804833149,0.001,FALSE,TRUE
+"two-stage","accepted trials (4) 0-12 k",4,4,0,FALSE,TRUE
+"two-stage","accepted trials (4) 0-12 est",1.0507886259163,1.05078862602996,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 lo",0.842316723526789,0.842316723831389,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 hi",1.31085695619571,1.31085695600525,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 pi_lo",0.6092291700836,0.609229173321475,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 pi_hi",1.8123832386482,1.81238322940798,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 tau2",0.0112217688732208,0.0112217685776804,1e-06,FALSE,TRUE
+"two-stage","accepted trials (4) 0-12 fe",1.05114838002063,1.05114838004128,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 fe_lo",0.972551386217151,0.972551386236298,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 fe_hi",1.13609721036714,1.13609721038941,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 Q",7.79807341942947,7.79807341564012,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) 0-12 I2",61.5289592872352,61.5289592685408,0.001,FALSE,TRUE
+"two-stage","accepted trials (4) >12 k",4,4,0,FALSE,TRUE
+"two-stage","accepted trials (4) >12 est",0.914880406668744,0.914880405890076,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 lo",0.788507158458445,0.788507159879426,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 hi",1.06150736810397,1.06150736438408,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 pi_lo",0.712426901191723,0.712426908095262,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 pi_hi",1.17486602078929,1.17486600740475,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 tau2",0.00119735531418256,0.001197355107233,1e-06,FALSE,TRUE
+"two-stage","accepted trials (4) >12 fe",0.906622608579031,0.90662260896696,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 fe_lo",0.851812036866695,0.851812037231842,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 fe_hi",0.964960013256166,0.964960013668297,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 Q",4.95395172474408,4.9539517027102,1e-04,TRUE,TRUE
+"two-stage","accepted trials (4) >12 I2",39.442284327973,39.4422840586281,0.001,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole k",5,5,0,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole est",0.998449498961325,0.998449499022696,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole lo",0.85269512743775,0.852695127567217,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole hi",1.16911821106765,1.16911821103386,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole pi_lo",0.674206571376434,0.674206571595404,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole pi_hi",1.47862902009526,1.4786290197968,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole tau2",0.011993617886931,0.011993617870213,1e-06,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole fe",0.971013436757409,0.971013436821561,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole fe_lo",0.928780492135188,0.928780492196616,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole fe_hi",1.01516677228638,1.01516677235338,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole Q",18.4597654404119,18.4597654217312,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed whole I2",78.331252296179,78.3312522742509,0.001,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 k",5,5,0,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 est",1.04055777545067,1.04055777548593,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 lo",0.896693722852596,0.896693722957086,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 hi",1.20750313786778,1.20750313780889,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 pi_lo",0.762262656892302,0.762262657669754,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 pi_hi",1.42045589438318,1.42045589303067,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 tau2",0.00669126983218884,0.00669126977477924,1e-06,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 fe",1.04006238029256,1.04006238030874,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 fe_lo",0.970600329110406,0.970600329125531,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 fe_hi",1.1144955574982,1.1144955575155,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 Q",8.14026259527057,8.140262591746,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed 0-12 I2",50.8615360599795,50.8615360387036,0.001,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 k",5,5,0,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 est",0.951593734077952,0.951593734085864,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 lo",0.829083552919102,0.829083553287037,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 hi",1.09220672819785,1.09220672773131,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 pi_lo",0.719803761813725,0.719803763439527,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 pi_hi",1.25802431548108,1.25802431266054,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 tau2",0.00523061013730493,0.00523061002882144,1e-06,FALSE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 fe",0.925024302867238,0.925024303209953,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 fe_lo",0.872804767275631,0.872804767599555,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 fe_hi",0.9803681109189,0.980368111281494,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 Q",7.98172120634903,7.98172116716201,1e-04,TRUE,TRUE
+"two-stage","5 trials with dal-OUTCOMES labels transposed >12 I2",49.885495915114,49.885495669072,0.001,FALSE,TRUE
+"one-stage Cox","accepted trials (4) whole n",63755,63755,0,FALSE,TRUE
+"one-stage Cox","accepted trials (4) whole events",6521,6521,0,FALSE,TRUE
+"one-stage Cox","accepted trials (4) whole hr",0.960891898612225,0.960891898612118,1e-05,TRUE,TRUE
+"one-stage Cox","accepted trials (4) whole lo_model",0.915342920656747,0.915342920656644,1e-04,TRUE,TRUE
+"one-stage Cox","accepted trials (4) whole hi_model",1.00870746906104,1.00870746906093,1e-04,TRUE,TRUE
+"one-stage Cox","accepted trials (4) 0-12 n",63755,63755,0,FALSE,TRUE
+"one-stage Cox","accepted trials (4) 0-12 events",2553,2553,0,FALSE,TRUE
+"one-stage Cox","accepted trials (4) 0-12 hr",1.05147607099189,1.05147607099118,1e-05,TRUE,TRUE
+"one-stage Cox","accepted trials (4) 0-12 lo_model",0.972964349672197,0.972964349671544,1e-04,TRUE,TRUE
+"one-stage Cox","accepted trials (4) 0-12 hi_model",1.13632316357843,1.13632316357767,1e-04,TRUE,TRUE
+"one-stage Cox","accepted trials (4) >12 n",60761,60761,0,FALSE,TRUE
+"one-stage Cox","accepted trials (4) >12 events",3968,3968,0,FALSE,TRUE
+"one-stage Cox","accepted trials (4) >12 hr",0.906688227506951,0.90668822760273,1e-05,TRUE,TRUE
+"one-stage Cox","accepted trials (4) >12 lo_model",0.851906534455789,0.851906534545913,1e-04,TRUE,TRUE
+"one-stage Cox","accepted trials (4) >12 hi_model",0.964992647256609,0.964992647358399,1e-04,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed whole n",79626,79626,0,FALSE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed whole events",7793,7793,0,FALSE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed whole hr",0.971169855536061,0.971169855536459,1e-05,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed whole lo_model",0.928976753732291,0.928976753732672,1e-04,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed whole hi_model",1.01527932158971,1.01527932159013,1e-04,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed 0-12 n",79626,79626,0,FALSE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed 0-12 events",3225,3225,0,FALSE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed 0-12 hr",1.04034657191676,1.04034657191639,1e-05,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed 0-12 lo_model",0.970945793859703,0.970945793859366,1e-04,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed 0-12 hi_model",1.11470794409285,1.11470794409246,1e-04,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed >12 n",75523,75523,0,FALSE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed >12 events",4568,4568,0,FALSE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed >12 hr",0.925063957652556,0.925063957669854,1e-05,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed >12 lo_model",0.872886443939351,0.87288644395569,1e-04,TRUE,TRUE
+"one-stage Cox","5 trials with dal-OUTCOMES labels transposed >12 hi_model",0.980360425676709,0.980360425695022,1e-04,TRUE,TRUE
+"dal-OUTCOMES transposed","hr_rec",1.02557348563995,1.02557348563954,1e-05,TRUE,TRUE
+"dal-OUTCOMES transposed","events_cetp_rec",645,645,0,FALSE,TRUE
+"dal-OUTCOMES transposed","events_control_rec",627,627,0,FALSE,TRUE
+"dal-OUTCOMES transposed","events_cetp_pub",656,656,0,FALSE,TRUE
+"dal-OUTCOMES transposed","events_control_pub",633,633,0,FALSE,TRUE
+"dal-OUTCOMES transposed","hr_pub",1.04,1.04,0,FALSE,TRUE
+"dal-OUTCOMES transposed","hr_ok",1,1,0,FALSE,TRUE
+"dal-OUTCOMES transposed","events_ok",1,1,0,FALSE,TRUE
+"Bayesian","vague turner_all_cause_mortality hr_median",1.00204933246744,1.00204922108596,0.002,TRUE,TRUE
+"Bayesian","vague turner_all_cause_mortality cri_lo",0.85777074381023,0.857770237454876,0.002,TRUE,TRUE
+"Bayesian","vague turner_all_cause_mortality cri_hi",1.21583374748888,1.21583542602572,0.002,TRUE,TRUE
+"Bayesian","vague turner_all_cause_mortality pred_median",0.999794438337466,0.999794271671299,0.002,TRUE,TRUE
+"Bayesian","vague turner_all_cause_mortality pred_lo",0.696813968333934,0.696812296154251,0.002,TRUE,TRUE
+"Bayesian","vague turner_all_cause_mortality pred_hi",1.50350426032071,1.50350914486677,0.002,TRUE,TRUE
+"Bayesian","vague turner_all_cause_mortality P_lt_1_00",0.488670422463229,0.488671034151805,0.002,FALSE,TRUE
+"Bayesian","vague turner_all_cause_mortality P_lt_0_90",0.0717259484597361,0.0717262320031148,0.002,FALSE,TRUE
+"Bayesian","vague turner_all_cause_mortality P_lt_0_85",0.0206390009845528,0.0206393024855716,0.002,FALSE,TRUE
+"Bayesian","vague turner_all_cause_mortality tau_median",0.130374658993958,0.130387158837299,0.002,FALSE,TRUE
+"Bayesian","vague turner_all_cause_mortality tau_lo",0.0391603462199906,0.0391728473681943,0.002,FALSE,TRUE
+"Bayesian","vague turner_all_cause_mortality tau_hi",0.338036926953059,0.338049425923631,0.002,FALSE,TRUE
+"Bayesian","vague turner_class_frozen hr_median",1.00083450918565,1.00083440382955,0.002,TRUE,TRUE
+"Bayesian","vague turner_class_frozen cri_lo",0.851270346839834,0.851269885411141,0.002,TRUE,TRUE
+"Bayesian","vague turner_class_frozen cri_hi",1.23330291769609,1.23330445149923,0.002,TRUE,TRUE
+"Bayesian","vague turner_class_frozen pred_median",0.997860364542103,0.997860205120445,0.002,TRUE,TRUE
+"Bayesian","vague turner_class_frozen pred_lo",0.677787865001321,0.677786373704129,0.002,TRUE,TRUE
+"Bayesian","vague turner_class_frozen pred_hi",1.55555629546752,1.55556088045425,0.002,TRUE,TRUE
+"Bayesian","vague turner_class_frozen P_lt_1_00",0.495382275993142,0.495382856172806,0.002,FALSE,TRUE
+"Bayesian","vague turner_class_frozen P_lt_0_90",0.0751173618854677,0.0751175757297781,0.002,FALSE,TRUE
+"Bayesian","vague turner_class_frozen P_lt_0_85",0.0243225111626442,0.0243227594694619,0.002,FALSE,TRUE
+"Bayesian","vague turner_class_frozen tau_median",0.131605482227715,0.131617981507624,0.002,FALSE,TRUE
+"Bayesian","vague turner_class_frozen tau_lo",0.0292133190924763,0.0292258190151236,0.002,FALSE,TRUE
+"Bayesian","vague turner_class_frozen tau_hi",0.387305119276159,0.387317618602366,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality hr_median",0.999970969758439,0.999970869005427,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality cri_lo",0.882315389006633,0.882315180509401,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality cri_hi",1.15455056906833,1.15455098797082,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality pred_median",0.997629205567378,0.99762904711964,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality pred_lo",0.713639683658587,0.713638038248502,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality pred_hi",1.43634407255438,1.43634762014127,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality P_lt_1_00",0.500187642349953,0.500188293667242,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality P_lt_0_90",0.0459188888342718,0.0459190791257659,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality P_lt_0_85",0.00766256126182728,0.00766269182060694,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality tau_median",0.124380626114503,0.124393125667618,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality tau_lo",0.0380213017177226,0.0380338009684349,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_all_cause_mortality tau_hi",0.314502769119559,0.31451526882375,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_class_frozen hr_median",0.998636769640994,0.998636677019502,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_class_frozen cri_lo",0.881017074319628,0.881016882824941,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_class_frozen cri_hi",1.15782539132766,1.15782571723502,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_class_frozen pred_median",0.995605425896656,0.995605277920728,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_class_frozen pred_lo",0.700674750292907,0.700673221862125,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_class_frozen pred_hi",1.46517382553081,1.46517710560088,0.002,TRUE,TRUE
+"Bayesian","sceptical turner_class_frozen P_lt_1_00",0.508902875279285,0.508903484849062,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_class_frozen P_lt_0_90",0.0468751870396696,0.0468753503231546,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_class_frozen P_lt_0_85",0.00857067569078345,0.00857079618313759,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_class_frozen tau_median",0.123374513646661,0.123387013139763,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_class_frozen tau_lo",0.0280088364632346,0.0280213361133646,0.002,FALSE,TRUE
+"Bayesian","sceptical turner_class_frozen tau_hi",0.350673310735978,0.35068581033009,0.002,FALSE,TRUE
+"frozen AT14","Stroke HR est",1.02337960335693,1.02337960335693,1e-08,TRUE,TRUE
+"frozen AT14","Stroke HR lo",0.880395930319574,0.880395930319597,1e-08,TRUE,TRUE
+"frozen AT14","Stroke HR hi",1.18958502248736,1.18958502248733,1e-08,TRUE,TRUE
+"frozen AT14","Stroke RR_counts est",1.02021234935884,1.02021234935884,1e-08,TRUE,TRUE
+"frozen AT14","Stroke RR_counts lo",0.882706599893503,0.882706599893526,1e-08,TRUE,TRUE
+"frozen AT14","Stroke RR_counts hi",1.17913838857653,1.1791383885765,1e-08,TRUE,TRUE
+"frozen AT14","Cancer RR_counts est",0.995353581035453,0.995353581035453,1e-08,TRUE,TRUE
+"frozen AT14","Cancer RR_counts lo",0.89574123400518,0.89574123400401,1e-08,TRUE,TRUE
+"frozen AT14","Cancer RR_counts hi",1.10604347959979,1.10604347960124,1e-08,TRUE,TRUE
+"frozen AT14","Discontinuation for adverse events RR_counts est",1.28986496389351,1.28986496389351,1e-08,TRUE,TRUE
+"frozen AT14","Discontinuation for adverse events RR_counts lo",0.753192124459088,0.753192124454067,1e-08,TRUE,TRUE
+"frozen AT14","Discontinuation for adverse events RR_counts hi",2.2089339108197,2.20893391083442,1e-08,TRUE,TRUE
+"frozen AT16","stacked whole hr",0.960891898612118,0.960891898612118,1e-08,TRUE,TRUE
+"frozen AT16","stacked whole lo_robust",0.915333050981253,0.915333050981253,1e-08,TRUE,TRUE
+"frozen AT16","stacked whole hi_robust",1.00871834555585,1.00871834555585,1e-08,TRUE,TRUE
+"frozen AT16","stacked whole lo_model",0.915342920656644,0.915342920656644,1e-08,TRUE,TRUE
+"frozen AT16","stacked whole hi_model",1.00870746906093,1.00870746906093,1e-08,TRUE,TRUE
+"frozen AT16","stacked whole schoenfeld_p",8.75313676691511e-05,8.75313676691511e-05,1e-06,TRUE,TRUE
+"frozen AT16","stacked 0-12 hr",1.05147607099118,1.05147607099118,1e-08,TRUE,TRUE
+"frozen AT16","stacked 0-12 lo",0.972964349671544,0.972964349671544,1e-08,TRUE,TRUE
+"frozen AT16","stacked 0-12 hi",1.13632316357767,1.13632316357767,1e-08,TRUE,TRUE
+"frozen AT16","stacked >12 hr",0.90668822760273,0.90668822760273,1e-08,TRUE,TRUE
+"frozen AT16","stacked >12 lo",0.851906534545913,0.851906534545913,1e-08,TRUE,TRUE
+"frozen AT16","stacked >12 hi",0.964992647358399,0.964992647358399,1e-08,TRUE,TRUE
+"frozen AT16","n at risk at 12 months",60761,60761,0,FALSE,TRUE
+"frozen AT16","events 0-12",2553,2553,0,FALSE,TRUE
+"frozen AT16","events >12",3968,3968,0,FALSE,TRUE
+"frozen AT16","ILLUMINATE hr_rec",1.23848362929135,1.23848362929135,1e-08,TRUE,TRUE
+"frozen AT16","dal-GenE hr_rec",0.894818291615346,0.894818291615346,1e-08,TRUE,TRUE
+"frozen AT16","ACCELERATE hr_rec",0.97883019286758,0.97883019286758,1e-08,TRUE,TRUE
+"frozen AT16","REVEAL hr_rec",0.906953174880348,0.906953174880348,1e-08,TRUE,TRUE
+"frozen AT16","dal-OUTCOMES: transposed hr_rec times the frozen hr_rec equals 1",1,0.999999999999611,1e-08,TRUE,TRUE
+"frozen AT8","vague hr_median",1.0008344038,1.00083440382955,1e-06,FALSE,TRUE
+"frozen AT8","vague cri_lo",0.8512698854,0.851269885411141,1e-06,FALSE,TRUE
+"frozen AT8","vague cri_hi",1.2333044515,1.23330445149923,1e-06,FALSE,TRUE
+"frozen AT8","vague P_lt_1_00",0.4953828562,0.495382856172806,1e-06,FALSE,TRUE
+"frozen AT8","vague P_lt_0_90",0.0751175757,0.0751175757297781,1e-06,FALSE,TRUE
+"frozen AT8","vague P_lt_0_85",0.0243227595,0.0243227594694619,1e-06,FALSE,TRUE
+"frozen AT8","vague pred_median",0.9978602051,0.997860205120445,1e-06,FALSE,TRUE
+"frozen AT8","vague pred_lo",0.6777863737,0.677786373704129,1e-06,FALSE,TRUE
+"frozen AT8","vague pred_hi",1.5555608805,1.55556088045425,1e-06,FALSE,TRUE
+"frozen AT8","vague tau_median",0.1316179815,0.131617981507624,1e-06,FALSE,TRUE
+"frozen AT8","vague tau_lo",0.029225819,0.0292258190151236,1e-06,FALSE,TRUE
+"frozen AT8","vague tau_hi",0.3873176186,0.387317618602366,1e-06,FALSE,TRUE
+"frozen AT8","sceptical hr_median",0.998636677,0.998636677019502,1e-06,FALSE,TRUE
+"frozen AT8","sceptical cri_lo",0.8810168828,0.881016882824941,1e-06,FALSE,TRUE
+"frozen AT8","sceptical cri_hi",1.1578257172,1.15782571723502,1e-06,FALSE,TRUE
+"frozen AT8","sceptical P_lt_1_00",0.5089034848,0.508903484849062,1e-06,FALSE,TRUE
+"frozen AT8","sceptical P_lt_0_90",0.0468753503,0.0468753503231546,1e-06,FALSE,TRUE
+"frozen AT8","sceptical P_lt_0_85",0.0085707962,0.00857079618313759,1e-06,FALSE,TRUE
+"frozen AT8","sceptical pred_median",0.9956052779,0.995605277920728,1e-06,FALSE,TRUE
+"frozen AT8","sceptical pred_lo",0.7006732219,0.700673221862125,1e-06,FALSE,TRUE
+"frozen AT8","sceptical pred_hi",1.4651771056,1.46517710560088,1e-06,FALSE,TRUE
+"frozen AT8","sceptical tau_median",0.1233870131,0.123387013139763,1e-06,FALSE,TRUE
+"frozen AT8","sceptical tau_lo",0.0280213361,0.0280213361133646,1e-06,FALSE,TRUE
+"frozen AT8","sceptical tau_hi",0.3506858103,0.35068581033009,1e-06,FALSE,TRUE

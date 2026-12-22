@@ -1,0 +1,71 @@
+outcome,kind,trial,est_type,est,lo,hi,events_cetp,n_cetp,events_control,n_control,mean_cetp,sd_cetp,mean_control,sd_control,source
+Coronary heart disease death,SECONDARY,ILLUMINATE,HR,1.21,0.77,1.92,40,7533,33,7534,,,,,AT4
+Coronary heart disease death,SECONDARY,dal-OUTCOMES,HR,0.94,0.73,1.21,118,7938,125,7933,,,,,AT4
+Coronary heart disease death,SECONDARY,dal-GenE,,,,,,,,,,,,,AT4
+Coronary heart disease death,SECONDARY,ACCELERATE,,,,,,,,,,,,,AT4
+Coronary heart disease death,SECONDARY,REVEAL,RATE_RATIO,0.92,0.80,1.06,388,15225,420,15224,,,,,AT4
+Cardiovascular death,SECONDARY,ILLUMINATE,,,,,49,7533,35,7534,,,,,AT4
+Cardiovascular death,SECONDARY,dal-OUTCOMES,,,,,,,,,,,,,AT4
+Cardiovascular death,SECONDARY,dal-GenE,HR,1.21,0.91,1.60,104,3071,86,3076,,,,,AT4
+Cardiovascular death,SECONDARY,ACCELERATE,HR,0.86,0.69,1.08,143,6038,166,6054,,,,,AT4
+Cardiovascular death,SECONDARY,REVEAL,RATE_RATIO,0.92,0.82,1.04,520,15225,564,15224,,,,,AT4+AT14 figure reading: Fig S3 p36 Subtotal: Any cardiovascular
+Myocardial infarction,SECONDARY,ILLUMINATE,HR,1.21,0.95,1.54,142,7533,118,7534,,,,,AT4
+Myocardial infarction,SECONDARY,dal-OUTCOMES,HR,1.02,0.89,1.17,414,7938,407,7933,,,,,AT4
+Myocardial infarction,SECONDARY,dal-GenE,HR,0.79,0.65,0.96,180,3071,226,3076,,,,,AT4
+Myocardial infarction,SECONDARY,ACCELERATE,HR,1.00,0.84,1.18,258,6038,259,6054,,,,,AT4
+Myocardial infarction,SECONDARY,REVEAL,RATE_RATIO,0.87,0.78,0.96,669,15225,769,15224,,,,,AT4
+Ischaemic stroke,SECONDARY,ILLUMINATE,HR,1.03,0.63,1.71,31,7533,30,7534,,,,,AT4
+Ischaemic stroke,SECONDARY,dal-OUTCOMES,HR,1.25,0.92,1.70,91,7938,73,7933,,,,,AT4
+Ischaemic stroke,SECONDARY,dal-GenE,HR,0.92,0.64,1.33,55,3071,59,3076,,,,,AT4
+Ischaemic stroke,SECONDARY,ACCELERATE,,,,,,,,,,,,,AT4
+Ischaemic stroke,SECONDARY,REVEAL,RATE_RATIO,1.00,0.87,1.13,460,15225,462,15224,,,,,AT4
+Coronary revascularisation,SECONDARY,ILLUMINATE,HR,1.27,1.11,1.44,505,7533,403,7534,,,,,AT4
+Coronary revascularisation,SECONDARY,dal-OUTCOMES,HR,1.00,0.90,1.11,674,7938,672,7933,,,,,AT4
+Coronary revascularisation,SECONDARY,dal-GenE,HR,1.04,0.89,1.21,318,3071,307,3076,,,,,AT4
+Coronary revascularisation,SECONDARY,ACCELERATE,HR,1.01,0.89,1.14,487,6038,485,6054,,,,,AT4
+Coronary revascularisation,SECONDARY,REVEAL,RATE_RATIO,0.90,0.83,0.97,1081,15225,1201,15224,,,,,AT4
+Hospitalisation for unstable angina,SECONDARY,ILLUMINATE,HR,1.35,1.13,1.62,270,7533,201,7534,,,,,AT4
+Hospitalisation for unstable angina,SECONDARY,dal-OUTCOMES,HR,0.91,0.68,1.22,84,7938,92,7933,,,,,AT4
+Hospitalisation for unstable angina,SECONDARY,dal-GenE,,,,,,,,,,,,,AT4
+Hospitalisation for unstable angina,SECONDARY,ACCELERATE,HR,1.06,0.85,1.33,155,6038,146,6054,,,,,AT4
+Hospitalisation for unstable angina,SECONDARY,REVEAL,,,,,,15225,,15224,,,,,AT4
+New-onset diabetes,SAFETY,ILLUMINATE,,,,,,,,,,,,,AT4
+New-onset diabetes,SAFETY,dal-OUTCOMES,,,,,,,,,,,,,AT4
+New-onset diabetes,SAFETY,dal-GenE,,,,,118,1971,147,1993,,,,,AT4
+New-onset diabetes,SAFETY,ACCELERATE,,,,,,,,,,,,,AT4
+New-onset diabetes,SAFETY,REVEAL,RATE_RATIO,0.89,0.79,1.00,,,,,,,,,AT4
+Change in systolic blood pressure,SAFETY,ILLUMINATE,,,,,,7533,,7534,5.4,13.2,0.9,11.5,AT4
+Change in systolic blood pressure,SAFETY,dal-OUTCOMES,MEAN_DIFFERENCE,0.6,,,,,,,,,,,AT4
+Change in systolic blood pressure,SAFETY,dal-GenE,,,,,,2843,,2892,1.5,,1.4,,AT4
+Change in systolic blood pressure,SAFETY,ACCELERATE,,,,,,6038,,6054,1.2,14.4,0,14.3,AT4
+Change in systolic blood pressure,SAFETY,REVEAL,MEAN_DIFFERENCE,0.7,,,,15225,,15224,132.4,,131.7,,AT4
+Serious infection,SAFETY,ILLUMINATE,,,,,182,7533,177,7534,,,,,AT4
+Serious infection,SAFETY,dal-OUTCOMES,,,,,277,7912,288,7907,,,,,AT4
+Serious infection,SAFETY,dal-GenE,,,,,204,3071,211,3076,,,,,AT4
+Serious infection,SAFETY,ACCELERATE,,,,,,,,,,,,,AT4
+Serious infection,SAFETY,REVEAL,RATE_RATIO,1.01,0.94,1.09,1559,15225,1537,15224,,,,,AT4
+Cancer,SAFETY,ILLUMINATE,,,,,128,7533,136,7534,,,,,AT4
+Cancer,SAFETY,dal-OUTCOMES,,,,,270,7912,286,7907,,,,,AT4
+Cancer,SAFETY,dal-GenE,,,,,,3071,,3076,,,,,AT4
+Cancer,SAFETY,ACCELERATE,,,,,,,,,,,,,AT4
+Cancer,SAFETY,REVEAL,RATE_RATIO,1.02,0.93,1.11,978,15225,961,15224,,,,,AT4+AT14 figure reading: Fig S4 p37 Any cancer excluding non-melanoma skin cancer
+Non-cardiovascular death,SAFETY,ILLUMINATE,,,,,40,7533,20,7534,,,,,AT4
+Non-cardiovascular death,SAFETY,dal-OUTCOMES,,,,,,,,,,,,,AT4
+Non-cardiovascular death,SAFETY,dal-GenE,,,,,,,,,,,,,AT4
+Non-cardiovascular death,SAFETY,ACCELERATE,,,,,,,,,,,,,AT4
+Non-cardiovascular death,SAFETY,REVEAL,RATE_RATIO,1.02,0.91,1.14,602,15225,591,15224,,,,,AT4+AT14 figure reading: Fig S3 p36 Subtotal: Any non-cardiovascular
+Hepatic adverse events,SAFETY,ILLUMINATE,,,,,40,7533,42,7534,,,,,AT4
+Hepatic adverse events,SAFETY,dal-OUTCOMES,,,,,,,,,,,,,AT4
+Hepatic adverse events,SAFETY,dal-GenE,,,,,,,,,,,,,AT4
+Hepatic adverse events,SAFETY,ACCELERATE,,,,,,,,,,,,,AT4
+Hepatic adverse events,SAFETY,REVEAL,RATE_RATIO,0.91,0.76,1.09,217,15225,238,15224,,,,,AT4
+Renal adverse events,SAFETY,ILLUMINATE,,,,,58,7533,54,7534,,,,,AT4
+Renal adverse events,SAFETY,dal-OUTCOMES,,,,,,,,,,,,,AT4
+Renal adverse events,SAFETY,dal-GenE,,,,,,,,,,,,,AT4
+Renal adverse events,SAFETY,ACCELERATE,,,,,,,,,,,,,AT4
+Renal adverse events,SAFETY,REVEAL,RATE_RATIO,1.04,0.91,1.19,415,15225,398,15224,,,,,AT4
+Discontinuation due to adverse events,SAFETY,ILLUMINATE,,,,,698,7533,432,7534,,,,,"AT4+AT14 figure reading: Figure 1 p2111 nonfatal adverse event, discontinued before 2 Dec 2006 (randomised N)"
+Discontinuation due to adverse events,SAFETY,dal-OUTCOMES,,,,,557,7912,442,7907,,,,,AT4
+Discontinuation due to adverse events,SAFETY,dal-GenE,,,,,,,,,,,,,AT4
+Discontinuation due to adverse events,SAFETY,ACCELERATE,,,,,424,6038,405,6054,,,,,AT4
+Discontinuation due to adverse events,SAFETY,REVEAL,,,,,,15225,,15224,,,,,AT4

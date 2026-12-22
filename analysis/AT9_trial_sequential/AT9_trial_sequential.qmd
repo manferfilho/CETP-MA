@@ -1,0 +1,400 @@
+---
+title: "AT9: Trial Sequential Analysis (RTSA 0.2.2) on count-based RR"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Trial sequential analysis of MACE on the count-based risk ratio with the RTSA package (relative risk reductions of 15% and 10%, power of 90% and 80%, alpha-spending boundaries of the O'Brien-Fleming type, non-binding futility), with a property check of the boundaries. Reads `inputs/AT9_INPUT_v01.csv`; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic (numerical integration only); the seed is declared for the house standard (D4)
+```
+
+```{r paths}
+# The project root is never typed: it comes from the runner (CETP_PROJECT_DIR) or, failing that, from two levels above this file.
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR  <- file.path(PROJECT_DIR, "analysis", "AT9_trial_sequential")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT")
+dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(RTSA); library(digest) })
+if (as.character(packageVersion("RTSA")) != "0.2.2") stop("RTSA version ", as.character(packageVersion("RTSA")), " found; this QMD and its reference were written for RTSA 0.2.2 (renv.lock)")
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "| RTSA", as.character(packageVersion("RTSA")), "| R", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)   # hashes the bytes; independent of the path encoding
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT9_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  con <- file(f, open = "wb"); write.csv(diag, con, row.names = FALSE, eol = "\n"); close(con)   # binary mode: LF on Windows too
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+```
+
+```{r data}
+# Guard (a): read-and-count with hardcoded expectations (k, N, events) for each trial set.
+inp <- file.path(STEP_DIR, "inputs", "AT9_INPUT_v01.csv")
+INPUT_SHA <- "8e9bf58d7e395d35800e6e178700433e77c31d464dfdf9de85ba9a13244ff2f8"
+if (sha_file(inp) != INPUT_SHA)
+  guard_fail("guard_a", data.frame(file = inp, expected = INPUT_SHA, found = sha_file(inp)), "input file sha256 differs from the one this QMD was written for")
+d <- read.csv(inp, stringsAsFactors = FALSE)
+for (cc in c("eI", "nI", "eC", "nC")) d[[cc]] <- as.numeric(d[[cc]])
+ORDER_EXP <- c("ILLUMINATE", "dal-OUTCOMES", "ACCELERATE", "REVEAL", "dal-GenE")   # publication order (AT9 spec; verified from the PDFs)
+SETS <- list(main = ORDER_EXP, S2 = c("dal-OUTCOMES", "ACCELERATE", "REVEAL", "dal-GenE"))
+get_set <- function(s) {
+  dd <- d[match(SETS[[s]], d$study), c("study", "eI", "eC", "nI", "nC"), drop = FALSE]
+  stopifnot(nrow(dd) == length(SETS[[s]]), !anyNA(dd$study)); rownames(dd) <- NULL; dd
+}
+cnt <- data.frame(check = c("order", "k_main", "N_main", "events_main", "eI_main", "eC_main", "k_S2", "N_S2", "events_S2"),
+                  ok = c(identical(d$study, ORDER_EXP), nrow(d) == 5L, sum(d$nI + d$nC) == 79626, sum(d$eI + d$eC) == 7743, sum(d$eI) == 3831, sum(d$eC) == 3912,
+                         nrow(get_set("S2")) == 4L, sum(get_set("S2")$nI + get_set("S2")$nC) == 64559, sum(get_set("S2")$eI + get_set("S2")$eC) == 6906))
+if (!all(cnt$ok)) guard_fail("guard_a", cnt, "read-and-count guard failed")
+cat("[guard a] OK: 9 read-and-count checks\n")
+PARS <- list(P15_90 = c(rrr = 0.15, beta = 0.10), P10_80 = c(rrr = 0.10, beta = 0.20))
+VARS <- list(V1 = c(re = "DL_HKSJ", d2 = "supplied"), V2 = c(re = "DL_HKSJ", d2 = "internal"), V3 = c(re = "DL", d2 = "internal"))
+```
+
+```{r d2}
+# D2 of the REML count-based log RR model (the AT7 definition; SAP 5.2 / DP-05): D2 = (V_RE - V_FE) / V_RE. Used as the supplied D2 in variant V1.
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)   # as in AT7
+d2_reml <- function(dd) {
+  yi <- log((dd$eI / dd$nI) / (dd$eC / dd$nC)); vi <- 1 / dd$eI - 1 / dd$nI + 1 / dd$eC - 1 / dd$nC
+  fit <- rma(yi = yi, vi = vi, method = "REML", control = ctl_reml)
+  t2 <- fit$tau2; vfe <- 1 / sum(1 / vi); vre <- 1 / sum(1 / (vi + t2))
+  c(d2 = max(0, (vre - vfe) / vre), tau2 = t2)
+}
+D2TAB <- setNames(lapply(names(SETS), function(s) d2_reml(get_set(s))), names(SETS))
+AT7_D2 <- c(main = 0.8515264020, S2 = 0.6013173964)   # AT7 R_OUT/AT7_R_INFO_v01.csv (earlier R run), 10 decimals
+AT7_PC <- c(main = 0.0982396223, S2 = 0.1096106792)
+a7 <- data.frame(set = names(SETS), d2 = vapply(D2TAB, function(z) z[["d2"]], 0), tgt_d2 = AT7_D2[names(SETS)],
+                 pc = vapply(SETS, function(z) { x <- d[match(z, d$study), ]; sum(x$eC) / sum(x$nC) }, 0), tgt_pc = AT7_PC[names(SETS)])
+a7$ok <- abs(a7$d2 - a7$tgt_d2) <= 1e-8 & abs(a7$pc - a7$tgt_pc) <= 1e-9
+if (!all(a7$ok)) guard_fail("guard_c_at7", a7, "D2 or pooled control proportion does not reproduce the AT7 values")
+cat("[guard c, AT7] OK: D2 and pooled control proportion reproduce AT7 (R values)\n"); print(a7)
+```
+
+```{r rtsa}
+# Twelve RTSA analyses. type = "analysis" without a design object (retrospective TSA, as SAP 5.3 runs it on the completed trials): RTSA first calls its own design on the looks with timing <= 1 to obtain the root.
+# Non-binding futility, esOF for efficacy and futility, two-sided alpha 0.05, MH weights, outcome RR, mc = 1 - RRR, heterogeneity adjustment by D2.
+# tau_ci_method only affects a displayed confidence interval for tau2 (BJ first; QP as a fallback if BJ errors); it enters none of the compared quantities.
+call_rtsa <- function(dd, rrr, beta, re, d2arg, tcm) {
+  warns <- character(0)
+  fit <- tryCatch(withCallingHandlers(
+    RTSA::RTSA(type = "analysis", data = dd, outcome = "RR", mc = 1 - rrr, side = 2, alpha = 0.05, beta = beta, futility = "non-binding", es_alpha = "esOF", es_beta = "esOF",
+               weights = "MH", re_method = re, random_adj = "D2", D2 = d2arg, tau_ci_method = tcm),
+    warning = function(w) { warns <<- c(warns, conditionMessage(w)); invokeRestart("muffleWarning") }), error = function(e) e)
+  list(fit = fit, warns = warns, tcm = tcm)
+}
+nz <- function(x) if (is.null(x) || length(x) == 0L) NA_real_ else suppressWarnings(as.numeric(x)[1])
+RUN <- list(); LOOKS <- list()
+for (s in names(SETS)) for (pn in names(PARS)) for (vn in names(VARS)) {
+  key <- paste(s, pn, vn, sep = "|"); dd <- get_set(s)
+  rrr <- PARS[[pn]][["rrr"]]; beta <- PARS[[pn]][["beta"]]; re <- VARS[[vn]][["re"]]; d2src <- VARS[[vn]][["d2"]]
+  d2arg <- if (d2src == "supplied") D2TAB[[s]][["d2"]] else NULL
+  res <- call_rtsa(dd, rrr, beta, re, d2arg, "BJ")
+  if (inherits(res$fit, "error")) { first_err <- conditionMessage(res$fit); res <- call_rtsa(dd, rrr, beta, re, d2arg, "QP"); res$first_err <- first_err } else res$first_err <- ""
+  fit <- res$fit
+  base <- data.frame(set = s, par = pn, variant = vn, re_method = re, d2src = d2src, tau_ci_method = res$tcm, n_warnings = length(res$warns), first_err = gsub("[,\n\r\"]", " ", res$first_err), stringsAsFactors = FALSE)
+  if (inherits(fit, "error")) {
+    RUN[[key]] <- cbind(base, status = "ERROR", error = paste(gsub("[,\n\r\"]", " ", c(res$first_err, conditionMessage(fit))), collapse = " || "), AIS = NA, pC = NA, pI = NA, NF = NA, tau2_DL = NA, D2_internal = NA,
+                        RIS_used = NA, SMA_RIS = NA, SMA_HARIS = NA, root = NA, stop_time = NA, stop_direction = "", stringsAsFactors = FALSE)
+    next
+  }
+  U <- fit$results$metaanalysis$synthesize$U; si <- fit$results$seq_inf
+  st <- if (is.null(si$stop_time)) -1 else as.numeric(si$stop_time)[1]
+  sdir <- if (is.null(si$stop_direction)) "NONE" else as.character(si$stop_direction)[1]
+  RUN[[key]] <- cbind(base, status = "OK", error = "", AIS = nz(fit$results$AIS), pC = nz(fit$settings$Pax$pC), pI = nz(fit$settings$Pax$pI), NF = nz(fit$results$RIS),
+                      tau2_DL = nz(U[1]), D2_internal = nz(U[4]), RIS_used = nz(fit$results$HARIS), SMA_RIS = nz(fit$results$SMA_RIS), SMA_HARIS = nz(fit$results$SMA_HARIS),
+                      root = nz(fit$bounds$root), stop_time = st, stop_direction = sdir, stringsAsFactors = FALSE)
+  rd <- fit$results$results_df
+  LOOKS[[key]] <- cbind(data.frame(set = s, par = pn, variant = vn, row = seq_len(nrow(rd)), stringsAsFactors = FALSE), rd)
+  cat(sprintf("%s | %s | RIS %s | root %.5f | stop %s %s | %d warning(s)\n", key, "OK", format(nz(fit$results$HARIS)), nz(fit$bounds$root), format(st), sdir, length(res$warns)))
+}
+runs_tab <- do.call(rbind, RUN); rownames(runs_tab) <- NULL
+looks_tab <- do.call(rbind, LOOKS); rownames(looks_tab) <- NULL
+```
+
+```{r write_raw}
+# Raw RTSA outputs are written BEFORE any comparison guard so that they survive a guard stop. Plain ASCII decimals, 10 decimals, no scientific notation.
+f10 <- function(x) ifelse(is.na(x), "", sprintf("%.10f", x))
+write_csv_lf <- function(df, path) {
+  df[] <- lapply(df, function(x) trimws(as.character(x)))
+  lines <- c(paste(names(df), collapse = ","), apply(df, 1, function(r) paste(r, collapse = ",")))
+  con <- file(path, open = "wb"); writeLines(lines, con, sep = "\n", useBytes = TRUE); close(con)
+}
+runs_out <- runs_tab; for (nm in c("AIS", "pC", "pI", "NF", "tau2_DL", "D2_internal", "RIS_used", "SMA_RIS", "SMA_HARIS", "root", "stop_time")) runs_out[[nm]] <- f10(runs_out[[nm]])
+write_csv_lf(runs_out, file.path(OUT_DIR, "AT9_R_RUNS_v02.csv"))
+looks_out <- looks_tab; for (nm in setdiff(names(looks_out), c("set", "par", "variant", "row"))) looks_out[[nm]] <- f10(looks_out[[nm]])
+write_csv_lf(looks_out, file.path(OUT_DIR, "AT9_R_LOOKS_v02.csv"))
+err_tab <- runs_tab[runs_tab$status != "OK", c("set", "par", "variant", "error")]
+if (nrow(err_tab)) {
+  err_tab$cfg <- paste(err_tab$set, err_tab$par, err_tab$variant, sep = "|")
+  con <- file(file.path(OUT_DIR, "AT9_RTSA_ERRORS_v02.csv"), open = "wb"); write.csv(err_tab, con, row.names = FALSE, eol = "\n"); close(con)
+  # v02: run 1 recorded RTSA errors in exactly these two configurations (RTSA's own design routine could not compute the non-binding futility boundaries). They are findings, not passes: excluded from the comparison and counted in the verdict. An error anywhere else stops the render.
+  KNOWN_RTSA_ERR <- c("S2|P10_80|V1", "S2|P10_80|V2")
+  unk <- err_tab[!(err_tab$cfg %in% KNOWN_RTSA_ERR), ]
+  if (nrow(unk)) guard_fail("guard_b", unk, "an RTSA configuration returned an error that was not recorded in run 1 (the raw outputs of the other configurations are in R_OUT)")
+  cat(sprintf("[guard b, RTSA errors] %d recorded RTSA error(s) from run 1: %s\n", nrow(err_tab), paste(err_tab$cfg, collapse = ", ")))
+}
+```
+
+```{r property}
+# Independent property check of RTSA's boundaries (base R; no RTSA code): first-exit probabilities of a Brownian motion with drift by Simpson-grid recursion.
+# Efficacy: under H0 the cumulative crossing probability must equal the cumulative alpha spending (esOF, per tail). Futility: under H1 the cumulative lower-exit probability must equal the cumulative beta spending (esOF) at every look that has a futility bound.
+ZINF <- 20
+simpson <- function(n, lo, hi) {
+  if (n %% 2L == 0L) n <- n + 1L
+  x <- seq(lo, hi, length.out = n); h <- (hi - lo) / (n - 1); w <- rep(1, n); w[seq(2, n - 1, by = 2)] <- 4; w[seq(3, n - 2, by = 2)] <- 2
+  list(x = x, w = w * h / 3)
+}
+look_probs <- function(T, a, b, theta, n = 801) {
+  K <- length(T); p_up <- numeric(K); p_low <- numeric(K)
+  sd1 <- sqrt(T[1]); m1 <- theta * T[1]
+  p_up[1] <- 1 - pnorm(b[1] * sd1, m1, sd1); p_low[1] <- pnorm(a[1] * sd1, m1, sd1)
+  if (K == 1L) return(list(up = p_up, low = p_low))
+  lo <- max(a[1] * sd1, m1 - 12 * sd1); hi <- min(b[1] * sd1, m1 + 12 * sd1)
+  if (hi <= lo) return(list(up = p_up, low = p_low))
+  g <- simpson(n, lo, hi); x <- g$x; w <- g$w; f <- dnorm(x, m1, sd1)
+  for (j in 2:K) {
+    dT <- T[j] - T[j - 1]; sdj <- sqrt(dT); mu <- x + theta * dT
+    bj <- b[j] * sqrt(T[j]); aj <- a[j] * sqrt(T[j]); wf <- w * f
+    p_up[j] <- sum(wf * (1 - pnorm(bj, mu, sdj))); p_low[j] <- sum(wf * pnorm(aj, mu, sdj))
+    if (j == K) break
+    lo2 <- max(aj, theta * T[j] - 12 * sqrt(T[j])); hi2 <- min(bj, theta * T[j] + 12 * sqrt(T[j]))
+    if (hi2 <= lo2) break
+    g2 <- simpson(n, lo2, hi2); y <- g2$x
+    Kmat <- dnorm(outer(y, mu, "-"), 0, sdj)    # Kmat[i, j] = density of y[i] given mu[j]
+    f <- as.vector(Kmat %*% wf); x <- y; w <- g2$w
+  }
+  list(up = p_up, low = p_low)
+}
+es_of <- function(a, tm) { out <- numeric(length(tm)); pos <- tm > 0; out[pos] <- 2 * (1 - pnorm(qnorm(1 - a / 2) / sqrt(tm[pos]))); out }
+nz_bound <- function(x) { x <- suppressWarnings(as.numeric(x)); x[!is.finite(x) | abs(x) >= 19] <- NA; x }
+check_R <- function(t, upper, fut, delta, alpha_side, beta, root, side = 2L, n = 801) {
+  K <- length(t); upper[!is.finite(upper)] <- ZINF
+  tt <- if (max(t) > 1) t / max(t) else t
+  inc_a <- diff(c(0, es_of(alpha_side, tt)))
+  lo0 <- if (side == 2L) -upper else rep(-ZINF, K)
+  p0 <- look_probs(t, lo0, upper, 0, n)
+  have <- !is.na(fut); a <- ifelse(have, fut, -ZINF)
+  p1 <- look_probs(t, a, upper, delta, n)
+  tb <- t / root; tb[K] <- 1; tb <- pmin(tb, 1); cum_beta <- es_of(beta, tb)
+  hv <- which(have); idx <- if (length(hv) > 1L) hv[-length(hv)] else integer(0)
+  cum_low <- cumsum(p1$low); okk <- inc_a > 1e-12 & upper < ZINF - 1   # looks with a removed efficacy bound (RTSA: spending increment below 1e-9 gives bound 20) have no relative per-look measure
+  c_eff <- max(abs(cumsum(p0$up) - cumsum(inc_a))) / alpha_side
+  c_fut <- if (length(idx)) max(abs(cum_low[idx] - cum_beta[idx])) / beta else 0
+  d_eff <- max(abs(p0$up[okk] - inc_a[okk]) / inc_a[okk])
+  d_fut <- if (length(idx)) max(abs(cum_low[idx] - cum_beta[idx]) / cum_beta[idx]) else 0
+  c(c_eff = c_eff, c_fut = c_fut, d_eff = d_eff, d_fut = d_fut)
+}
+# Instrument controls: the checker is applied (i) to RTSA's own design for the golden configuration printed in its vignette (one-sided alpha 0.025, beta 0.1, timing 0.5/0.75/1, non-binding futility), where it must pass, and
+# (ii) to deliberately perturbed copies, where it must fail. A failure of either stops the run (the instrument would not be valid).
+gd <- tryCatch(RTSA::RTSA(type = "design", outcome = "RR", mc = 0.75, pC = 0.1, side = 1, timing = c(0.5, 0.75, 1), fixed = TRUE, alpha = 0.025, beta = 0.1,
+                          es_alpha = "esOF", futility = "non-binding", es_beta = "esOF"), error = function(e) e)
+if (inherits(gd, "error")) guard_fail("guard_d_control", data.frame(error = conditionMessage(gd)), "RTSA golden design call failed")
+gdf <- gd$results$design_df
+gt <- nz_bound(gdf$fut_lower); gu <- as.numeric(gdf$upper); gtm <- as.numeric(gdf$sma_timing); gdel <- abs(qnorm(0.025) + qnorm(0.1))
+c_pos <- check_R(gtm, gu, gt, gdel, 0.025, 0.1, gd$bounds$root, side = 1L)
+gu2 <- gu; gu2[length(gu2)] <- gu2[length(gu2)] + 0.02; c_neg1 <- check_R(gtm, gu2, gt, gdel, 0.025, 0.1, gd$bounds$root, side = 1L)
+gt2 <- gt; gt2[2] <- gt2[2] + 0.03; c_neg2 <- check_R(gtm, gu, gt2, gdel, 0.025, 0.1, gd$bounds$root, side = 1L)
+ctl <- data.frame(control = c("golden root 1.0828 (tol 5e-4)", "golden futility 0.332/1.292/2.014 (tol 2e-3)", "positive: c_eff <= 1e-3", "positive: c_fut <= 1e-3", "negative: efficacy +0.02 gives c_eff > 5e-3", "negative: futility +0.03 gives c_fut > 5e-3"),
+                  value = c(gd$bounds$root, max(abs(gt - c(0.332, 1.292, 2.014))), c_pos[["c_eff"]], c_pos[["c_fut"]], c_neg1[["c_eff"]], c_neg2[["c_fut"]]),
+                  ok = c(abs(gd$bounds$root - 1.0828) <= 5e-4, length(gt) == 3L && !anyNA(gt) && max(abs(gt - c(0.332, 1.292, 2.014))) <= 2e-3, c_pos[["c_eff"]] <= 1e-3, c_pos[["c_fut"]] <= 1e-3, c_neg1[["c_eff"]] > 5e-3, c_neg2[["c_fut"]] > 5e-3))
+print(ctl)
+if (!all(ctl$ok)) guard_fail("guard_d_control", ctl, "the R property checker or the RTSA golden design did not behave as expected (instrument controls)")
+cat("[guard d, controls] OK: property checker passes on the golden RTSA design and detects perturbations\n")
+```
+
+```{r compare}
+# Comparison of the twelve RTSA runs with the Python reference (targets hardcoded below; produced by tools/REFERENCE_AT9_v01.py from the same input; independent engine, not RTSA code).
+TGT_RUNS  <- read.csv(text = "set,par,variant,re_method,d2src,k,AIS,pC,pI,NF,tau2_DL,D2_internal,D2_reml,tau2_reml,D2_used,fixed,RIS_used,status,root,design_rm,ana_rm,SMA_RIS_unadj,SMA_HARIS,n_looks_bounds,stop_time,stop_direction
+main,P15_90,V1,DL_HKSJ,supplied,5,79626,0.09823962230983652,0.08350367896336104,15991,0.010854935701091464,0.8576488974512118,0.8515264019015809,0.012501538609645028,0.8515264019015809,0,107703,OK,1.0810337588416508,3,3,17286.810837636836,116431,6,-1,NONE
+main,P15_90,V2,DL_HKSJ,internal,5,79626,0.09823962230983652,0.08350367896336104,15991,0.010854935701091464,0.8576488974512118,0.8515264019015809,0.012501538609645028,0.8576488974512118,0,112335,OK,1.0733062723260787,3,3,17163.240600766323,120570,6,-1,NONE
+main,P15_90,V3,DL,internal,5,79626,0.09823962230983652,0.08350367896336104,15991,0.010854935701091464,0.8337907831363192,0.8515264019015809,0.012501538609645028,0.8337907831363192,0,96211,OK,1.1062623612261355,2,3,17690.24141836713,106435,6,-1,NONE
+main,P10_80,V1,DL_HKSJ,supplied,5,79626,0.09823962230983652,0.08841566007885286,27527,0.010854935701091464,0.8576488974512118,0.8515264019015809,0.012501538609645028,0.8515264019015809,0,185400,OK,1.041068521517589,3,4,28657.493191814672,193015,6,-1,NONE
+main,P10_80,V2,DL_HKSJ,internal,5,79626,0.09823962230983652,0.08841566007885286,27527,0.010854935701091464,0.8576488974512118,0.8515264019015809,0.012501538609645028,0.8576488974512118,0,193374,OK,1.0355583881018446,4,5,28505.815749279478,200251,6,-1,NONE
+main,P10_80,V3,DL,internal,5,79626,0.09823962230983652,0.08841566007885286,27527,0.010854935701091464,0.8337907831363192,0.8515264019015809,0.012501538609645028,0.8337907831363192,0,165617,OK,1.0538472945197903,3,3,29009.254476246268,174536,6,-1,NONE
+S2,P15_90,V1,DL_HKSJ,supplied,4,64559,0.109610679220739,0.09316907733762815,14166,0.002797848280471092,0.5843625067989392,0.6013173962408461,0.0026725875614865935,0.6013173962408461,0,35533,OK,1.087874278815481,0,1,15410.827033700103,38656,3,-1,NONE
+S2,P15_90,V2,DL_HKSJ,internal,4,64559,0.109610679220739,0.09316907733762815,14166,0.002797848280471092,0.5843625067989392,0.6013173962408461,0.0026725875614865935,0.5843625067989392,0,34083,OK,1.0939406149887532,0,1,15496.762751930677,37285,3,-1,NONE
+S2,P15_90,V3,DL,internal,4,64559,0.109610679220739,0.09316907733762815,14166,0.002797848280471092,0.6114409270419212,0.6013173962408461,0.0026725875614865935,0.6114409270419212,0,36458,OK,1.0786083530933634,1,1,15279.565929920587,39324,3,-1,NONE
+S2,P10_80,V1,DL_HKSJ,supplied,4,64559,0.109610679220739,0.0986496112986651,24378,0.002797848280471092,0.5843625067989392,0.6013173962408461,0.0026725875614865935,0.6013173962408461,0,61147,OK,1.103758313185907,1,1,26907.420158846042,67492,5,-1,NONE
+S2,P10_80,V2,DL_HKSJ,internal,4,64559,0.109610679220739,0.0986496112986651,24378,0.002797848280471092,0.5843625067989392,0.6013173962408461,0.0026725875614865935,0.5843625067989392,0,58653,OK,1.0575268060994465,1,1,25780.388479092308,62028,4,4,fa
+S2,P10_80,V3,DL,internal,4,64559,0.109610679220739,0.0986496112986651,24378,0.002797848280471092,0.6114409270419212,0.6013173962408461,0.0026725875614865935,0.6114409270419212,0,62740,OK,1.1198066888689542,1,1,27298.647461247365,70257,5,-1,NONE", stringsAsFactors = FALSE)
+TGT_LOOKS <- read.csv(text = "set,par,variant,row,sma_timing,upper,fut_upper,z_fixed,outcome_fixed,z_random,outcome_random,naive_lo,naive_hi,tsa_lo,tsa_hi
+main,P15_90,V1,1,0.13989396767,20.0,NA,3.231027284284186,1.2441329641979224,3.231027284284186,1.2441329641979224,1.0897325606334338,1.4204098221165138,NA,NA
+main,P15_90,V1,2,0.287252908461,4.193620479670772,NA,2.5558361438039086,1.1129520244693487,1.3330190174989558,1.1298262554475549,0.35294721817175256,3.6167089632010203,0.7695542698184497,1.6587619841285428
+main,P15_90,V1,3,0.399524618627,3.512168627110457,NA,2.0566065292448346,1.0666463610538752,1.2212336588641934,1.0818044464779997,0.8200414009592952,1.4271241172098603,0.8628587370049964,1.3563064383884134
+main,P15_90,V1,4,0.682237263586,2.5969449165838427,0.9078994856669254,-0.555724373219409,0.9876106348557641,0.4980458798867787,1.0324142690434197,0.8420324123146963,1.2658410856114448,0.8742095209168574,1.2192491587217913
+main,P15_90,V1,5,0.739310882705,2.5513340170149674,0.9974389014626198,-0.9469912025012992,0.9798251749003385,0.12481168397391021,1.0071515034878797,0.8595094015849578,1.1801548058780986,0.8706276200422378,1.165083817268152
+main,P15_90,V1,6,1.081033758842,1.9991323349481185,1.9991323349481185,NA,NA,NA,NA,NA,NA,NA,NA
+main,P15_90,V2,1,0.134125606445,20.0,NA,3.231027284284186,1.2441329641979224,3.231027284284186,1.2441329641979224,1.0897325606334338,1.4204098221165138,NA,NA
+main,P15_90,V2,2,0.27540837673,4.272765787430917,NA,2.5558361438039086,1.1129520244693487,1.3330190174989558,1.1298262554475549,0.35294721817175256,3.6167089632010203,0.7639972439891596,1.6708271888959274
+main,P15_90,V2,3,0.383050696577,3.579466194108488,NA,2.0566065292448346,1.0666463610538752,1.2212336588641934,1.0818044464779997,0.8200414009592952,1.4271241172098603,0.8591280364762519,1.3621960996868487
+main,P15_90,V2,4,0.654106022166,2.649617147289337,0.8112413683841703,-0.555724373219409,0.9876106348557641,0.4980458798867787,1.0324142690434197,0.8420324123146963,1.2658410856114448,0.871265191942193,1.2233694548825473
+main,P15_90,V2,5,0.708826278542,2.6006146484142345,0.9018086935776897,-0.9469912025012992,0.9798251749003385,0.12481168397391021,1.0071515034878797,0.8595094015849578,1.1801548058780986,0.8681814217334001,1.1683665713010192
+main,P15_90,V2,6,1.073306272326,1.9937861358675366,1.9937861358675366,NA,NA,NA,NA,NA,NA,NA,NA
+main,P15_90,V3,1,0.156603714752,5.842917379110315,NA,3.231027284284186,1.2441329641979224,3.231027284284186,1.2441329641979224,1.0897325606334338,1.4204098221165138,NA,NA
+main,P15_90,V3,2,0.321564062321,3.9961027295758607,NA,2.5558361438039086,1.1129520244693487,1.3330190174989558,1.1298262554475549,0.944207783299124,1.351934807229022,0.7835995215470507,1.629030304891523
+main,P15_90,V3,3,0.447246156884,3.3443771783347684,NA,2.0566065292448346,1.0666463610538752,1.3113766214492641,1.0818044464779997,0.9618570452494366,1.216709765967436,0.8852376308149977,1.3220188790914016
+main,P15_90,V3,4,0.763727640291,2.4655502604121087,1.1656839415750195,-0.555724373219409,0.9876106348557641,0.5248359772558204,1.0324142690434197,0.916467758824889,1.1630297003477217,0.8887330351544619,1.1993244098765932
+main,P15_90,V3,5,0.827618463585,2.4284284185528047,1.253214466333519,-0.9469912025012992,0.9798251749003385,0.13486596889929833,1.0071515034878797,0.9080692902642225,1.117044879562823,0.885867992194046,1.1450398478283728
+main,P15_90,V3,6,1.106262361226,2.0162075951309224,2.0162075951309224,NA,NA,NA,NA,NA,NA,NA,NA
+main,P10_80,V1,1,0.081267529666,20.0,NA,3.231027284284186,1.2441329641979224,3.231027284284186,1.2441329641979224,1.0897325606334338,1.4204098221165138,NA,NA
+main,P10_80,V1,2,0.16687162891,5.477024433355291,NA,2.5558361438039086,1.1129520244693487,1.3330190174989558,1.1298262554475549,0.35294721817175256,3.6167089632010203,0.6842277554772455,1.8656176357655734
+main,P10_80,V1,3,0.232092772384,4.605690275799149,NA,2.0566065292448346,1.0666463610538752,1.2212336588641934,1.0818044464779997,0.8200414009592952,1.4271241172098603,0.8041963313403537,1.4552427247075739
+main,P10_80,V1,4,0.396326860841,3.4505880500260355,NA,-0.555724373219409,0.9876106348557641,0.4980458798867787,1.0324142690434197,0.8420324123146963,1.2658410856114448,0.8276943443598618,1.2877691265956503
+main,P10_80,V1,5,0.429482200647,3.351529000350702,0.15120664860673888,-0.9469912025012992,0.9798251749003385,0.12481168397391021,1.0071515034878797,0.8595094015849578,1.1801548058780986,0.8317464712333719,1.2195472852126938
+main,P10_80,V1,6,1.041068521518,1.9628599265400548,1.9628599265400548,NA,NA,NA,NA,NA,NA,NA,NA
+main,P10_80,V2,1,0.077916369315,20.0,NA,3.231027284284186,1.2441329641979224,3.231027284284186,1.2441329641979224,1.0897325606334338,1.4204098221165138,NA,NA
+main,P10_80,V2,2,0.15999048476,5.583135852238009,NA,2.5558361438039086,1.1129520244693487,1.3330190174989558,1.1298262554475549,0.35294721817175256,3.6167089632010203,0.6776116051824378,1.8838333903017512
+main,P10_80,V2,3,0.222522159132,4.696193537191475,NA,2.0566065292448346,1.0666463610538752,1.2212336588641934,1.0818044464779997,0.8200414009592952,1.4271241172098603,0.7995237865675631,1.463747395738896
+main,P10_80,V2,4,0.379983865463,3.521022629872411,NA,-0.555724373219409,0.9876106348557641,0.4980458798867787,1.0324142690434197,0.8420324123146963,1.2658410856114448,0.8239687280806044,1.2935918398352
+main,P10_80,V2,5,0.411772006578,3.417741383866005,NA,-0.9469912025012992,0.9798251749003385,0.12481168397391021,1.0071515034878797,0.8595094015849578,1.1801548058780986,0.828608107016012,1.2241663367629776
+main,P10_80,V2,6,1.035558388102,1.9622403129504689,1.9622403129504689,NA,NA,NA,NA,NA,NA,NA,NA
+main,P10_80,V3,1,0.0909749603,20.0,NA,3.231027284284186,1.2441329641979224,3.231027284284186,1.2441329641979224,1.0897325606334338,1.4204098221165138,NA,NA
+main,P10_80,V3,2,0.186804494708,5.196263101065574,NA,2.5558361438039086,1.1129520244693487,1.3330190174989558,1.1298262554475549,0.944207783299124,1.351934807229022,0.7020467579625603,1.8182654545734958
+main,P10_80,V3,3,0.259816323204,4.366239618786114,NA,2.0566065292448346,1.0666463610538752,1.3113766214492641,1.0818044464779997,0.9618570452494366,1.216709765967436,0.8326263829111524,1.4055534204042286
+main,P10_80,V3,4,0.443668222465,3.2640791992917,0.20406153562724152,-0.555724373219409,0.9876106348557641,0.5248359772558204,1.0324142690434197,0.916467758824889,1.1630297003477217,0.846628146748063,1.2589697460668523
+main,P10_80,V3,5,0.48078397749,3.1763574074370973,0.25150349499293473,-0.9469912025012992,0.9798251749003385,0.13486596889929833,1.0071515034878797,0.9080692902642225,1.117044879562823,0.8515420212544461,1.1911968237147057
+main,P10_80,V3,6,1.05384729452,1.965330669996716,1.965330669996716,NA,NA,NA,NA,NA,NA,NA,NA
+S2,P15_90,V1,1,0.446655221906,3.3086616208981914,NA,0.6564932564933004,1.0356821448373394,0.6564932564933004,1.0356821448373394,0.9327553052080803,1.1499666623665963,NA,NA
+S2,P15_90,V1,2,0.786958601863,2.3977281454423256,1.2602869302918716,0.5487166721352718,1.0196364221529701,0.5487166721352718,1.0196364221529701,0.9512165204370013,1.0929776880906958,NA,NA
+S2,P15_90,V1,3,1.087874278815,2.0060558731149114,2.0060558731149114,NA,NA,NA,NA,NA,NA,0.8986018026233293,1.057260970043381
+S2,P15_90,V1,4,1.643880336589,NA,NA,-1.8110233514332608,0.9578163119490666,-0.632101242968297,0.9747084761734003,0.8187403236734108,1.1603882037490099,NA,NA
+S2,P15_90,V1,5,1.816874454732,NA,NA,-2.1668674074622505,0.9519616323479386,-1.1381909946620166,0.9606725634723751,0.8587271361911067,1.074720636292083,NA,NA
+S2,P15_90,V2,1,0.465657365842,3.2429126644290602,NA,0.6564932564933004,1.0356821448373394,0.6564932564933004,1.0356821448373394,0.9327553052080803,1.1499666623665963,NA,NA
+S2,P15_90,V2,2,0.820438341695,2.347450717779997,1.3602302005068818,0.5487166721352718,1.0196364221529701,0.5487166721352718,1.0196364221529701,0.9512165204370013,1.0929776880906958,NA,NA
+S2,P15_90,V2,3,1.093940614989,2.012804459906852,2.012804459906852,NA,NA,NA,NA,NA,NA,0.8983560716835439,1.0575501668774163
+S2,P15_90,V2,4,1.713816272042,NA,NA,-1.8110233514332608,0.9578163119490666,-0.632101242968297,0.9747084761734003,0.8187403236734108,1.1603882037490099,NA,NA
+S2,P15_90,V2,5,1.894170114133,NA,NA,-2.1668674074622505,0.9519616323479386,-1.1381909946620166,0.9606725634723751,0.8587271361911067,1.074720636292083,NA,NA
+S2,P15_90,V3,1,0.435322837237,3.34026823117721,NA,0.6564932564933004,1.0356821448373394,0.6564932564933004,1.0356821448373394,0.9327553052080803,1.1499666623665963,NA,NA
+S2,P15_90,V3,2,0.766992155357,2.4219082587188834,1.2046610749055837,0.5487166721352718,1.0196364221529701,0.5487166721352718,1.0196364221529701,0.9512165204370013,1.0929776880906958,NA,NA
+S2,P15_90,V3,3,1.078608353093,2.0030962582001974,2.0030962582001974,NA,NA,NA,NA,NA,NA,0.8940539195787065,1.0626390564586474
+S2,P15_90,V3,4,1.602172362719,NA,NA,-1.8110233514332608,0.9578163119490666,-0.5940908690066654,0.9747084761734003,0.8957182626713522,1.06066455616397,NA,NA
+S2,P15_90,V3,5,1.770777332821,NA,NA,-2.1668674074622505,0.9519616323479386,-1.1004905406520227,0.9606725634723751,0.8944216558764175,1.0318307569423393,NA,NA
+S2,P10_80,V1,1,0.259554843247,4.476256183309986,NA,0.6564932564933004,1.0356821448373394,0.6564932564933004,1.0356821448373394,0.9327553052080803,1.1499666623665963,NA,NA
+S2,P10_80,V1,2,0.457307799238,3.2928186456267277,0.21459481928320423,0.5487166721352718,1.0196364221529701,0.5487166721352718,1.0196364221529701,0.9512165204370013,1.0929776880906958,NA,NA
+S2,P10_80,V1,3,0.955271722243,2.1490804647791664,1.723373826001052,-1.8110233514332608,0.9578163119490666,-0.632101242968297,0.9747084761734003,0.8187403236734108,1.1603882037490099,0.893408315387481,1.063406951962633
+S2,P10_80,V1,4,1.05579995748,2.108846824113108,1.8377528719150287,-2.1668674074622505,0.9519616323479386,-1.1381909946620166,0.9606725634723751,0.8587271361911067,1.074720636292083,0.8918482518141917,1.0348080767453929
+S2,P10_80,V1,5,1.103758313186,2.0997378691905517,1.9504697611088402,NA,NA,NA,NA,NA,NA,NA,NA
+S2,P10_80,V2,1,0.270591444598,4.279238585738805,NA,0.6564932564933004,1.0356821448373394,0.6564932564933004,1.0356821448373394,0.9327553052080803,1.1499666623665963,NA,NA
+S2,P10_80,V2,2,0.476753107258,3.1417529942403775,0.3478252377180826,0.5487166721352718,1.0196364221529701,0.5487166721352718,1.0196364221529701,0.9512165204370013,1.0929776880906958,NA,NA
+S2,P10_80,V2,3,0.995891088265,2.0410778931785716,1.8454167429419537,-1.8110233514332608,0.9578163119490666,-0.632101242968297,0.9747084761734003,0.8187403236734108,1.1603882037490099,0.8973273038576474,1.0587626270146235
+S2,P10_80,V2,4,1.057526806099,2.0646713088440074,1.9056947794257817,NA,NA,NA,NA,NA,NA,0.8932381226639481,1.0331979242625684
+S2,P10_80,V2,5,1.10069391165,NA,NA,-2.1668674074622505,0.9519616323479386,-1.1381909946620166,0.9606725634723751,0.8587271361911067,1.074720636292083,NA,NA
+S2,P10_80,V3,1,0.252964615875,4.572748602073107,NA,0.6564932564933004,1.0356821448373394,0.6564932564933004,1.0356821448373394,0.9327553052080803,1.1499666623665963,NA,NA
+S2,P10_80,V3,2,0.445696525343,3.3667790800172437,0.14484436259178157,0.5487166721352718,1.0196364221529701,0.5487166721352718,1.0196364221529701,0.9512165204370013,1.0929776880906958,NA,NA
+S2,P10_80,V3,3,0.931016895123,2.2019451963154024,1.657057803972106,-1.8110233514332608,0.9578163119490666,-0.5940908690066654,0.9747084761734003,0.8957182626713522,1.06066455616397,0.8864208483287233,1.0717895628419942
+S2,P10_80,V3,4,1.028992668154,2.15738932156408,1.7560547473560548,-2.1668674074622505,0.9519616323479386,-1.1004905406520227,0.9606725634723751,0.8944216558764175,1.0318307569423393,0.8880069659691712,1.0392843857945866
+S2,P10_80,V3,5,1.119806688869,2.0810309436460113,1.985110567969515,NA,NA,NA,NA,NA,NA,NA,NA", stringsAsFactors = FALSE)
+if (nrow(TGT_RUNS) != 12L || nrow(TGT_LOOKS) != 66L) guard_fail("guard_c", data.frame(block = c("runs", "looks"), n = c(nrow(TGT_RUNS), nrow(TGT_LOOKS))), "target tables have an unexpected number of rows")
+cmp_vec <- function(group, cfg, item, got, tgt, tol) {
+  if (length(got) != length(tgt))
+    return(data.frame(group = group, cfg = cfg, item = item, idx = NA_integer_, got = NA_real_, tgt = NA_real_, tol = tol, ok = FALSE, note = sprintf("length %d vs %d", length(got), length(tgt)), stringsAsFactors = FALSE))
+  got <- suppressWarnings(as.numeric(got)); tgt <- suppressWarnings(as.numeric(tgt))
+  bothna <- is.na(got) & is.na(tgt); onena <- xor(is.na(got), is.na(tgt)); both <- !is.na(got) & !is.na(tgt)
+  ok <- bothna; ok[both] <- abs(got[both] - tgt[both]) <= tol
+  data.frame(group = rep(group, length(tgt)), cfg = rep(cfg, length(tgt)), item = rep(item, length(tgt)), idx = seq_along(tgt), got = got, tgt = tgt, tol = tol, ok = ok,
+             note = ifelse(bothna, "both NA", ifelse(onena, "NA pattern differs", "")), stringsAsFactors = FALSE)
+}
+CMP <- list()
+for (key in names(RUN)) {
+  r <- RUN[[key]]; s <- r$set; pn <- r$par; vn <- r$variant
+  if (r$status != "OK") next   # v02: configuration without an RTSA result (recorded in AT9_RTSA_ERRORS_v02.csv), nothing to compare
+  ref <- TGT_RUNS[TGT_RUNS$set == s & TGT_RUNS$par == pn & TGT_RUNS$variant == vn, , drop = FALSE]; stopifnot(nrow(ref) == 1L)
+  rl <- LOOKS[[key]]; tl <- TGT_LOOKS[TGT_LOOKS$set == s & TGT_LOOKS$par == pn & TGT_LOOKS$variant == vn, , drop = FALSE]
+  g <- "defn"
+  CMP[[length(CMP) + 1L]] <- rbind(
+    cmp_vec(g, key, "AIS", r$AIS, ref$AIS, 0), cmp_vec(g, key, "pC", r$pC, ref$pC, 1e-12), cmp_vec(g, key, "pI", r$pI, ref$pI, 1e-12), cmp_vec(g, key, "NF", r$NF, ref$NF, 0),
+    cmp_vec(g, key, "tau2_DL", r$tau2_DL, ref$tau2_DL, 1e-9), cmp_vec(g, key, "D2_internal", r$D2_internal, ref$D2_internal, 1e-9),
+    cmp_vec(g, key, "D2_reml", D2TAB[[s]][["d2"]], ref$D2_reml, 1e-8), cmp_vec(g, key, "RIS_used", r$RIS_used, ref$RIS_used, 0))
+  if (nrow(rl) == nrow(tl)) {
+    CMP[[length(CMP) + 1L]] <- rbind(
+      cmp_vec(g, key, "z_fixed", rl$z_fixed, tl$z_fixed, 1e-8), cmp_vec(g, key, "outcome_fixed", rl$outcome_fixed, tl$outcome_fixed, 1e-8),
+      cmp_vec(g, key, "z_random", rl$z_random, tl$z_random, 1e-8), cmp_vec(g, key, "outcome_random", rl$outcome_random, tl$outcome_random, 1e-8),
+      cmp_vec(g, key, "naive_lo", rl$naiveCIrandom_lower, tl$naive_lo, 1e-8), cmp_vec(g, key, "naive_hi", rl$naiveCIrandom_upper, tl$naive_hi, 1e-8))
+  }
+  g <- "seq"
+  CMP[[length(CMP) + 1L]] <- rbind(
+    cmp_vec(g, key, "root", r$root, ref$root, 2e-3), cmp_vec(g, key, "SMA_HARIS", r$SMA_HARIS, ref$SMA_HARIS, 2e-3 * ref$SMA_HARIS), cmp_vec(g, key, "n_rows", nrow(rl), nrow(tl), 0),
+    cmp_vec(g, key, "stop_time", r$stop_time, ref$stop_time, 0),
+    data.frame(group = g, cfg = key, item = "stop_direction", idx = NA_integer_, got = NA_real_, tgt = NA_real_, tol = 0, ok = identical(as.character(r$stop_direction), as.character(ref$stop_direction)),
+               note = paste(r$stop_direction, "vs", ref$stop_direction), stringsAsFactors = FALSE))
+  if (nrow(rl) == nrow(tl)) {
+    CMP[[length(CMP) + 1L]] <- rbind(
+      cmp_vec(g, key, "sma_timing", rl$sma_timing, tl$sma_timing, 2e-3), cmp_vec(g, key, "upper", nz_bound(rl$upper), nz_bound(tl$upper), 2e-3),
+      cmp_vec(g, key, "fut_upper", nz_bound(rl$fut_upper), nz_bound(tl$fut_upper), 2e-3),
+      cmp_vec(g, key, "tsa_lo", rl$TSAadjCIrandom_lower, tl$tsa_lo, 2e-3), cmp_vec(g, key, "tsa_hi", rl$TSAadjCIrandom_upper, tl$tsa_hi, 2e-3))
+  }
+  rows_a <- which(is.finite(suppressWarnings(as.numeric(rl$upper))))   # every analysis look with an efficacy bound, including a removed look-1 bound (RTSA value 20)
+  if (length(rows_a) >= 2L) {
+    pr <- check_R(as.numeric(rl$sma_timing[rows_a]), as.numeric(rl$upper[rows_a]), nz_bound(rl$fut_upper[rows_a]), abs(qnorm(0.025) + qnorm(PARS[[pn]][["beta"]])), 0.025, PARS[[pn]][["beta"]], r$root, side = 2L)
+    CMP[[length(CMP) + 1L]] <- rbind(
+      data.frame(group = "prop", cfg = key, item = "c_eff", idx = NA_integer_, got = pr[["c_eff"]], tgt = 0, tol = 1e-3, ok = pr[["c_eff"]] <= 1e-3, note = "", stringsAsFactors = FALSE),
+      data.frame(group = "prop", cfg = key, item = "c_fut", idx = NA_integer_, got = pr[["c_fut"]], tgt = 0, tol = 1e-3, ok = pr[["c_fut"]] <= 1e-3, note = "", stringsAsFactors = FALSE),
+      data.frame(group = "prop_info", cfg = key, item = "d_eff_relative", idx = NA_integer_, got = pr[["d_eff"]], tgt = 0, tol = Inf, ok = TRUE, note = "information only", stringsAsFactors = FALSE),
+      data.frame(group = "prop_info", cfg = key, item = "d_fut_relative", idx = NA_integer_, got = pr[["d_fut"]], tgt = 0, tol = Inf, ok = TRUE, note = "information only", stringsAsFactors = FALSE))
+  } else CMP[[length(CMP) + 1L]] <- data.frame(group = "prop", cfg = key, item = "too_few_analysis_rows", idx = NA_integer_, got = length(rows_a), tgt = NA_real_, tol = NA_real_, ok = FALSE, note = "fewer than 2 analysis looks with an upper bound", stringsAsFactors = FALSE)
+}
+CMP <- do.call(rbind, CMP); rownames(CMP) <- NULL; CMP$diff <- CMP$got - CMP$tgt
+con <- file(file.path(OUT_DIR, "AT9_COMPARISON_v02.csv"), open = "wb"); write.csv(CMP, con, row.names = FALSE, eol = "\n"); close(con)   # binary mode: LF on Windows too
+sm <- aggregate(ok ~ group, data = CMP, FUN = function(z) c(n = length(z), fail = sum(!z))); print(sm)
+```
+
+```{r rtsa_error_diag}
+# v02 diagnostic for the configurations on which RTSA returned an error: scans RTSA's own root function inf_warp (internal; accessed with :::) over a grid of design roots x, with RTSA's own alpha boundaries.
+# NA in f means that inf_warp itself raised an error at that x. Timings are those of RTSA's own design call (looks with timing <= 1, then a final look at 1); RIS is taken from the Python reference because RTSA returned none for these cells. Evidence only; a failure of this chunk is recorded, never fatal.
+diag_rows <- tryCatch({
+  errs <- runs_tab[runs_tab$status != "OK", c("set", "par", "variant")]; out <- list()
+  for (i in seq_len(nrow(errs))) {
+    s <- errs$set[i]; pn <- errs$par[i]; vn <- errs$variant[i]; beta <- PARS[[pn]][["beta"]]
+    ris <- TGT_RUNS$RIS_used[TGT_RUNS$set == s & TGT_RUNS$par == pn & TGT_RUNS$variant == vn]
+    dd <- get_set(s); tm <- cumsum(dd$nI + dd$nC) / ris; tm <- tm[tm <= 1]; if (max(tm) < 1) tm <- c(tm, 1)
+    ab <- RTSA:::alpha_boundary(inf_frac = tm, side = 2, alpha = 0.05, beta = beta, es_alpha = "esOF", type = "design", design_R = NULL)
+    delta <- abs(qnorm(0.05 / 2) + qnorm(beta)); xs <- seq(0.90, 1.60, by = 0.01)
+    for (rm_bs in 0:2) {
+      f <- vapply(xs, function(x) tryCatch(RTSA:::inf_warp(x, alpha_boundaries = ab, rm_bs = rm_bs, side = 1, delta = delta, beta = beta, timing = tm, es_beta = "esOF"), error = function(e) NA_real_), numeric(1))
+      out[[length(out) + 1L]] <- data.frame(set = s, par = pn, variant = vn, rm_bs = rm_bs, x = xs, f = f, n_looks = length(tm), last_timing = tm[length(tm)], note = "", stringsAsFactors = FALSE)
+    }
+  }
+  if (length(out)) do.call(rbind, out) else data.frame(set = NA, par = NA, variant = NA, rm_bs = NA, x = NA, f = NA, n_looks = NA, last_timing = NA, note = "no configuration with an RTSA error", stringsAsFactors = FALSE)
+}, error = function(e) data.frame(set = NA, par = NA, variant = NA, rm_bs = NA, x = NA, f = NA, n_looks = NA, last_timing = NA, note = gsub("[,\n\r\"]", " ", conditionMessage(e)), stringsAsFactors = FALSE))
+con <- file(file.path(OUT_DIR, "AT9_RTSA_ERROR_DIAG_v02.csv"), open = "wb"); write.csv(diag_rows, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("[rtsa_error_diag] %d diagnostic row(s) written\n", nrow(diag_rows)))
+```
+
+```{r manifest}
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT9_TSA.txt"))
+files <- list.files(OUT_DIR, pattern = "^AT9_R_.*_v02\\.csv$|^AT9_COMPARISON_v02\\.csv$|^AT9_RTSA_.*_v02\\.csv$", full.names = TRUE)
+man <- sprintf("%s | %s | %d bytes | sha256 %s | %s | metafor %s | RTSA %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(files), file.size(files), vapply(files, sha_file, ""), R.version.string,
+               as.character(packageVersion("metafor")), as.character(packageVersion("RTSA")))
+writeLines(man, file.path(OUT_DIR, "AT9_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat(man, sep = "\n")
+```
+
+```{r guards}
+# Guards (b) definitional, (c) sequential-design vs Python reference, (d) property check. Tolerances were fixed before the first R run (spec: AT9_SPEC_v01.md): definitional 1e-8 to 1e-12; sequential 2e-3; property 1e-3 on the cumulative scale.
+# The sequential comparison covers the ANALYSIS mode of RTSA (root from RTSA's own design call, timing replacement, three futility passes), which the Python engine validated only through the design-mode golden values; a failure here
+# is therefore a finding to report, not an instruction to adjust data or tolerances.
+bad_b <- CMP[CMP$group == "defn" & !CMP$ok, ]; bad_c <- CMP[CMP$group == "seq" & !CMP$ok, ]; bad_d <- CMP[CMP$group == "prop" & !CMP$ok, ]
+cat(sprintf("[summary] defn: %d of %d fail | seq: %d of %d fail | prop: %d of %d fail\n", nrow(bad_b), sum(CMP$group == "defn"), nrow(bad_c), sum(CMP$group == "seq"), nrow(bad_d), sum(CMP$group == "prop")))
+if (nrow(bad_b)) guard_fail("guard_b", bad_b, sprintf("definitional guard failed for %d comparisons", nrow(bad_b)))
+cat("[guard b] OK: definitional quantities (pC, pI, NF, tau2, D2, RIS, per-look estimates and naive CIs) reproduce the independent Python reference\n")
+# v02: two comparisons failed the pre-fixed 2e-3 tolerance in the Python-side re-check of run 1 (efficacy bound at look 2 of main/P10_80/V1 and V2, deep tail where the spending increment is about 2e-8). They are reported as findings, not as passes; the tolerance is unchanged. Any OTHER failing comparison stops the render.
+KNOWN_SEQ_FAIL <- c("main|P10_80|V1|upper|2", "main|P10_80|V2|upper|2")
+bad_c$id <- paste(bad_c$cfg, bad_c$item, bad_c$idx, sep = "|")
+known_c <- bad_c[bad_c$id %in% KNOWN_SEQ_FAIL, ]; new_c <- bad_c[!(bad_c$id %in% KNOWN_SEQ_FAIL), ]
+if (nrow(new_c)) guard_fail("guard_c_seq", new_c, sprintf("sequential guard failed for %d comparisons that are not among the recorded findings of run 1", nrow(new_c)))
+cat(sprintf("[guard c, sequential] %d recorded finding(s) of run 1 fail the 2e-3 tolerance (tolerance unchanged; reported, not passed); no other sequential comparison fails\n", nrow(known_c)))
+if (nrow(known_c)) print(known_c[, c("cfg", "item", "idx", "got", "tgt", "diff", "tol")], row.names = FALSE)
+if (nrow(bad_d)) guard_fail("guard_d", bad_d, sprintf("property guard failed for %d comparisons", nrow(bad_d)))
+cat("[guard d] OK: RTSA boundaries satisfy the spending identities (cumulative scale, 1e-3)\n")
+cat(sprintf("[AT9 v02 verdict] RTSA completed %d of 12 configurations (%d recorded RTSA error(s)) | definitional %d of %d comparisons pass | sequential %d of %d pass (%d recorded finding(s) fail) | property %d of %d pass\n",
+            sum(runs_tab$status == "OK"), sum(runs_tab$status != "OK"), sum(CMP$group == "defn" & CMP$ok), sum(CMP$group == "defn"), sum(CMP$group == "seq" & CMP$ok), sum(CMP$group == "seq"), nrow(known_c),
+            sum(CMP$group == "prop" & CMP$ok), sum(CMP$group == "prop")))
+```

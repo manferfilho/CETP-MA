@@ -1,0 +1,425 @@
+---
+title: "AT12: figures (forest plots, meta-regression, TSA, PRISMA flow diagram) and the exploratory HDL-C model"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Figures: forest plots of MACE and of all-cause death in the main set, meta-regression on achieved LDL-C, trial sequential analysis, and the PRISMA 2020 flow diagram; and the exploratory HDL-C model. Reads inputs of AT8 and AT11, the looks table that AT9 wrote, `inputs/AT12_HDL_INPUT_v01.csv` (sources in `inputs/AT12_HDL_RAW_v01.csv`) and `inputs/AT12_PRISMA_COUNTS_v01.csv`; writes figures to `FIGURES/` and tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts); guard (b) checks that no drawn text leaves the figure and re-reads the exported PNG; guard (c) compares every drawn or written value with the reproduction targets hardcoded in this file. A guard that fails stops the run and writes a diagnostic file to `RENDER_LOGS/`.
+
+```{r}
+#| label: seed
+set.seed(20260902)
+# No step in this document is stochastic (REML, Knapp-Hartung and drawing are deterministic). Seed declared by DP-11 (D4).
+```
+
+```{r}
+#| label: house
+root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+if (!nzchar(root)) root <- Sys.getenv("AT12_PROJECT_DIR", unset = "")
+if (!nzchar(root)) { root <- normalizePath(getwd(), winslash = "/"); while (!file.exists(file.path(root, "CETP-MA.Rproj")) && dirname(root) != root) root <- dirname(root) }
+stopifnot(file.exists(file.path(root, "CETP-MA.Rproj")))
+Sys.setenv(CETP_PROJECT_DIR = root)
+source(file.path(root, "analysis", "common", "HOUSE_FUNCTIONS_v02.R"), encoding = "UTF-8")
+stopifnot(HOUSE_VERSION == "HOUSE_FUNCTIONS_v02")
+HOUSE_HR_SIDE <- c(left = "Favors CETP inhibitor", right = "Favors placebo")   # successor of 2026-12-22: American spelling in the drawn text; the house file itself is unchanged
+library(metafor)
+ANALYSIS <- "AT12_FIGURES"
+STEP_DIR <- file.path(PROJECT_DIR, "analysis", "AT12_figures")
+stopifnot(dir.exists(STEP_DIR))
+FIG_DIR <- file.path(STEP_DIR, "FIGURES"); LOG_DIR <- file.path(STEP_DIR, "RENDER_LOGS"); ANALYSIS_DIR <- STEP_DIR   # figures, logs and session information go to the folder of this step
+dir.create(FIG_DIR, showWarnings = FALSE); dir.create(LOG_DIR, showWarnings = FALSE); dir.create(file.path(STEP_DIR, "R_OUT"), showWarnings = FALSE)
+STEPS_DIR <- file.path(PROJECT_DIR, "analysis")
+zc <- 1.959964   # SAP 1.3
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)
+sha <- function(p) file_hash(p)
+```
+
+## Inputs and guard (a)
+
+```{r}
+#| label: data
+F_PAIR <- file.path(STEPS_DIR, "AT8_sensitivity_bayes", "inputs", "AT8_INPUT_v02.csv")
+F_REG  <- file.path(STEPS_DIR, "AT11_metaregression", "inputs", "AT11_INPUT_v01.csv")
+F_TSA  <- file.path(STEPS_DIR, "AT9_trial_sequential", "R_OUT", "AT9_R_LOOKS_v02.csv")
+F_HDL  <- file.path(STEP_DIR, "inputs", "AT12_HDL_INPUT_v01.csv")
+F_PRISMA <- file.path(STEP_DIR, "inputs", "AT12_PRISMA_COUNTS_v01.csv")
+SHAS <- c(pair = "407143b6cc5aeb63a2bd2ab97df9d48ba041e954ff19a0a1a693d89102225a4f", reg = "cafffaa0ffbf5362e1cc049322303d4e44372454cfd9a04c43342dcd014f2eb6", tsa = "ee0722712d79cfe4de09cb85f7b500bb7f38a07928861dd2195cac91f193a681", hdl = "03fa9070e8bb0e6669691e7e370e7423c459da15d9a8fabe07d86bddae647c9a")
+got <- c(pair = sha(F_PAIR), reg = sha(F_REG), tsa = sha(F_TSA), hdl = sha(F_HDL))
+if (!all(got == SHAS)) guard_fail(ANALYSIS, "guard_a_sha", data.frame(file = names(SHAS), expected = SHAS, found = got), "an input file differs from the one this QMD was written for")
+pair <- read.csv(F_PAIR, colClasses = "character", na.strings = character(0))
+MAIN <- c("ILLUMINATE", "dal-OUTCOMES", "ACCELERATE", "REVEAL", "dal-GenE")   # chronological order of the primary publications
+DRUG <- c("ILLUMINATE" = "torcetrapib", "dal-OUTCOMES" = "dalcetrapib", "ACCELERATE" = "evacetrapib", "REVEAL" = "anacetrapib", "dal-GenE" = "dalcetrapib")
+get_oc <- function(oc) {
+  x <- pair[pair$outcome == oc & pair$trial %in% MAIN & pair$usable == "1", ]
+  x <- x[match(MAIN, x$trial), ]; stopifnot(!anyNA(x$trial))
+  x$HR <- as.numeric(x$hr); x$lo <- as.numeric(x$ci_lo); x$hi <- as.numeric(x$ci_hi)
+  x$yi <- log(x$HR); x$sei <- (log(x$hi) - log(x$lo)) / (2 * zc); x$drug <- DRUG[x$trial]; x
+}
+mace <- count_guard(get_oc("MACE"), key = "trial", expect_k = 5, expect_N = 79626, expect_events = 7743, n_cols = c("n_cetp", "n_control"),
+                    event_cols = c("events_cetp", "events_control"), analysis = ANALYSIS, label = "main set, MACE")
+death <- count_guard(get_oc("DEATH"), key = "trial", expect_k = 5, expect_N = 79626, expect_events = 3750, n_cols = c("n_cetp", "n_control"),
+                     event_cols = c("events_cetp", "events_control"), analysis = ANALYSIS, label = "main set, all-cause death")
+reg <- read.csv(F_REG, colClasses = "character", na.strings = character(0)); rownames(reg) <- reg$trial
+stopifnot(nrow(reg) == 5, setequal(reg$trial, MAIN))
+tsa <- read.csv(F_TSA, stringsAsFactors = FALSE)
+tsa <- tsa[tsa$set == "main" & tsa$par == "P15_90" & tsa$variant == "V1", ]; tsa <- tsa[order(tsa$row), ]
+stopifnot(nrow(tsa) == 6)
+hdl <- read.csv(F_HDL, colClasses = "character", na.strings = character(0)); rownames(hdl) <- hdl$trial
+stopifnot(nrow(hdl) == 5, setequal(hdl$trial, MAIN))
+# v02, Figure 5: PRISMA counts. Guard (a): sha256, hardcoded values and the PRISMA identities.
+PRISMA_SHA <- "dfb652b0b82879650cb2328f6bb351273f7c49ef96b07c49a634ff1aa5fcc453"
+if (sha(F_PRISMA) != PRISMA_SHA) guard_fail(ANALYSIS, "guard_a_sha", data.frame(file = F_PRISMA, expected = PRISMA_SHA, found = sha(F_PRISMA)), "PRISMA input differs from the one this QMD was written for")
+pr <- read.csv(F_PRISMA, stringsAsFactors = FALSE); P <- setNames(as.integer(pr$value), pr$item)
+P_EXPECT <- c(db_total = 17200L, dup_db = 8925L, screened = 8275L, excl_records = 7922L, reports = 353L, reg_total = 632L, reg_unique = 245L, studies_ctgov = 163L, st_excluded = 149L, included = 11L, main_synthesis = 5L)
+p_ok <- c(nrow(pr) == 41L, P[["st_excluded"]] + P[["st_ongoing"]] + P[["st_unobtainable"]] == P[["studies_ctgov"]] - P[["included"]], !anyNA(P), P[names(P_EXPECT)] == P_EXPECT,
+          P[["db_sep"]] + P[["db_nov"]] == P[["db_total"]], P[["db_total"]] - P[["dup_db"]] == P[["screened"]], P[["screened"]] - P[["excl_tiab"]] - P[["excl_notstudy"]] == P[["reports"]],
+          P[["rep_included"]] + P[["rep_excluded"]] + P[["rep_ongoing"]] + P[["rep_unobtainable"]] + P[["rep_unattributed"]] == P[["reports"]],
+          P[["ex_notrct"]] + P[["ex_comparison"]] + P[["ex_duration"]] + P[["ex_outcome"]] == P[["st_excluded"]],
+          P[["included"]] + P[["st_excluded"]] + P[["st_ongoing"]] + P[["st_unobtainable"]] == P[["studies_ctgov"]], P[["inc_main"]] + P[["inc_s1"]] + P[["inc_s5"]] == P[["included"]],
+          P[["reg_ctgov"]] + P[["reg_ictrp"]] + P[["reg_euctr"]] + P[["reg_ctis"]] + P[["reg_embase"]] == P[["reg_total"]], P[["reg_total"]] - P[["dup_reg"]] == P[["reg_unique"]],
+          P[["reg_ctgov"]] + P[["reg_other"]] == P[["reg_unique"]], P[["regmap_dup"]] + P[["regmap_notcetp"]] + P[["regmap_define"]] + P[["regmap_phase1"]] == P[["reg_other"]])
+if (!all(p_ok)) guard_fail(ANALYSIS, "guard_a_prisma", data.frame(check = seq_along(p_ok), ok = p_ok), "PRISMA counts or identities differ from those this QMD was written for")
+```
+
+## Models and guard (c)
+
+```{r}
+#| label: models
+fit_main <- function(x) rma(yi = yi, sei = sei, data = x, method = "REML", test = "knha", slab = trial, control = ctl_reml)
+res_m <- fit_main(mace); res_d <- fit_main(death)
+pi_k2 <- function(res) { tp <- qt(0.975, res$k - 2); s <- sqrt(res$tau2 + res$se^2); exp(as.numeric(res$b) + c(-1, 1) * tp * s) }   # AT6/AT7 contract D-Q2: t(k-2)
+pim <- pi_k2(res_m); pid <- pi_k2(res_d)
+# (i) the AT7 R run (R_OUT/AT7_R_POOLED_v02.csv, main set); AT7 used qnorm(0.975) for the SE where this QMD uses 1.959964 (SAP 1.3): effect up to 1.3e-8
+#     on the death PI (computed in Python before the run), so the tolerance against AT7 is 1e-7
+assert_repro("MACE pooled HR",   exp(as.numeric(res_m$b)), 1.0074099693, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("MACE CI lower",    exp(res_m$ci.lb),         0.8536806774, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("MACE CI upper",    exp(res_m$ci.ub),         1.1888225576, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("MACE tau2",        res_m$tau2,               0.0133420946, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("MACE PI lower",    pim[1],                   0.6660969655, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("MACE PI upper",    pim[2],                   1.5236142766, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("Death pooled HR",  exp(as.numeric(res_d$b)), 1.0104637604, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("Death CI lower",   exp(res_d$ci.lb),         0.7861036166, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("Death CI upper",   exp(res_d$ci.ub),         1.2988580507, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("Death tau2",       res_d$tau2,               0.0205676647, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("Death PI lower",   pid[1],                   0.5891011657, tol = 1e-7, analysis = ANALYSIS)
+assert_repro("Death PI upper",   pid[2],                   1.7332116632, tol = 1e-7, analysis = ANALYSIS)
+# (ii) the AT11 R run, model L1 (R_OUT/AT11_R_MODELS_v01.csv)
+L1 <- c("dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL")
+dl1 <- data.frame(trial = L1, yi = log(as.numeric(reg[L1, "hr"])), sei = (log(as.numeric(reg[L1, "ci_hi"])) - log(as.numeric(reg[L1, "ci_lo"]))) / (2 * zc), delta = as.numeric(reg[L1, "ldl_sap_unit"]))
+res_l1 <- rma(yi = yi, sei = sei, mods = ~ delta, data = dl1, method = "REML", test = "knha", control = ctl_reml)
+assert_repro("L1 b0",   as.numeric(coef(res_l1))[1], -0.0563682074, tol = 1e-8, analysis = ANALYSIS)
+assert_repro("L1 b1",   as.numeric(coef(res_l1))[2], -0.0556619203, tol = 1e-8, analysis = ANALYSIS)
+assert_repro("L1 tau2", res_l1$tau2,                 0.0053875916, tol = 1e-8, analysis = ANALYSIS)
+# (iii) the AT9 R run (R_OUT/AT9_R_LOOKS_v02.csv, main, RRR 15%, power 90%, V1): values read back, compared with the values printed there
+assert_repro("TSA final cumulative Z", tsa$z_random[5], 0.1248116840, tol = 1e-9, analysis = ANALYSIS)
+assert_repro("TSA information fraction at the last look", tsa$sma_timing[5], 0.7393108827, tol = 1e-9, analysis = ANALYSIS)
+assert_repro("TSA final analysis timing (RTSA root)", tsa$sma_timing[6], 1.0810343799, tol = 1e-9, analysis = ANALYSIS)   # static review E1: RTSA places the final analysis at timing = root, i.e. at the sequentially adjusted RIS
+# (iv) SAP 4.5 exploratory HDL-C models against the Python reference (reference/REF_AT12_HDL_v01.csv); relative 1e-6 with a 1e-10 floor
+TGT_HDL <- read.csv(text = "model,trials,k,df,tau2,b0,se_b0,b1,se_b1,b1_ci_lo,b1_ci_hi,p_b1,QE,QEp,I2_res,s2w
+H1,dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,4,2,0.00576216283558,-0.0456659174609,0.0943892678068,6.88123156925e-05,0.00105346161037,-0.00446386715786,0.00460149178924,0.953860838179,6.44175590951,0.0399199949215,69.7032340574,1.02565345755
+H2,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,5,3,0.0196852216208,0.0039162890601,0.140663306442,6.00151847445e-05,0.00168121404837,-0.00529035825189,0.00541038862138,0.973765990348,18.9543684016,0.000279403110914,87.0566056016,1.0396875065
+H3,dal-GenE;ACCELERATE;REVEAL,3,1,0.00139197960693,-0.17762716299,0.106129742315,0.0011348923063,0.00101305541529,-0.0117371972095,0.0140069818221,0.463928010114,1.7629397297,0.18425826223,43.2765633928,1
+H4,ILLUMINATE;dal-GenE;ACCELERATE;REVEAL,4,2,0.030928574938,-0.0323703544379,0.220199750001,0.000405917176677,0.00239840721862,-0.00991359618957,0.0107254305429,0.881173961385,18.3788015261,0.000102116038083,92.3077890316,1.03531843677", stringsAsFactors = FALSE)
+HSETS <- list(H1 = c("dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL"), H2 = c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL"),
+              H3 = c("dal-GenE", "ACCELERATE", "REVEAL"), H4 = c("ILLUMINATE", "dal-GenE", "ACCELERATE", "REVEAL"))
+hdl_rows <- list()
+for (m in names(HSETS)) {
+  tr <- HSETS[[m]]
+  dh <- data.frame(yi = log(as.numeric(hdl[tr, "hr"])), sei = (log(as.numeric(hdl[tr, "ci_hi"])) - log(as.numeric(hdl[tr, "ci_lo"]))) / (2 * zc), delta = as.numeric(hdl[tr, "hdl_pct_diff"]))
+  f <- rma(yi = yi, sei = sei, mods = ~ delta, data = dh, method = "REML", test = "knha", control = ctl_reml)
+  hdl_rows[[m]] <- data.frame(model = m, trials = paste(tr, collapse = ";"), k = length(tr), df = length(tr) - 2L, tau2 = f$tau2, b0 = coef(f)[[1]], se_b0 = f$se[1], b1 = coef(f)[[2]], se_b1 = f$se[2],
+                              b1_ci_lo = f$ci.lb[2], b1_ci_hi = f$ci.ub[2], p_b1 = f$pval[2], QE = f$QE, QEp = f$QEp, I2_res = f$I2, s2w = f$s2w, stringsAsFactors = FALSE)
+}
+hdl_tab <- do.call(rbind, hdl_rows); rownames(hdl_tab) <- NULL
+stopifnot(nrow(TGT_HDL) == 4, identical(TGT_HDL$model, hdl_tab$model), identical(TGT_HDL$trials, hdl_tab$trials))
+for (i in seq_len(nrow(TGT_HDL))) for (nm in c("tau2", "b0", "se_b0", "b1", "se_b1", "b1_ci_lo", "b1_ci_hi", "p_b1", "QE", "QEp", "I2_res", "s2w")) {
+  tg <- TGT_HDL[[nm]][i]; tl <- if (nm %in% c("tau2", "p_b1", "QEp")) 1e-7 else if (nm == "I2_res") 1e-5 else max(1e-10, 1e-6 * abs(tg))
+  assert_repro(paste(TGT_HDL$model[i], nm), hdl_tab[[nm]][i], tg, tol = tl, analysis = ANALYSIS)
+}
+print(hdl_tab, digits = 5)
+rt <- repro_table(); con <- file(file.path(STEP_DIR, "R_OUT", "AT12_REPRO_v06.csv"), open = "wb"); write.csv(rt, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("[guard c] %d of %d reproduced\n", sum(rt$pass), nrow(rt)))
+```
+
+## Figure 1 and 2: forest plots, main set (D6, D8 to D11)
+
+```{r}
+#| label: forest-fun
+make_forest <- function(x, res, pi, title, foot_extra) {
+  force(x); force(res); force(pi)
+  function() {
+    k <- res$k; wi <- as.numeric(weights(res))
+    est_text <- sprintf("%.2f [%.2f; %.2f]", x$HR, x$lo, x$hi); wt_text <- sprintf("%.1f%%", wi)
+    en_cetp <- sprintf("%s/%s", x$events_cetp, x$n_cetp); en_ctrl <- sprintf("%s/%s", x$events_control, x$n_control)
+    est_overall <- sprintf("%.2f [%.2f; %.2f]", exp(as.numeric(res$b)), exp(res$ci.lb), exp(res$ci.ub))
+    w_sqrt <- sqrt(wi); w_range <- max(w_sqrt) - min(w_sqrt)
+    w_norm <- if (w_range > 0) (w_sqrt - min(w_sqrt)) / w_range else rep(0.5, length(w_sqrt))
+    psize_vec <- HOUSE_PSIZE[1] + diff(HOUSE_PSIZE) * w_norm
+    # D11 ticks from {0.5, 0.7, 1, 1.5, 2}; a CI beyond 2 (ILLUMINATE, all-cause death) is drawn by metafor as an arrow at the axis limit (decision AT12-D2)
+    ticks <- hr_ticks(pmax(c(x$lo, exp(res$ci.lb), pi[1]), 0.5), pmin(c(x$hi, exp(res$ci.ub), pi[2]), 2))
+    at_log <- log(ticks); alim <- range(at_log); graph_range <- diff(alim)
+    text_area <- max(graph_range * 2.0, 1.6)
+    xlim <- c(alim[1] - text_area, alim[2] + graph_range * 0.10)
+    x0 <- xlim[1] + 0.02 * text_area
+    x_trial <- x0; x_drug <- x0 + 0.193 * text_area; x_en_c <- x0 + 0.426 * text_area; x_en_p <- x0 + 0.555 * text_area; x_hr <- x0 + 0.635 * text_area; x_wt <- x0 + 0.892 * text_area
+    step <- HOUSE_ROW_STEP; rows <- seq(k, by = -step, length.out = k)
+    row_overall <- min(rows) - 0.20; row_pi <- row_overall - 0.09
+    ylim <- c(row_overall - 0.62, rows[1] + 0.95)
+    oldmar <- par("mar"); par(mar = c(5.0, 4, 1.8, 1.8)); oldxpd <- par("xpd"); par(xpd = NA)
+    forest(res, rows = rows, ylim = ylim, xlim = xlim, alim = alim, atransf = exp, annotate = FALSE, header = FALSE, addfit = FALSE, refline = NA,
+           lty = c(1, 0, 0), pch = HOUSE_PCH, psize = psize_vec, cex = HOUSE_CEX[["body"]], xaxt = "n", xlab = "", bty = "n", textpos = c(x_trial, xlim[2]))
+    usr <- par("usr")
+    axis(1, at = at_log, labels = as.character(ticks), cex.axis = HOUSE_CEX[["body"]], lwd = 0, lwd.ticks = 1, gap.axis = -1)
+    g_segments(min(at_log), usr[3], max(at_log), usr[3], label = "axis line", lwd = 1)
+    g_segments(0, usr[3], 0, rows[1] + 0.10, label = "reference line HR = 1", col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+    g_mtext(HOUSE_HR_XLAB, side = 1, line = 1.9, at = mean(alim), cex = HOUSE_CEX[["body"]])
+    gap <- 0.07 * graph_range
+    g_mtext(HOUSE_HR_SIDE[["left"]], side = 1, at = -gap, adj = 1, line = 3.1, cex = HOUSE_CEX[["subheader"]])
+    g_mtext(HOUSE_HR_SIDE[["right"]], side = 1, at = gap, adj = 0, line = 3.1, cex = HOUSE_CEX[["subheader"]])
+    for (i in seq_len(k)) {
+      g_text(x_drug, rows[i], x$drug[i], pos = 4, cex = HOUSE_CEX[["body"]])
+      g_text(x_en_c, rows[i], en_cetp[i], adj = c(0.5, 0.35), cex = HOUSE_CEX[["subheader"]])
+      g_text(x_en_p, rows[i], en_ctrl[i], adj = c(0.5, 0.35), cex = HOUSE_CEX[["subheader"]])
+      g_text(x_hr, rows[i], est_text[i], pos = 4, cex = HOUSE_CEX[["body"]])
+      g_text(x_wt, rows[i], wt_text[i], adj = c(0.5, 0.35), cex = HOUSE_CEX[["body"]])
+    }
+    top_y <- rows[1] + 0.20; top_y2 <- rows[1] + 0.35
+    g_text(x_trial, top_y, "Trial", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_drug, top_y, "Drug", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_en_c, top_y2, "CETP inhibitor", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_p, top_y2, "Placebo", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_c, top_y, "Events/N", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_p, top_y, "Events/N", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_hr, top_y, "HR [95% CI]", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_wt, top_y, "Weight", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(mean(xlim), rows[1] + 0.60, title, font = 2, cex = HOUSE_CEX[["title"]])
+    par(xpd = FALSE); clip(alim[1], alim[2], usr[3], usr[4])
+    addpoly(res, row = row_overall, col = HOUSE_COL_DIAMOND_FILL, border = HOUSE_COL_DIAMOND_BORDER, mlab = "", annotate = FALSE, cex = HOUSE_CEX[["body"]])
+    pl <- pmax(log(pi), alim[1]); pl[2] <- min(log(pi[2]), alim[2])
+    segments(pl[1], row_pi, pl[2], row_pi, lwd = 1.5, col = HOUSE_COL_DIAMOND_BORDER)   # D6: PI bar beneath the diamond
+    do.call("clip", as.list(usr)); par(xpd = NA)
+    g_text(pl[1], row_pi, "PI", pos = 2, cex = HOUSE_CEX[["subheader"]], col = HOUSE_COL_DIAMOND_BORDER)
+    g_text(x_trial, row_overall, "Total (95% CI)", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_en_c, row_overall, sprintf("%d/%d", sum(as.integer(x$events_cetp)), sum(as.integer(x$n_cetp))), adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_p, row_overall, sprintf("%d/%d", sum(as.integer(x$events_control)), sum(as.integer(x$n_control))), adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_hr, row_overall, est_overall, pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_wt, row_overall, "100.0%", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["body"]])
+    p_het <- ifelse(res$QEp < 0.0001, "P < 0.0001", sprintf("P = %.4f", res$QEp))
+    het_str <- sprintf("Heterogeneity: Tau\u00B2 = %.4f; Q = %.2f, df = %d (%s); I\u00B2 = %.1f%%", res$tau2, res$QE, res$k - 1, p_het, res$I2)
+    p_ov <- ifelse(res$pval < 0.0001, "P < 0.0001", sprintf("P = %.2f", res$pval))
+    test_str <- sprintf("Test for overall effect (HKSJ): t = %.2f, df = %d (%s)", res$zval, res$ddf, p_ov)
+    pi_str <- sprintf("Prediction interval (t, k - 2 df): %.2f to %.2f. %s", pi[1], pi[2], foot_extra)
+    g_text(x_trial, row_overall - 0.22, het_str, pos = 4, cex = HOUSE_CEX[["footnote"]])
+    g_text(x_trial, row_overall - 0.32, test_str, pos = 4, cex = HOUSE_CEX[["footnote"]])
+    g_text(x_trial, row_overall - 0.42, pi_str, pos = 4, cex = HOUSE_CEX[["footnote"]])
+    par(xpd = oldxpd); par(mar = oldmar); invisible(NULL)
+  }
+}
+FOOT <- "REVEAL: rate ratio."
+draw_f1 <- make_forest(mace, res_m, pim, "Trial-defined MACE, main set", FOOT)
+draw_f2 <- make_forest(death, res_d, pid, "All-cause death, main set", FOOT)
+```
+
+```{r}
+#| label: forest-mace
+#| fig-width: 10
+#| fig-height: 5
+geom_reset("AT12_F1"); draw_f1(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+```{r}
+#| label: forest-death
+#| fig-width: 10
+#| fig-height: 5
+geom_reset("AT12_F2"); draw_f2(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+## Figure 3: meta-regression on achieved LDL-C (SAP 4.1, 4.2; model L1)
+
+```{r}
+#| label: metareg-fun
+draw_f3 <- function() {
+  xr <- c(-0.85, 0.10); yt <- c(0.7, 1, 1.5); yr <- log(c(0.65, 1.6))
+  oldmar <- par("mar"); par(mar = c(5.0, 5.0, 3.0, 1.8))
+  plot(NA, xlim = xr, ylim = yr, xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n")
+  axis(1, at = seq(-0.8, 0, by = 0.2), labels = sprintf("%.1f", seq(-0.8, 0, by = 0.2)), cex.axis = HOUSE_CEX[["body"]])
+  axis(2, at = log(yt), labels = as.character(yt), las = 1, cex.axis = HOUSE_CEX[["body"]])
+  g_mtext("Achieved LDL-C difference, CETP inhibitor minus placebo (mmol/L)", side = 1, line = 2.6, cex = HOUSE_CEX[["body"]])
+  mtext("Hazard ratio for MACE (log scale)", side = 2, line = 3.4, cex = HOUSE_CEX[["body"]])
+  g_segments(xr[1], 0, xr[2], 0, label = "reference line HR = 1", col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+  gx <- seq(-0.80, 0.05, by = 0.01); pp <- predict(res_l1, newmods = gx)
+  polygon(c(gx, rev(gx)), c(pp$ci.lb, rev(pp$ci.ub)), col = adjustcolor(HOUSE_COL_DIAMOND_FILL, 0.35), border = NA)
+  lines(gx, pp$pred, col = HOUSE_COL_DIAMOND_BORDER, lwd = 2)
+  b_ctt <- -log(0.78); lines(c(-0.80, 0), b_ctt * c(-0.80, 0), lty = 2, lwd = 1.5, col = "grey30")   # SAP 4.2: CTT, dashed, through the origin
+  w <- 1 / (dl1$sei^2 + res_l1$tau2); cx <- 1.6 + 2.4 * sqrt(w / max(w))
+  points(dl1$delta, dl1$yi, pch = 21, bg = HOUSE_COL_DIAMOND_BORDER, col = "black", cex = cx)
+  il <- reg["ILLUMINATE", ]; ix <- as.numeric(il$ldl_sap_unit); iy <- log(as.numeric(il$hr))
+  points(ix, iy, pch = 1, cex = 2.0, lwd = 1.5)
+  lab <- data.frame(t = c(dl1$trial, "ILLUMINATE (not in model)"), x = c(dl1$delta, ix), y = c(dl1$yi, iy), stringsAsFactors = FALSE)
+  lab$t[lab$t == "dal-OUTCOMES"] <- "dal-OUTCOMES (digitized)"
+  side <- ifelse(lab$x > -0.1, 2, 4); side[lab$t == "ACCELERATE"] <- 4
+  for (i in seq_len(nrow(lab))) g_text(lab$x[i], lab$y[i] + 0.06, lab$t[i], pos = side[i], cex = HOUSE_CEX[["subheader"]])
+  ly <- log(1.52); lx <- -0.83
+  g_segments(lx, ly, lx + 0.06, ly, label = "legend fit", col = HOUSE_COL_DIAMOND_BORDER, lwd = 2)
+  g_text(lx + 0.07, ly, "Meta-regression (REML, Knapp-Hartung), 95% CI shaded; k = 4", pos = 4, cex = HOUSE_CEX[["footnote"]])
+  g_segments(lx, ly - 0.07, lx + 0.06, ly - 0.07, label = "legend CTT", col = "grey30", lty = 2, lwd = 1.5)
+  g_text(lx + 0.07, ly - 0.07, "CTT rate ratio 0.78 per 1 mmol/L lower LDL-C", pos = 4, cex = HOUSE_CEX[["footnote"]])
+  b <- coef(res_l1); s <- sprintf("HR per 1 mmol/L lower LDL-C %.2f (95%% CI %.2f to %.2f).", exp(-b[2]), exp(-res_l1$ci.ub[2]), exp(-res_l1$ci.lb[2]))
+  g_mtext(s, side = 3, line = 0.6, cex = HOUSE_CEX[["footnote"]])
+  g_mtext("Meta-regression of MACE on achieved LDL-C difference", side = 3, line = 1.7, cex = HOUSE_CEX[["title"]], font = 2)
+  par(mar = oldmar); invisible(NULL)
+}
+```
+
+```{r}
+#| label: metareg
+#| fig-width: 10
+#| fig-height: 6
+geom_reset("AT12_F3"); draw_f3(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+## Figure 4: trial sequential analysis, MACE, main set (DP-07; RRR 15%, power 90%; AT9 V1)
+
+```{r}
+#| label: tsa-fun
+RIS <- 107703
+draw_f4 <- function() {
+  info <- c(0, tsa$sma_timing[1:5] * RIS, RIS); z <- c(0, tsa$z_random[1:5])
+  up <- tsa$upper[2:6]; xs_b <- tsa$sma_timing[2:6] * RIS   # look 1 efficacy bound not spent (alpha increment < 1e-9; bound set to 20 by RTSA): not drawn; final analysis at timing root (static review E1)
+  fu <- tsa$fut_upper; fl <- tsa$fut_lower; fx <- tsa$sma_timing[1:6] * RIS; okf <- !is.na(fu)
+  ymax <- 6; oldmar <- par("mar"); par(mar = c(5.0, 5.0, 3.0, 1.8))
+  plot(NA, xlim = c(0, 1.15 * RIS), ylim = c(-ymax, ymax), xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "n")
+  xt <- seq(0, 120000, by = 20000); axis(1, at = xt, labels = formatC(xt, format = "d", big.mark = ","), cex.axis = HOUSE_CEX[["body"]])
+  axis(2, at = seq(-6, 6, by = 2), las = 1, cex.axis = HOUSE_CEX[["body"]])
+  g_mtext("Cumulative number of randomized patients", side = 1, line = 2.6, cex = HOUSE_CEX[["body"]])
+  mtext("Cumulative Z-score", side = 2, line = 3.0, cex = HOUSE_CEX[["body"]])
+  abline(h = 0, col = "grey60")
+  abline(h = c(-1, 1) * qnorm(0.975), lty = 3, col = "grey40")
+  lines(xs_b, up, col = "red", lwd = 1.5); lines(xs_b, -up, col = "red", lwd = 1.5)
+  lines(fx[okf], fu[okf], col = HOUSE_COL_DIAMOND_BORDER, lwd = 1.5, lty = 2); lines(fx[okf], fl[okf], col = HOUSE_COL_DIAMOND_BORDER, lwd = 1.5, lty = 2)
+  abline(v = RIS, lty = 2, col = "grey30"); abline(v = tsa$sma_timing[6] * RIS, lty = 3, col = "grey30")
+  lines(info[1:6], z, lwd = 2); points(info[2:6], z[2:6], pch = 15, cex = 1.1)
+  ylab_t <- z[2:6] + 0.45; ylab_t[2] <- z[3] - 0.50; ylab_t[4] <- -1.45; ylab_t[5] <- -2.25   # static review N2: labels moved off lines and apart
+  g_text(info[2:6], ylab_t, MAIN, cex = HOUSE_CEX[["footnote"]])
+  segments(info[5:6], z[5:6] - 0.20, info[5:6], ylab_t[4:5] + 0.30, col = "grey55", lwd = 0.8)   # v06: leader lines from the 2 labels placed away from their points
+  g_text(RIS, -ymax + 0.4, sprintf("Required information size %s (dashed line)", formatC(RIS, format = "d", big.mark = ",")), pos = 2, cex = HOUSE_CEX[["footnote"]])
+  g_text(RIS, -ymax + 1.0, sprintf("Sequentially adjusted %s (dotted line)", formatC(round(tsa$sma_timing[6] * RIS), format = "d", big.mark = ",")), pos = 2, cex = HOUSE_CEX[["footnote"]])   # v02: anchored at the RIS line, so it no longer crosses it
+  ly <- ymax - 0.3; lx <- 0.50 * RIS
+  g_segments(lx, ly, lx + 6000, ly, label = "leg z", lwd = 2); g_text(lx + 7000, ly, "Cumulative Z (random effects)", pos = 4, cex = HOUSE_CEX[["footnote"]])
+  g_segments(lx, ly - 0.7, lx + 6000, ly - 0.7, label = "leg eff", col = "red", lwd = 1.5); g_text(lx + 7000, ly - 0.7, "O'Brien-Fleming efficacy boundaries", pos = 4, cex = HOUSE_CEX[["footnote"]])
+  g_segments(lx, ly - 1.4, lx + 6000, ly - 1.4, label = "leg fut", col = HOUSE_COL_DIAMOND_BORDER, lwd = 1.5, lty = 2); g_text(lx + 7000, ly - 1.4, "Futility boundaries", pos = 4, cex = HOUSE_CEX[["footnote"]])
+  g_segments(lx, ly - 2.1, lx + 6000, ly - 2.1, label = "leg conv", col = "grey40", lty = 3); g_text(lx + 7000, ly - 2.1, "Conventional Z = 1.96", pos = 4, cex = HOUSE_CEX[["footnote"]])
+  g_mtext("RRR 15%, alpha 0.05 two-sided, power 90%, D2-adjusted.", side = 3, line = 0.6, cex = HOUSE_CEX[["footnote"]])
+  g_mtext("Trial sequential analysis of MACE, main set", side = 3, line = 1.7, cex = HOUSE_CEX[["title"]], font = 2)
+  par(mar = oldmar); invisible(NULL)
+}
+```
+
+```{r}
+#| label: tsa
+#| fig-width: 10
+#| fig-height: 6
+geom_reset("AT12_F4"); draw_f4(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+## Figure 5: PRISMA 2020 flow diagram
+
+```{r}
+#| label: prisma-fun
+fmtn <- function(x) formatC(as.numeric(x), format = "d", big.mark = ",")
+draw_f5 <- function() {
+  oldmar <- par("mar"); par(mar = c(0.4, 0.4, 2.8, 0.4))
+  plot(NA, xlim = c(0, 100), ylim = c(0, 100), axes = FALSE, xlab = "", ylab = "", xaxs = "i", yaxs = "i")
+  cx <- HOUSE_CEX[["footnote"]]; lh <- strheight("Mg", cex = cx) * 1.55; padx <- 1.2; pady <- lh * 0.45; gap <- lh * 1.3
+  LX <- c(1, 46); RX <- c(53, 99)
+  box_h <- function(lines) length(lines) * lh + 2 * pady
+  box <- function(xr, ytop, h, lines, lab) {
+    w <- max(strwidth(lines[1], cex = cx, font = 2), if (length(lines) > 1) max(strwidth(lines[-1], cex = cx)) else 0)
+    if (w > diff(xr) - 2 * padx) guard_fail(ANALYSIS, "guard_b_box", data.frame(box = lab, text_width = w, box_inner = diff(xr) - 2 * padx), "text wider than its box in Figure 5")
+    g_rect(xr[1], ytop - h, xr[2], ytop, label = lab, border = "black", lwd = 1)
+    for (i in seq_along(lines)) g_text(xr[1] + padx, ytop - pady - (i - 1) * lh, lines[i], adj = c(0, 1), cex = cx, font = if (i == 1) 2 else 1)
+    invisible(ytop - h)
+  }
+  band <- function(ytop, txt) {
+    h <- lh * 1.25; g_rect(0.5, ytop - h, 99.5, ytop, label = paste("band", txt), col = "grey92", border = NA)
+    g_text(1, ytop - h / 2, txt, adj = c(0, 0.5), cex = cx, font = 2); ytop - h - lh * 0.5
+  }
+  arr_down <- function(x, y0, y1) arrows(x, y0, x, y1, length = 0.07, lwd = 1)
+  arr_right <- function(y) arrows(LX[2], y, RX[1], y, length = 0.07, lwd = 1)
+  row <- function(ytop, L, R, labL, labR) {
+    h <- max(box_h(L), if (is.null(R)) 0 else box_h(R)); box(LX, ytop, h, L, labL)
+    if (!is.null(R)) { box(RX, ytop, h, R, labR); arr_right(ytop - h / 2) }
+    ytop - h
+  }
+  y <- band(99.5, "Identification")
+  L1 <- c("Records identified", sprintf("Databases (n = %s)", fmtn(P["db_total"])), sprintf("  September 2026: %s (PubMed, Embase, CENTRAL)", fmtn(P["db_sep"])),
+          sprintf("  November 2026 re-run: %s", fmtn(P["db_nov"])), sprintf("Registers (n = %s)", fmtn(P["reg_total"])),
+          sprintf("  ClinicalTrials.gov %s; WHO ICTRP %s; EU CTR %s;", fmtn(P["reg_ctgov"]), fmtn(P["reg_ictrp"]), fmtn(P["reg_euctr"])),
+          sprintf("  CTIS %s; Embase registry records %s", fmtn(P["reg_ctis"]), fmtn(P["reg_embase"])))
+  R1 <- c("Records removed before screening", sprintf("Duplicate database records (n = %s)", fmtn(P["dup_db"])), sprintf("Duplicate register entries (n = %s)", fmtn(P["dup_reg"])))
+  yb <- row(y, L1, R1, "L1", "R1"); xm <- mean(LX)
+  y <- band(yb - lh * 0.3, "Screening"); arr_down(xm, yb, y)
+  L2 <- c("Records screened", sprintf("Database records (n = %s)", fmtn(P["screened"])))
+  R2 <- c(sprintf("Records excluded (n = %s)", fmtn(P["excl_records"])), sprintf("On title and abstract (n = %s)", fmtn(P["excl_tiab"])),
+          sprintf("Not a report of a study (n = %s), including", fmtn(P["excl_notstudy"])), sprintf("  %s systematic reviews used for citation searching", fmtn(P["sysrev"])))
+  yb <- row(y, L2, R2, "L2", "R2"); y <- yb - gap; arr_down(xm, yb, y)
+  L3 <- c("Reports and register entries", sprintf("Reports of studies (n = %s)", fmtn(P["reports"])), sprintf("Unique register entries (n = %s)", fmtn(P["reg_unique"])))
+  R3 <- c("Reports not linked to an included study", sprintf("Reports of excluded studies (n = %s)", fmtn(P["rep_excluded"])), sprintf("Reports of ongoing studies (n = %s)", fmtn(P["rep_ongoing"])),
+          sprintf("Reports of the unobtainable trial (n = %s)", fmtn(P["rep_unobtainable"])), sprintf("Not attributable to a single trial (n = %s;", fmtn(P["rep_unattributed"])), "  none reports a new eligible trial)")
+  yb <- row(y, L3, R3, "L3", "R3"); y <- yb - gap; arr_down(xm, yb, y)
+  L4 <- c("Studies assessed for eligibility", sprintf("ClinicalTrials.gov studies (n = %s)", fmtn(P["studies_ctgov"])))
+  R4 <- c(sprintf("Studies not included (n = %s)", fmtn(P["st_excluded"] + P["st_ongoing"] + P["st_unobtainable"])), sprintf("Excluded (n = %s):", fmtn(P["st_excluded"])),
+          sprintf("  not a randomized controlled trial (n = %s)", fmtn(P["ex_notrct"])), "  no CETP inhibitor vs placebo or no CETP",
+          sprintf("    inhibitor (n = %s)", fmtn(P["ex_comparison"])), sprintf("  planned treatment < 12 months (n = %s)", fmtn(P["ex_duration"])),
+          sprintf("  no clinical cardiovascular outcome (n = %s)", fmtn(P["ex_outcome"])), sprintf("Ongoing (n = %s): PREVAIL (index), dal-GenE-2", fmtn(P["st_ongoing"])),
+          sprintf("Eligible, unobtainable (n = %s): dal-OUTCOMES 2", fmtn(P["st_unobtainable"])))
+  yb <- row(y, L4, R4, "L4", "R4")
+  y <- band(yb - lh * 0.3, "Included"); arr_down(xm, yb, y)
+  L5 <- c(sprintf("Studies included in the review (n = %s)", fmtn(P["included"])), sprintf("Reports of included studies (n = %s)", fmtn(P["rep_included"])),
+          sprintf("Main set %s; lipid-modification trials (S1) %s;", fmtn(P["inc_main"]), fmtn(P["inc_s1"])), sprintf("  imaging trials (S5) %s", fmtn(P["inc_s5"])))
+  yb <- row(y, L5, NULL, "L5", NULL); y <- yb - gap; arr_down(xm, yb, y)
+  L6 <- c(sprintf("Main quantitative synthesis (n = %s)", fmtn(P["main_synthesis"])))
+  yb <- row(y, L6, NULL, "L6", NULL)
+  fn <- c(sprintf("Register entries outside ClinicalTrials.gov (n = %s): %s national or EU entries of the same studies, %s not", fmtn(P["reg_other"]), fmtn(P["regmap_dup"]), fmtn(P["regmap_notcetp"])),
+          sprintf("CETP-inhibitor trials, %s entry of DEFINE and %s phase 1 trial (excluded, planned treatment < 12 months). PREVAIL results are not included.", fmtn(P["regmap_define"]), fmtn(P["regmap_phase1"])))
+  yf <- yb - lh * 0.8
+  if (yf - 2 * lh < 0.5) guard_fail(ANALYSIS, "guard_b_fit", data.frame(bottom_of_footnote = yf - 2 * lh), "Figure 5 does not fit the plotting region")
+  g_text(1, yf, fn[1], adj = c(0, 1), cex = HOUSE_CEX[["footnote"]] * 0.92); g_text(1, yf - lh, fn[2], adj = c(0, 1), cex = HOUSE_CEX[["footnote"]] * 0.92)
+  g_mtext("PRISMA 2020 flow diagram", side = 3, line = 1.5, cex = HOUSE_CEX[["title"]], font = 2)
+  par(mar = oldmar); invisible(NULL)
+}
+```
+
+```{r}
+#| label: prisma
+#| fig-width: 10
+#| fig-height: 10
+geom_reset("AT12_F5"); draw_f5(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+## Export (byte-identical export_all) and guard (b) on the PNGs
+
+```{r}
+#| label: export
+p1 <- export_with_guards(draw_f1, stub = "AT12_F1_Forest_MACE_main_v06", width = 10, height = 5, analysis = ANALYSIS)
+p2 <- export_with_guards(draw_f2, stub = "AT12_F2_Forest_Death_main_v06", width = 10, height = 5, analysis = ANALYSIS)
+p3 <- export_with_guards(draw_f3, stub = "AT12_F3_MetaReg_LDL_L1_v06", width = 10, height = 6, analysis = ANALYSIS)
+p4 <- export_with_guards(draw_f4, stub = "AT12_F4_TSA_MACE_main_v06", width = 10, height = 6, analysis = ANALYSIS)
+p5 <- export_with_guards(draw_f5, stub = "AT12_F5_PRISMA_2020_v06", width = 10, height = 10, analysis = ANALYSIS)
+print(c(p1, p2, p3, p4, p5))
+f10 <- function(v) ifelse(is.na(v), "", sprintf("%.10f", v))
+ho <- hdl_tab; for (nm in setdiff(names(ho), c("model", "trials", "k", "df"))) ho[[nm]] <- f10(ho[[nm]])
+con <- file(file.path(STEP_DIR, "R_OUT", "AT12_R_HDL_v06.csv"), open = "wb"); writeLines(c(paste(names(ho), collapse = ","), apply(ho, 1, paste, collapse = ",")), con, sep = "\n"); close(con)
+```
+
+## Session info (D5)
+
+```{r}
+#| label: session
+write_session_info(ANALYSIS)
+```

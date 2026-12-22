@@ -1,0 +1,11 @@
+trial,arm,cetp,n,events_published,hr_published,hr_type,source_unit,value_type
+ILLUMINATE,torcetrapib,1,7533,464,1.25,HR,days,surv
+ILLUMINATE,atorvastatin_only,0,7534,373,1.25,HR,days,surv
+dal-OUTCOMES,dalcetrapib,1,7938,656,1.04,HR,years,cuminc
+dal-OUTCOMES,placebo,0,7933,633,1.04,HR,years,cuminc
+dal-GenE,dalcetrapib,1,3071,292,0.88,HR,days,cuminc
+dal-GenE,placebo,0,3076,327,0.88,HR,days,cuminc
+ACCELERATE,evacetrapib,1,6038,779,1.01,HR,months,cuminc
+ACCELERATE,placebo,0,6054,776,1.01,HR,months,cuminc
+REVEAL,anacetrapib,1,15225,1640,0.91,RATE_RATIO,years,cuminc
+REVEAL,placebo,0,15224,1803,0.91,RATE_RATIO,years,cuminc

@@ -1,0 +1,171 @@
+---
+title: "AT4S: sensitivity set S5, count-based risk ratio with ILLUSTRATE and dal-PLAQUE"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Sensitivity set S5: count-based risk ratio with ILLUSTRATE and dal-PLAQUE added to the main set. Reads `inputs/AT4S_S5_INPUT_v01.csv` and the main-set counts in `../AT8_sensitivity_bayes/inputs/AT8_INPUT_v02.csv`; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic; the seed is declared for the house standard
+```
+
+```{r paths}
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR  <- file.path(PROJECT_DIR, "analysis", "AT4S_set_S5")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT")
+dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(digest) })
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "| R", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT4S_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  con <- file(f, open = "wb"); write.csv(diag, con, row.names = FALSE, eol = "\n"); close(con)
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+ctl_reml <- list(stepadj = 0.5, maxiter = 1000, threshold = 1e-10)
+```
+
+```{r data}
+# Guard (a): read-and-count with hardcoded expectations, plus a cross-check of the main-set rows against the AT8 v02 input.
+inp <- file.path(STEP_DIR, "inputs", "AT4S_S5_INPUT_v01.csv")
+INPUT_SHA <- "de1b6078ae60cdf19800ae119c2b6195f0148198fcdea4c75861051b829dd6bf"
+if (sha_file(inp) != INPUT_SHA) guard_fail("guard_a", data.frame(file = inp, expected = INPUT_SHA, found = sha_file(inp)), "input file sha256 differs from the one this QMD was written for")
+d <- read.csv(inp, colClasses = "character", na.strings = character(0), stringsAsFactors = FALSE)
+for (cc in c("events_cetp", "n_cetp", "events_control", "n_control")) d[[cc]] <- as.integer(d[[cc]])
+at8 <- read.csv(file.path(PROJECT_DIR, "analysis", "AT8_sensitivity_bayes", "inputs", "AT8_INPUT_v02.csv"), colClasses = "character", stringsAsFactors = FALSE)
+m_main <- d[d$source == "AT8_INPUT_v02.csv", ]
+m_at8 <- merge(m_main, at8, by = c("trial", "outcome"), suffixes = c("", ".at8"))
+same_main <- nrow(m_at8) == 10L && all(m_at8$events_cetp == as.integer(m_at8$events_cetp.at8), m_at8$n_cetp == as.integer(m_at8$n_cetp.at8),
+                                       m_at8$events_control == as.integer(m_at8$events_control.at8), m_at8$n_control == as.integer(m_at8$n_control.at8))
+cnt_ok <- c(nrow(d) == 14L, length(unique(d$trial)) == 7L, !anyNA(d[, 3:6]), sum(d$n_cetp[d$outcome == "MACE"]) == 40459L, sum(d$n_control[d$outcome == "MACE"]) == 40483L,
+            sum(d$events_cetp[d$outcome == "MACE"]) == 3895L, sum(d$events_control[d$outcome == "MACE"]) == 3976L, same_main)
+if (!all(cnt_ok)) guard_fail("guard_a", data.frame(check = c("rows14", "trials7", "noNA", "Ncetp", "Nctrl", "Ecetp", "Ectrl", "main_equals_AT8_v02"), ok = cnt_ok), "read-and-count guard failed")
+SETS <- list(main = c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL"))
+SETS$S5  <- c(SETS$main, "ILLUSTRATE", "dal-PLAQUE")
+SETS$S5a <- c(SETS$main, "ILLUSTRATE")
+print(d[, 1:6], row.names = FALSE)
+```
+
+```{r countrr}
+# Count-based RR: escalc RR, 0.5 added to all four cells of a trial with a zero cell, double-zero trials dropped (none here).
+# REML + HKSJ, CI t(k-1), PI t(k-2) with sqrt(tau2 + se^2); fixed effect (Wald) as DP-05 sensitivity.
+rows <- list()
+for (s in names(SETS)) for (oc in c("MACE", "DEATH")) {
+  c1 <- d[d$outcome == oc & d$trial %in% SETS[[s]], ]
+  stopifnot(nrow(c1) == length(SETS[[s]]))
+  es <- escalc(measure = "RR", ai = c1$events_cetp, n1i = c1$n_cetp, ci = c1$events_control, n2i = c1$n_control, add = 1/2, to = "only0", drop00 = TRUE)
+  ok <- is.finite(es$yi) & is.finite(es$vi)
+  re <- rma(yi = as.numeric(es$yi[ok]), vi = as.numeric(es$vi[ok]), method = "REML", test = "knha", control = ctl_reml)
+  fe <- rma(yi = as.numeric(es$yi[ok]), vi = as.numeric(es$vi[ok]), method = "FE")
+  k <- sum(ok); mu <- as.numeric(re$beta); tp <- qt(0.975, k - 2); sp <- sqrt(re$tau2 + re$se^2)
+  rows[[length(rows) + 1]] <- data.frame(set = s, outcome = oc, k = k, trials = paste(c1$trial[ok], collapse = ";"),
+    rr = exp(mu), rr_lo = exp(re$ci.lb), rr_hi = exp(re$ci.ub), rr_pi_lo = exp(mu - tp * sp), rr_pi_hi = exp(mu + tp * sp), tau2 = re$tau2,
+    fe_rr = exp(as.numeric(fe$beta)), fe_lo = exp(fe$ci.lb), fe_hi = exp(fe$ci.ub), Q = fe$QE, Qp = fe$QEp, I2_Q = fe$I2, I2_model = re$I2, stringsAsFactors = FALSE)
+}
+res <- do.call(rbind, rows)
+print(res[, c("set", "outcome", "k", "rr", "rr_lo", "rr_hi", "rr_pi_lo", "rr_pi_hi", "tau2", "fe_rr", "fe_lo", "fe_hi", "I2_Q", "I2_model")], digits = 5, row.names = FALSE)
+```
+
+```{r repro}
+# Guard (c): reproduction. (i) main set against the R run of AT8 v02 (AT8_R_COUNTRR_v02.csv; same code path): relative tolerance 1e-8.
+# (ii) every set against the Python reference (tools/REFERENCE_AT4S_S5_v01.py; independent REML optimiser): relative tolerance 1e-6 (tau2 absolute 1e-7); FE and Q relative 1e-9.
+AT8 <- rbind(c("MACE", "rr", "1.0076165512"), c("MACE", "rr_lo", "0.8594044246"), c("MACE", "rr_hi", "1.1813892100"), c("MACE", "rr_pi_lo", "0.6755322878"), c("MACE", "rr_pi_hi", "1.5029497961"), c("MACE", "tau2", "0.0125015386"),
+             c("DEATH", "rr", "1.0104626264"), c("DEATH", "rr_lo", "0.7868652398"), c("DEATH", "rr_hi", "1.2975979464"), c("DEATH", "rr_pi_lo", "0.5880792715"), c("DEATH", "rr_pi_hi", "1.7362195351"), c("DEATH", "tau2", "0.0208158649"))
+PY <- rbind(
+  c("main", "MACE", "rr", "1.0076165511964532"),
+  c("main", "MACE", "rr_lo", "0.85940442459927535"),
+  c("main", "MACE", "rr_hi", "1.1813892099967329"),
+  c("main", "MACE", "rr_pi_lo", "0.67553228739737214"),
+  c("main", "MACE", "rr_pi_hi", "1.5029497970506394"),
+  c("main", "MACE", "tau2", "0.012501538667829475"),
+  c("main", "MACE", "fe_rr", "0.97800149502682465"),
+  c("main", "MACE", "fe_lo", "0.93756941991915166"),
+  c("main", "MACE", "fe_hi", "1.0201771772347097"),
+  c("main", "MACE", "Q", "20.661553254375686"),
+  c("main", "DEATH", "rr", "1.0104626253190634"),
+  c("main", "DEATH", "rr_lo", "0.7868652402207581"),
+  c("main", "DEATH", "rr_hi", "1.2975979430483402"),
+  c("main", "DEATH", "rr_pi_lo", "0.58807927772241575"),
+  c("main", "DEATH", "rr_pi_hi", "1.7362195129899494"),
+  c("main", "DEATH", "tau2", "0.020815863717611006"),
+  c("main", "DEATH", "fe_rr", "0.97497852840013943"),
+  c("main", "DEATH", "fe_lo", "0.91624749242695402"),
+  c("main", "DEATH", "fe_hi", "1.0374741963259284"),
+  c("main", "DEATH", "Q", "11.493368726695305"),
+  c("S5", "MACE", "rr", "1.0076069063380941"),
+  c("S5", "MACE", "rr_lo", "0.87746285522524103"),
+  c("S5", "MACE", "rr_hi", "1.1570537392601181"),
+  c("S5", "MACE", "rr_pi_lo", "0.73930433834871068"),
+  c("S5", "MACE", "rr_pi_hi", "1.3732797510263597"),
+  c("S5", "MACE", "tau2", "0.011313457134000776"),
+  c("S5", "MACE", "fe_rr", "0.97884195978022825"),
+  c("S5", "MACE", "fe_lo", "0.93868974802310645"),
+  c("S5", "MACE", "fe_hi", "1.0207116720345955"),
+  c("S5", "MACE", "Q", "23.458833544285447"),
+  c("S5", "DEATH", "rr", "1.0121079086607838"),
+  c("S5", "DEATH", "rr_lo", "0.84062978234437546"),
+  c("S5", "DEATH", "rr_hi", "1.2185654616196571"),
+  c("S5", "DEATH", "rr_pi_lo", "0.67208888995979477"),
+  c("S5", "DEATH", "rr_pi_hi", "1.5241472282557511"),
+  c("S5", "DEATH", "tau2", "0.019609107196591848"),
+  c("S5", "DEATH", "fe_rr", "0.97564938666819656"),
+  c("S5", "DEATH", "fe_lo", "0.91699633398422509"),
+  c("S5", "DEATH", "fe_hi", "1.0380540144257582"),
+  c("S5", "DEATH", "Q", "12.130932283103521"),
+  c("S5a", "MACE", "rr", "1.0129674832143323"),
+  c("S5a", "MACE", "rr_lo", "0.88998068798054963"),
+  c("S5a", "MACE", "rr_hi", "1.1529498739774946"),
+  c("S5a", "MACE", "rr_pi_lo", "0.73091009114490313"),
+  c("S5a", "MACE", "rr_pi_hi", "1.4038705094935591"),
+  c("S5a", "MACE", "tau2", "0.011280577429065059"),
+  c("S5a", "MACE", "fe_rr", "0.97972020511325586"),
+  c("S5a", "MACE", "fe_lo", "0.9395172668841032"),
+  c("S5a", "MACE", "fe_hi", "1.0216434696197718"),
+  c("S5a", "MACE", "Q", "21.102099895224445"),
+  c("S5a", "DEATH", "rr", "1.0154289702468833"),
+  c("S5a", "DEATH", "rr_lo", "0.82356685590820355"),
+  c("S5a", "DEATH", "rr_hi", "1.251988209845557"),
+  c("S5a", "DEATH", "rr_pi_lo", "0.64395106555474135"),
+  c("S5a", "DEATH", "rr_pi_hi", "1.6012024030558789"),
+  c("S5a", "DEATH", "tau2", "0.020271473710391445"),
+  c("S5a", "DEATH", "fe_rr", "0.97607334959674674"),
+  c("S5a", "DEATH", "fe_lo", "0.91737542423895402"),
+  c("S5a", "DEATH", "fe_hi", "1.0385270398794253"),
+  c("S5a", "DEATH", "Q", "11.854263585266054")
+)
+chk <- list()
+for (i in seq_len(nrow(AT8))) { got <- res[res$set == "main" & res$outcome == AT8[i, 1], AT8[i, 2]]; tgt <- as.numeric(AT8[i, 3])
+  chk[[length(chk) + 1]] <- data.frame(source = "AT8_R_v02", set = "main", outcome = AT8[i, 1], quantity = AT8[i, 2], target = tgt, got = got, tol = 1e-8, ok = abs(got - tgt) <= 1e-8 * max(1, abs(tgt)) + 5e-11) }
+for (i in seq_len(nrow(PY))) { got <- res[res$set == PY[i, 1] & res$outcome == PY[i, 2], PY[i, 3]]; tgt <- as.numeric(PY[i, 4])
+  tol <- if (PY[i, 3] == "tau2") 1e-7 else if (PY[i, 3] %in% c("fe_rr", "fe_lo", "fe_hi", "Q")) 1e-9 else 1e-6
+  ok <- if (PY[i, 3] == "tau2") abs(got - tgt) <= tol else abs(got - tgt) <= tol * abs(tgt)
+  chk[[length(chk) + 1]] <- data.frame(source = "PY_REF", set = PY[i, 1], outcome = PY[i, 2], quantity = PY[i, 3], target = tgt, got = got, tol = tol, ok = ok) }
+chk <- do.call(rbind, chk)
+con <- file(file.path(OUT_DIR, "AT4S_REPRO_COMPARISON_v01.csv"), open = "wb"); write.csv(chk, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("Reproduction: %d of %d comparisons within tolerance\n", sum(chk$ok), nrow(chk)))
+if (!all(chk$ok)) guard_fail("guard_c", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons", sum(!chk$ok), nrow(chk)))
+```
+
+```{r write}
+write_csv_lf <- function(df, path) {
+  df[] <- lapply(df, function(x) if (is.numeric(x)) formatC(x, digits = 17, format = "g") else x)
+  lines <- c(paste(names(df), collapse = ","), apply(df, 1, function(r) paste(r, collapse = ",")))
+  con <- file(path, open = "wb"); writeLines(lines, con, sep = "\n", useBytes = TRUE); close(con)
+}
+write_csv_lf(res, file.path(OUT_DIR, "AT4S_R_S5_v01.csv"))
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT4S_S5.txt"))
+fl <- list.files(OUT_DIR, pattern = "^(AT4S_R_|AT4S_REPRO|SESSION_INFO)", full.names = TRUE)
+man <- sprintf("%s | %s | %d | %s | %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(fl), file.size(fl), vapply(fl, sha_file, ""), R.version.string)
+writeLines(man, file.path(OUT_DIR, "AT4S_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat("AT4S outputs written:", basename(fl), sep = "\n")
+```

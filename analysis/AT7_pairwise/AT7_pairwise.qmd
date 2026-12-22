@@ -1,0 +1,229 @@
+---
+title: "AT7: pairwise synthesis and count-based information size"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Pairwise random-effects synthesis of the trial hazard ratios for MACE and all-cause death in the analysis sets (REML with Hartung-Knapp-Sidik-Jonkman confidence intervals, prediction interval), and the count-based information size. Reads `inputs/AT7_PAIRWISE_INPUT_v03.csv`; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic; the seed is declared for the house standard (D4)
+```
+
+```{r paths}
+# The project root is never typed: it comes from the runner (CETP_PROJECT_DIR) or, failing that, from two levels above this file.
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR  <- file.path(PROJECT_DIR, "analysis", "AT7_pairwise")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT")
+dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(digest) })
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "| R", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)   # hashes the bytes; independent of the path encoding
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT7_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  write.csv(diag, f, row.names = FALSE)
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+```
+
+```{r data}
+# Guard (a): read-and-count with hardcoded expectations.
+inp <- file.path(STEP_DIR, "inputs", "AT7_PAIRWISE_INPUT_v03.csv")
+INPUT_SHA <- "fbb22be2679ef7d1ff19c26febf4bccaad672b3e7e2efa0a916e519cf69f8e7e"
+if (sha_file(inp) != INPUT_SHA)
+  guard_fail("guard_a", data.frame(file = inp, expected = INPUT_SHA, found = sha_file(inp)), "input file sha256 differs from the one this QMD was written for")
+d <- read.csv(inp, colClasses = "character", na.strings = character(0), stringsAsFactors = FALSE)
+cnt_ok <- c(nrow(d) == 18L, sum(d$usable == "1") == 13L, length(unique(d$trial)) == 9L, setequal(unique(d$outcome), c("MACE", "DEATH")))
+if (!all(cnt_ok)) guard_fail("guard_a", data.frame(check = c("rows18", "usable13", "trials9", "outcomes"), ok = cnt_ok), "read-and-count guard failed")
+SETS <- list(main = c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL"),
+             S1   = c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL", "BROADWAY", "BROOKLYN", "DEFINE", "REALIZE"),
+             S2   = c("dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL"),
+             S3   = c("ILLUMINATE", "dal-OUTCOMES", "ACCELERATE", "REVEAL"),
+             S4   = c("dal-GenE", "REVEAL"))
+OUTCOMES <- c("MACE", "DEATH")
+```
+
+```{r model}
+# Pairwise model (SAP 3.1): yi = log HR, sei from the reported 95% CI, REML, test = "knha" (no truncation at 1; "adhoc" is the truncating variant and is not registered).
+# CI = t(k-1) from rma; PI built by hand as exp(mu +- t(k-2) * sqrt(tau2 + se^2)) with the knha se (Riley-type df, the project-wide PI, decision AT7-PI);
+# the metafor default PI (t(k-1)) is printed for the record only.
+zc <- qnorm(0.975)
+pool_set <- function(s, oc) {
+  roster <- SETS[[s]]
+  d1 <- d[d$outcome == oc & d$trial %in% roster, , drop = FALSE]
+  d1 <- d1[match(roster, d1$trial), , drop = FALSE]
+  stopifnot(nrow(d1) == length(roster), !anyNA(d1$trial))
+  use <- d1$usable == "1"
+  k <- sum(use)
+  out <- list(set = s, outcome = oc, k = k, trials = paste(d1$trial[use], collapse = ";"), d1 = d1, use = use,
+              hr = NA_real_, ci_lo = NA_real_, ci_hi = NA_real_, pi_lo = NA_real_, pi_hi = NA_real_, tau2 = NA_real_, se = NA_real_,
+              w = rep(0, nrow(d1)), pi_default_lo = NA_real_, pi_default_hi = NA_real_, riley = "")
+  if (k == 0) return(out)
+  hr <- as.numeric(d1$hr[use]); lo <- as.numeric(d1$ci_lo[use]); hi <- as.numeric(d1$ci_hi[use])
+  if (k == 1) {  # a single trial: its own reported estimate and CI; no pooling, no tau2, no PI
+    out$hr <- hr; out$ci_lo <- lo; out$ci_hi <- hi; out$w[use] <- 1
+    return(out)
+  }
+  yi <- log(hr); sei <- (log(hi) - log(lo)) / (2 * zc)
+  res <- rma(yi = yi, sei = sei, method = "REML", test = "knha", control = list(threshold = 1e-10, maxiter = 1000))
+  out$hr <- exp(as.numeric(res$beta)); out$ci_lo <- exp(res$ci.lb); out$ci_hi <- exp(res$ci.ub)
+  out$tau2 <- res$tau2; out$se <- res$se
+  wi <- 1 / (sei^2 + res$tau2); out$w[use] <- wi / sum(wi)
+  if (k >= 3) {
+    tp <- qt(0.975, k - 2); sp <- sqrt(res$tau2 + res$se^2); mu <- as.numeric(res$beta)
+    out$pi_lo <- exp(mu - tp * sp); out$pi_hi <- exp(mu + tp * sp)
+    pd <- tryCatch(predict(res), error = function(e) NULL)   # metafor default PI for the record (t with k-1 df under knha)
+    if (!is.null(pd)) { out$pi_default_lo <- exp(pd$pi.lb); out$pi_default_hi <- exp(pd$pi.ub) }
+    # Informational cross-check of the hand formula against predict(predtype = "Riley"). NOT a guard: a metafor version without that argument silently ignores it
+    # and returns the default PI, so a mismatch is reported as NO_MATCH_OR_ARG_IGNORED and never stops the run.
+    pr <- NULL
+    for (pt in c("riley", "Riley")) if (is.null(pr)) pr <- tryCatch(predict(res, predtype = pt), error = function(e) NULL)   # spelling differs between metafor versions
+    out$riley <- if (is.null(pr)) "NOT_AVAILABLE" else if (abs(exp(pr$pi.lb) - out$pi_lo) <= 1e-8 * out$pi_lo && abs(exp(pr$pi.ub) - out$pi_hi) <= 1e-8 * out$pi_hi) "MATCH" else "NO_MATCH_OR_ARG_IGNORED"
+  }
+  out
+}
+pooled <- list()
+for (s in names(SETS)) for (oc in OUTCOMES) pooled[[paste(s, oc)]] <- pool_set(s, oc)
+pooled <- Filter(function(p) p$k > 0, pooled)
+pool_tab <- do.call(rbind, lapply(pooled, function(p) data.frame(set = p$set, outcome = p$outcome, k = p$k, hr = p$hr, ci_lo = p$ci_lo, ci_hi = p$ci_hi,
+                                                                 pi_lo = p$pi_lo, pi_hi = p$pi_hi, tau2 = p$tau2, pi_default_lo = p$pi_default_lo, pi_default_hi = p$pi_default_hi, riley_check = p$riley, stringsAsFactors = FALSE)))
+print(pool_tab, digits = 6, row.names = FALSE)
+```
+
+```{r information}
+# Count-based RR scale (AQ-012 option b). Information size only, no boundaries (decision AT7-TSA); GRADE primary parameters A = RRR 10%, power 80%; SAP 5.2 primary B = RRR 15%, power 90%; alpha 0.05 two-sided.
+# D2 = (V_RE - V_FE) / V_RE from the count-based RR model with REML tau2; adjusted RIS = RIS / (1 - D2); pc = pooled control proportion of the count-eligible trials of the set.
+# Trials with all four counts contribute their participants to info_accrued (a double-zero trial contributes participants, not a log RR).
+ALPHA <- 0.05
+ris_fun <- function(pc, rrr, power) {
+  pt <- pc * (1 - rrr); pbar <- (pc + pt) / 2
+  z <- qnorm(1 - ALPHA / 2) + qnorm(power)
+  4 * z^2 * pbar * (1 - pbar) / (pc - pt)^2
+}
+info_set <- function(s, oc) {
+  roster <- SETS[[s]]
+  d1 <- d[d$outcome == oc & d$trial %in% roster, , drop = FALSE]
+  has <- d1$events_cetp != "" & d1$events_control != "" & d1$n_cetp != "" & d1$n_control != ""
+  c1 <- d1[has, , drop = FALSE]
+  if (nrow(c1) == 0) return(NULL)
+  ev1 <- as.numeric(c1$events_cetp); ev0 <- as.numeric(c1$events_control); n1 <- as.numeric(c1$n_cetp); n0 <- as.numeric(c1$n_control)
+  es <- escalc(measure = "RR", ai = ev1, n1i = n1, ci = ev0, n2i = n0, add = 1/2, to = "only0", drop00 = TRUE)
+  ok <- !is.na(es$yi)
+  if (sum(ok) >= 2) {
+    r <- rma(yi = es$yi[ok], vi = es$vi[ok], method = "REML", control = list(threshold = 1e-10, maxiter = 1000))
+    vfe <- 1 / sum(1 / es$vi[ok]); vre <- 1 / sum(1 / (es$vi[ok] + r$tau2)); d2 <- max(0, (vre - vfe) / vre); t2 <- r$tau2
+  } else { d2 <- 0; t2 <- 0 }
+  pc <- sum(ev0) / sum(n0)
+  hrs <- d1[d1$usable == "1", , drop = FALSE]
+  rec <- data.frame(set = s, outcome = oc, k_count = nrow(c1), k_rr = sum(ok), trials_count = paste(c1$trial, collapse = ";"),
+                    info_accrued = sum(n1 + n0), hr_subset_N = sum(as.numeric(hrs$n_cetp) + as.numeric(hrs$n_control)), k_hr = nrow(hrs),
+                    pc = pc, tau2_rr = t2, D2 = d2, stringsAsFactors = FALSE)
+  rec$ris_A_unadj <- ris_fun(pc, 0.10, 0.80); rec$ris_A_adj <- rec$ris_A_unadj / (1 - d2)
+  rec$ris_B_unadj <- ris_fun(pc, 0.15, 0.90); rec$ris_B_adj <- rec$ris_B_unadj / (1 - d2)
+  rec
+}
+info_tab <- do.call(rbind, Filter(Negate(is.null), unlist(lapply(names(SETS), function(s) lapply(OUTCOMES, function(oc) info_set(s, oc))), recursive = FALSE)))
+print(info_tab[, c("set", "outcome", "k_count", "info_accrued", "hr_subset_N", "pc", "D2", "ris_A_adj", "ris_B_adj")], digits = 6, row.names = FALSE)
+```
+
+```{r repro}
+# Guard (c): reproduction of the independent Python reference (REFERENCE_POOL_v01.py and REFERENCE_RIS_v01.py, values at 12 significant digits).
+# Two engines, same inputs: a mismatch stops the run and writes the comparison; nothing is adjusted.
+TGT_POOL <- data.frame(set = c("main", "main", "S1", "S1", "S2", "S2", "S3", "S3", "S4", "S4"), outcome = c("MACE", "DEATH", "MACE", "DEATH", "MACE", "DEATH", "MACE", "DEATH", "MACE", "DEATH"), k = c(5, 5, 8, 5, 4, 4, 4, 4, 2, 2), hr = c(1.00740996932, 1.01046376036, 0.9821986721, 1.01046376036, 0.960032198367, 0.956501775665, 1.03566399225, 1.02872474093, 0.905505676242, 0.9740794994), ci_lo = c(0.853680677414, 0.786103616667, 0.862068247444, 0.786103616667, 0.850612049565, 0.868177765215, 0.842319887797, 0.692573391436, 0.778500758268, 0.852434539183), ci_hi = c(1.1888225576, 1.29885805045, 1.11906944066, 1.29885805045, 1.08352782255, 1.05381142377, 1.27338784277, 1.52803241604, 1.05323022617, 1.11308355954), pi_lo = c(0.66609696555, 0.589101166085, 0.720137147629, 0.589101166085, 0.720778790697, 0.83906905823, 0.583604641173, 0.369131965539, NA, NA), pi_hi = c(1.52361427657, 1.73321166172, 1.33962570137, 1.73321166172, 1.27870275013, 1.09036990207, 1.83788789392, 2.86692752564, NA, NA), tau2 = c(0.0133420946376, 0.0205676646675, 0.0130430339451, 0.0205676646675, 0.00299211450438, 0, 0.0135548056114, 0.0412854956844, 0, 0), stringsAsFactors = FALSE)
+TGT_INFO <- data.frame(set = c("main", "main", "S1", "S1", "S2", "S2", "S3", "S3", "S4", "S4"), outcome = c("MACE", "DEATH", "MACE", "DEATH", "MACE", "DEATH", "MACE", "DEATH", "MACE", "DEATH"), k_count = c(5, 5, 8, 8, 4, 4, 4, 4, 2, 2), info_accrued = c(79626, 79626, 84122, 84073, 64559, 64559, 73479, 73479, 36596, 36596), hr_subset_N = c(79626, 79626, 84122, 79626, 64559, 64559, 73479, 73479, 36596, 36596), pc = c(0.0982396223098, 0.0476632932372, 0.0957270300815, 0.0461379326935, 0.109610679221, 0.0569579087558, 0.0975642944618, 0.046781875085, 0.116393442623, 0.0728961748634), D2 = c(0.851526401902, 0.832739960059, 0.836775252967, 0.79944881229, 0.601317396241, 0, 0.873958964713, 0.912947938099, 0, 0), ris_A_adj = c(185398.292329, 357183.173003, 173525.340874, 308207.032983, 61144.3087455, 49531.0875282, 220062.465917, 699827.947091, 22791.4885345, 38081.9289831), ris_B_adj = c(107697.273268, 207184.302549, 100792.652485, 178768.205895, 35530.9300639, 28737.9188857, 127830.964028, 405925.80579, 13246.9335301, 22105.1063518), ris_A_unadj = c(27526.7515433, 59742.4717829, 28323.629868, 61811.2865253, 24377.1722157, 49531.0875282, 27736.901032, 60921.4657706, 22791.4885345, 38081.9289831), ris_B_unadj = c(15990.2016674, 34653.6547195, 16451.8552046, 35852.176017, 14165.5637118, 28737.9188857, 16111.9470478, 35336.678373, 13246.9335301, 22105.1063518), stringsAsFactors = FALSE)
+cmp <- function(x, tg, tol, absolute = FALSE) if (is.na(tg)) is.na(x) else (!is.na(x) && (if (absolute) abs(x - tg) <= tol else abs(x - tg) <= tol * abs(tg)))
+chk <- list()
+for (i in seq_len(nrow(TGT_POOL))) {
+  tg <- TGT_POOL[i, ]; p <- pooled[[paste(tg$set, tg$outcome)]]
+  if (is.null(p)) { chk[[length(chk) + 1]] <- data.frame(item = paste(tg$set, tg$outcome, "present"), ok = FALSE, got = NA_real_, target = NA_real_); next }
+  items <- list(k = c(p$k, tg$k, 0, 1), hr = c(p$hr, tg$hr, 1e-4, 0), ci_lo = c(p$ci_lo, tg$ci_lo, 1e-4, 0), ci_hi = c(p$ci_hi, tg$ci_hi, 1e-4, 0),
+                pi_lo = c(p$pi_lo, tg$pi_lo, 1e-4, 0), pi_hi = c(p$pi_hi, tg$pi_hi, 1e-4, 0), tau2 = c(p$tau2, tg$tau2, 5e-5, 1))
+  for (nm in names(items)) { v <- items[[nm]]
+    chk[[length(chk) + 1]] <- data.frame(item = paste(tg$set, tg$outcome, nm), ok = cmp(v[1], v[2], v[3], absolute = (v[4] == 1)), got = v[1], target = v[2]) }
+}
+for (i in seq_len(nrow(TGT_INFO))) {
+  tg <- TGT_INFO[i, ]; r <- info_tab[info_tab$set == tg$set & info_tab$outcome == tg$outcome, ]
+  if (nrow(r) != 1) { chk[[length(chk) + 1]] <- data.frame(item = paste(tg$set, tg$outcome, "info present"), ok = FALSE, got = NA_real_, target = NA_real_); next }
+  for (nm in c("k_count", "info_accrued", "hr_subset_N")) chk[[length(chk) + 1]] <- data.frame(item = paste(tg$set, tg$outcome, nm), ok = r[[nm]] == tg[[nm]], got = r[[nm]], target = tg[[nm]])
+  for (nm in c("pc", "D2", "ris_A_adj", "ris_B_adj", "ris_A_unadj", "ris_B_unadj")) chk[[length(chk) + 1]] <- data.frame(item = paste(tg$set, tg$outcome, nm), ok = cmp(r[[nm]], tg[[nm]], 1e-4, absolute = (nm == "D2" || nm == "pc")), got = r[[nm]], target = tg[[nm]])
+}
+chk <- do.call(rbind, chk)
+write.csv(chk, file.path(OUT_DIR, "AT7_REPRO_COMPARISON_v03.csv"), row.names = FALSE)
+if (!all(chk$ok)) guard_fail("guard_c", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons", sum(!chk$ok), nrow(chk)))
+cat(sprintf("[guard c] OK: %d comparisons against the Python reference\n", nrow(chk)))
+```
+
+```{r write}
+# Output files (plain ASCII decimals, no scientific notation, full precision): the R results, the information table, and the GRADE tool inputs (three variants: primary, sensitivity B, unadjusted).
+f10 <- function(x) ifelse(is.na(x), "", sprintf("%.10f", x))
+f4  <- function(x) ifelse(is.na(x), "", sprintf("%.4f", x))
+write_csv_lf <- function(df, path) {
+  df[] <- lapply(df, function(x) trimws(as.character(x)))   # as.matrix on mixed columns would pad numbers with spaces
+  lines <- c(paste(names(df), collapse = ","), apply(df, 1, function(r) paste(r, collapse = ",")))
+  con <- file(path, open = "wb"); writeLines(lines, con, sep = "\n", useBytes = TRUE); close(con)
+}
+NUM <- "^[0-9]{1,12}(\\.[0-9]{1,12})?$"
+assert_num <- function(v, what) { v <- v[nzchar(v)]; bad <- v[!grepl(NUM, v)]; if (length(bad)) guard_fail("format", data.frame(what = what, value = bad), "an output value is not a plain ASCII decimal") }
+
+# 1. pooled results at full precision
+pool_out <- data.frame(set = pool_tab$set, outcome = pool_tab$outcome, k = pool_tab$k, hr = f10(pool_tab$hr), ci_lo = f10(pool_tab$ci_lo), ci_hi = f10(pool_tab$ci_hi),
+                       pi_lo = f10(pool_tab$pi_lo), pi_hi = f10(pool_tab$pi_hi), tau2 = f10(pool_tab$tau2), pi_default_lo = f10(pool_tab$pi_default_lo), pi_default_hi = f10(pool_tab$pi_default_hi), riley_check = pool_tab$riley_check, stringsAsFactors = FALSE)
+for (nm in c("hr", "ci_lo", "ci_hi", "pi_lo", "pi_hi", "tau2")) assert_num(pool_out[[nm]], nm)
+write_csv_lf(pool_out, file.path(OUT_DIR, "AT7_R_POOLED_v03.csv"))
+
+# 2. information table
+info_out <- data.frame(set = info_tab$set, outcome = info_tab$outcome, k_count = info_tab$k_count, k_rr = info_tab$k_rr, trials_count = info_tab$trials_count,
+                       info_accrued = sprintf("%d", as.integer(info_tab$info_accrued)), hr_subset_N = sprintf("%d", as.integer(info_tab$hr_subset_N)), k_hr = info_tab$k_hr,
+                       pc = f10(info_tab$pc), tau2_rr = f10(info_tab$tau2_rr), D2 = f10(info_tab$D2),
+                       ris_A_adj = sprintf("%.4f", info_tab$ris_A_adj), ris_A_unadj = sprintf("%.4f", info_tab$ris_A_unadj),
+                       ris_B_adj = sprintf("%.4f", info_tab$ris_B_adj), ris_B_unadj = sprintf("%.4f", info_tab$ris_B_unadj),
+                       info_population_differs = ifelse(info_tab$info_accrued != info_tab$hr_subset_N, "YES_COUNT_SET_LARGER_THAN_HR_SET", "NO"), stringsAsFactors = FALSE)
+write_csv_lf(info_out, file.path(OUT_DIR, "AT7_R_INFO_v03.csv"))
+
+# 3. GRADE tool inputs. info_accrued is the participants of the trials behind the CI (the HR subset), not of the larger count set (decision D-Q5); AT7_R_INFO.csv shows both.
+# TRIALS: RE weights from the HR model (0 with a basis for trials without a usable HR). SETS: unobtainable_* and asym_* are left empty here and filled by the AT6b merge step.
+trials_rows <- list()
+for (p in pooled) {
+  d1 <- p$d1
+  basis <- ifelse(d1$usable == "1", "", ifelse(nzchar(d1$basis), d1$basis, "AT4 B_OUTCOMES: no usable HR"))
+  trials_rows[[length(trials_rows) + 1]] <- data.frame(set = p$set, outcome = p$outcome, trial = d1$trial, weight = ifelse(d1$usable == "1", f10(p$w), "0"), zero_weight_basis = basis, stringsAsFactors = FALSE)
+}
+trials_out <- do.call(rbind, trials_rows)
+trials_out$weight[trials_out$weight == "0"] <- "0.0000000000"
+assert_num(trials_out$weight, "weight")
+trials_out$zero_weight_basis <- gsub(",", ";", trials_out$zero_weight_basis, fixed = TRUE)   # CSV safety
+write_csv_lf(trials_out, file.path(OUT_DIR, "AT7_R_TRIALS_for_GRADE_v03.csv"))
+make_sets <- function(info_col) {
+  rows <- list()
+  for (p in pooled) {
+    ii <- info_tab[info_tab$set == p$set & info_tab$outcome == p$outcome, ]
+    rows[[length(rows) + 1]] <- data.frame(set = p$set, outcome = p$outcome, k = p$k, hr = f10(p$hr), ci_lo = f10(p$ci_lo), ci_hi = f10(p$ci_hi),
+      pi_lo = if (p$k >= 4) f10(p$pi_lo) else "", pi_hi = if (p$k >= 4) f10(p$pi_hi) else "", tau2 = if (p$k >= 2) f10(p$tau2) else "",
+      info_accrued = if (nrow(ii) == 1) sprintf("%d", as.integer(ii$hr_subset_N)) else "", info_required = if (nrow(ii) == 1) sprintf("%.4f", ii[[info_col]]) else "",
+      info_unit = if (nrow(ii) == 1) "participants" else "", unobtainable_count = "", unobtainable_trials = "", asym_p = "", asym_visual_consensus = "", stringsAsFactors = FALSE)
+  }
+  do.call(rbind, rows)
+}
+for (v in list(c("primary", "ris_A_adj"), c("sensB", "ris_B_adj"), c("unadj", "ris_A_unadj"))) {
+  so <- make_sets(v[2])
+  for (nm in c("hr", "ci_lo", "ci_hi", "pi_lo", "pi_hi", "tau2", "info_required")) assert_num(so[[nm]], nm)
+  write_csv_lf(so, file.path(OUT_DIR, sprintf("AT7_R_SETS_%s_for_GRADE_v03.csv", v[1])))
+}
+files <- list.files(OUT_DIR, pattern = "^AT7_R_.*\\.csv$|^AT7_REPRO_COMPARISON_v03\\.csv$", full.names = TRUE)
+man <- sprintf("%s | %s | %d bytes | sha256 %s | %s | metafor %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(files), file.size(files), vapply(files, sha_file, ""), R.version.string, as.character(packageVersion("metafor")))
+writeLines(man, file.path(OUT_DIR, "AT7_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat(man, sep = "\n")
+```
+
+```{r session}
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT7_PAIRWISE.txt"))
+```

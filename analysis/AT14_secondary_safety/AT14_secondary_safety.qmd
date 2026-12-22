@@ -1,0 +1,138 @@
+---
+title: "AT14: secondary and safety outcomes, main set"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Secondary and safety outcomes in the main set. For each outcome: pooled estimate with REML and Hartung-Knapp-Sidik-Jonkman intervals when at least 3 trials report it, and fixed effect; 2 trials are shown descriptively, and 1 trial with its own value. Reads `inputs/AT14_INPUT_v01.csv`; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic; the seed is declared for the house standard
+```
+
+```{r paths}
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR  <- file.path(PROJECT_DIR, "analysis", "AT14_secondary_safety")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT"); dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(digest) })
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "| R", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT14_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  con <- file(f, open = "wb"); write.csv(diag, con, row.names = FALSE, eol = "\n"); close(con)
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)
+zc <- qnorm(0.975)
+```
+
+```{r data}
+# Guard (a): sha256 of the input, row and value counts, and hardcoded totals.
+inp <- file.path(STEP_DIR, "inputs", "AT14_INPUT_v01.csv")
+INPUT_SHA <- "39b151e38f956dcfebd0743cb569c50b1ca61f8f6ed2da972897ffcc95f177c6"
+if (sha_file(inp) != INPUT_SHA) guard_fail("guard_a", data.frame(file = inp, expected = INPUT_SHA, found = sha_file(inp)), "input file sha256 differs from the one this QMD was written for")
+d <- read.csv(inp, colClasses = "character", na.strings = character(0), stringsAsFactors = FALSE)
+num <- function(x) suppressWarnings(ifelse(x == "", NA_real_, as.numeric(x)))   # "" is NR
+cnt_ok <- c(nrow(d) == 70L, length(unique(d$outcome)) == 14L, setequal(unique(d$trial), c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL")),
+            sum(d$est != "") == 31L, sum(d$events_cetp != "") == 41L, sum(num(d$events_cetp), na.rm = TRUE) == 14003, sum(num(d$events_control), na.rm = TRUE) == 13704)
+if (!all(cnt_ok)) guard_fail("guard_a", data.frame(check = c("rows70", "outcomes14", "trials5", "estimates31", "counts41", "sum_events_cetp", "sum_events_control"), ok = cnt_ok), "read-and-count guard failed")
+```
+
+```{r models}
+one <- function(oc, kind, measure, trials, yi, vi, expo) {
+  k <- length(yi); tr <- function(x) if (expo) exp(x) else x
+  fe <- rma(yi = yi, vi = vi, method = "FE")
+  if (k == 1) return(data.frame(outcome = oc, kind = kind, measure = measure, k = 1L, trials = trials, est = tr(yi), lo = tr(yi - zc * sqrt(vi)), hi = tr(yi + zc * sqrt(vi)),
+                                pi_lo = NA_real_, pi_hi = NA_real_, tau2 = NA_real_, fe = tr(as.numeric(fe$beta)), fe_lo = tr(fe$ci.lb), fe_hi = tr(fe$ci.ub), Q = NA_real_, I2 = NA_real_, stringsAsFactors = FALSE))
+  re <- rma(yi = yi, vi = vi, method = "REML", test = "knha", control = ctl_reml); mu <- as.numeric(re$beta)
+  if (k >= 3) { tp <- qt(0.975, k - 2); sp <- sqrt(re$tau2 + re$se^2); pl <- tr(mu - tp * sp); ph <- tr(mu + tp * sp) } else { pl <- NA_real_; ph <- NA_real_ }
+  data.frame(outcome = oc, kind = kind, measure = measure, k = k, trials = trials, est = tr(mu), lo = tr(re$ci.lb), hi = tr(re$ci.ub), pi_lo = pl, pi_hi = ph, tau2 = re$tau2,
+             fe = tr(as.numeric(fe$beta)), fe_lo = tr(fe$ci.lb), fe_hi = tr(fe$ci.ub), Q = fe$QE, I2 = fe$I2, stringsAsFactors = FALSE)
+}
+res <- list()
+for (oc in unique(d$outcome)) {
+  x <- d[d$outcome == oc, ]; kind <- x$kind[1]
+  if (oc == "Change in systolic blood pressure") {
+    s <- x[x$mean_cetp != "" & x$sd_cetp != "" & x$mean_control != "" & x$sd_control != "" & x$n_cetp != "" & x$n_control != "", ]
+    if (nrow(s)) res[[length(res) + 1]] <- one(oc, kind, "MD", paste(s$trial, collapse = ";"), num(s$mean_cetp) - num(s$mean_control),
+                                                 num(s$sd_cetp)^2 / num(s$n_cetp) + num(s$sd_control)^2 / num(s$n_control), FALSE)
+    next
+  }
+  h <- x[x$est_type %in% c("HR", "RATE_RATIO") & x$est != "" & x$lo != "" & x$hi != "", ]
+  if (nrow(h)) res[[length(res) + 1]] <- one(oc, kind, "HR", paste(h$trial, collapse = ";"), log(num(h$est)), ((log(num(h$hi)) - log(num(h$lo))) / (2 * zc))^2, TRUE)
+  c1 <- x[x$events_cetp != "" & x$n_cetp != "" & x$events_control != "" & x$n_control != "", ]
+  if (nrow(c1)) {
+    es <- escalc(measure = "RR", ai = num(c1$events_cetp), n1i = num(c1$n_cetp), ci = num(c1$events_control), n2i = num(c1$n_control), add = 1/2, to = "only0", drop00 = TRUE)
+    ok <- is.finite(es$yi) & is.finite(es$vi)
+    if (sum(ok)) res[[length(res) + 1]] <- one(oc, kind, "RR_counts", paste(c1$trial[ok], collapse = ";"), as.numeric(es$yi[ok]), as.numeric(es$vi[ok]), TRUE)
+  }
+}
+res <- do.call(rbind, res)
+print(res[, c("outcome", "measure", "k", "est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "I2")], digits = 4, row.names = FALSE)
+```
+
+```{r repro}
+# Guard (c): reproduction of the independent Python reference (tools/REFERENCE_AT14_v01.py). Relative 1e-6 (estimates, limits, FE, Q); tau2 and I2 absolute 1e-7 and 1e-5.
+TGT <- read.csv(text = "outcome,kind,measure,k,trials,est,lo,hi,pi_lo,pi_hi,tau2,fe,fe_lo,fe_hi,Q,I2
+Coronary heart disease death,SECONDARY,HR,3,ILLUMINATE;dal-OUTCOMES;REVEAL,0.9416378219349555,0.7655430405964908,1.1582389763579173,0.5109250238628149,1.7354440402912896,0.0,0.9416378219349555,0.8362381118383176,1.0603221440711403,1.2623717401167804,0.0
+Coronary heart disease death,SECONDARY,RR_counts,3,ILLUMINATE;dal-OUTCOMES;REVEAL,0.9440434914163781,0.7732854606116479,1.1525085613024404,0.5237194345610907,1.7017090733562734,0.0,0.9440434914163781,0.8409027532346445,1.0598349336560453,1.2342564969979692,0.0
+Cardiovascular death,SECONDARY,HR,3,dal-GenE;ACCELERATE;REVEAL,0.9550874406892075,0.6552293664862091,1.3921720637371033,0.1968898116744488,4.633007729574865,0.007776236306050515,0.9388736521982044,0.8508971488994025,1.0359462785039941,3.807144904990913,47.467195236563406
+Cardiovascular death,SECONDARY,RR_counts,4,ILLUMINATE;dal-GenE;ACCELERATE;REVEAL,1.0163183982660167,0.7350615074066732,1.4051927304670404,0.47508859657254854,2.174127297741343,0.020872007114826598,0.9585570046710487,0.8719560776798997,1.0537589618605094,6.887804218140424,56.44475503384817
+Myocardial infarction,SECONDARY,HR,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,0.955346972197336,0.7931512287866507,1.1507109920044276,0.6302594194794134,1.4481145526400643,0.012591396546507658,0.9361716799368245,0.8757054437449938,1.0008130251739644,11.251122999421929,64.4479933229286
+Myocardial infarction,SECONDARY,RR_counts,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,0.9537365284990795,0.7973224358819372,1.1408350309211237,0.6415907225643261,1.417747068034135,0.011355186293223518,0.9344382285073366,0.8753285182787452,0.9975395347714126,10.93714900246133,63.42739776974944
+Ischaemic stroke,SECONDARY,HR,4,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,1.0233796033569338,0.880395930319574,1.189585022487365,0.8349722739226424,1.2543001070524464,0.0,1.0233796033569338,0.9155091054976477,1.1439600177408458,2.0771931815233655,0.0
+Ischaemic stroke,SECONDARY,RR_counts,4,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,1.0202123493588429,0.8827065998935034,1.1791383885765254,0.8388512276080863,1.2407840669818626,0.0,1.0202123493588429,0.9147940650617981,1.137778738992996,2.0048603389786943,0.0
+Coronary revascularisation,SECONDARY,HR,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.0308016633398127,0.880810467060921,1.2063345167657202,0.6897208212438057,1.5405538536997838,0.012733001564546386,0.9978193400424206,0.9504255363175177,1.0475764773959815,20.245909207537093,80.24292236522086
+Coronary revascularisation,SECONDARY,RR_counts,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.0276730491689807,0.8840008463370385,1.1946955711234828,0.7006542363680119,1.5073225011281564,0.011544447453325184,0.9988465208506762,0.9519200594450807,1.0480862991763231,19.21573612282684,79.183727469861
+Hospitalisation for unstable angina,SECONDARY,HR,3,ILLUMINATE;dal-OUTCOMES;ACCELERATE,1.115478705313713,0.6809738105925163,1.8272255447323247,0.08934612590080038,13.926655794677385,0.026319244456279967,1.1606547954963775,1.0227407680009528,1.3171661837063706,5.99758097788792,66.65322223453646
+Hospitalisation for unstable angina,SECONDARY,RR_counts,3,ILLUMINATE;dal-OUTCOMES;ACCELERATE,1.1173565519016655,0.6899344953358838,1.8095713035333503,0.09704745766416777,12.864692122053912,0.02442702134462073,1.1608099459716377,1.0229570386300302,1.3172398055653,5.689927434894471,64.85016684510506
+New-onset diabetes,SAFETY,HR,1,REVEAL,0.89,0.7910493031410875,1.0013282318241612,,,,0.89,0.7910493031410875,1.0013282318241612,,
+New-onset diabetes,SAFETY,RR_counts,1,dal-GenE,0.811680938230188,0.6422583258839754,1.025795881399373,,,,0.811680938230188,0.6422583258839754,1.025795881399373,,
+Change in systolic blood pressure,SAFETY,MD,2,ILLUMINATE;ACCELERATE,2.8541569972526566,-18.11101428103534,23.819328275540652,,,5.390597925760286,3.266065937871761,2.9532600322803755,3.5788718434631464,100.0880954650281,99.00088017925228
+Serious infection,SAFETY,HR,1,REVEAL,1.01,0.9379335083336375,1.0876037490251755,,,,1.01,0.9379335083336375,1.0876037490251755,,
+Serious infection,SAFETY,RR_counts,4,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,1.0044639787538039,0.9654017838723641,1.0451067125304951,0.9520166180598476,1.0598007067041508,0.0,1.0044639787538039,0.9494574053772457,1.0626573439732552,0.5644228750485385,0.0
+Cancer,SAFETY,HR,1,REVEAL,1.02,0.9336415192601958,1.1143463294395886,,,,1.02,0.9336415192601958,1.1143463294395886,,
+Cancer,SAFETY,RR_counts,3,ILLUMINATE;dal-OUTCOMES;REVEAL,0.9953535810354535,0.89574123400518,1.1060434795997922,0.7290213959544183,1.358984464349035,0.0,0.9953535810354535,0.9256473488996146,1.0703090679812928,0.875362850667097,0.0
+Non-cardiovascular death,SAFETY,HR,1,REVEAL,1.02,0.9113148395818568,1.1416471616739743,,,,1.02,0.9113148395818568,1.1416471616739743,,
+Non-cardiovascular death,SAFETY,RR_counts,2,ILLUMINATE;REVEAL,1.3537085960836768,0.019610039193412587,93.44840900299793,,,0.18876965940997542,1.0473555346284389,0.939264735970536,1.1678854468898467,5.842959182487559,82.88538446413955
+Hepatic adverse events,SAFETY,HR,1,REVEAL,0.91,0.7598623728597655,1.0898026137067691,,,,0.91,0.7598623728597655,1.0898026137067691,,
+Hepatic adverse events,SAFETY,RR_counts,2,ILLUMINATE;REVEAL,0.917778759481875,0.7517586121030089,1.1204631883095364,,,0.0,0.917778759481875,0.7757133286116866,1.0858622899565313,0.03349769192847152,0.0
+Renal adverse events,SAFETY,HR,1,REVEAL,1.04,0.9094536174830146,1.1892854997854805,,,,1.04,0.9094536174830146,1.1892854997854805,,
+Renal adverse events,SAFETY,RR_counts,2,ILLUMINATE;REVEAL,1.0463505065092096,0.9255334226695621,1.1829387849810444,,,0.0,1.0463505065092096,0.9212439830366472,1.1884467118723379,0.02208949833021788,0.0
+Discontinuation due to adverse events,SAFETY,RR_counts,3,ILLUMINATE;dal-OUTCOMES;ACCELERATE,1.2898649638935118,0.7531921244590885,2.208933910819697,0.05952440688516469,27.95074679685164,0.04296909540762925,1.3111208413018116,1.2218418832753626,1.4069233376480645,23.97427628285893,91.65772523681996", stringsAsFactors = FALSE, na.strings = "")
+key_r <- paste(res$outcome, res$measure); key_t <- paste(TGT$outcome, TGT$measure)
+chk <- list()
+if (!setequal(key_r, key_t) || nrow(res) != nrow(TGT)) guard_fail("guard_c", data.frame(in_R_only = paste(setdiff(key_r, key_t), collapse = "|"), in_ref_only = paste(setdiff(key_t, key_r), collapse = "|")), "computed rows differ from the reference rows")
+for (i in seq_len(nrow(TGT))) {
+  j <- match(key_t[i], key_r)
+  for (nm in c("k", "est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "Q", "I2")) {
+    tg <- as.numeric(TGT[[nm]][i]); x <- as.numeric(res[[nm]][j]); tol <- if (nm == "tau2") 1e-7 else if (nm == "I2") 1e-5 else 1e-6
+    ok <- if (is.na(tg)) is.na(x) else (!is.na(x) && (if (nm %in% c("tau2", "I2")) abs(x - tg) <= tol else abs(x - tg) <= tol * max(abs(tg), 1e-12)))
+    chk[[length(chk) + 1]] <- data.frame(key = key_t[i], item = nm, target = tg, got = x, tol = tol, ok = ok)
+  }
+  chk[[length(chk) + 1]] <- data.frame(key = key_t[i], item = "trials", target = NA, got = NA, tol = 0, ok = identical(TGT$trials[i], res$trials[j]))
+}
+chk <- do.call(rbind, chk)
+con <- file(file.path(OUT_DIR, "AT14_REPRO_COMPARISON_v01.csv"), open = "wb"); write.csv(chk, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("Reproduction: %d of %d comparisons within tolerance\n", sum(chk$ok), nrow(chk)))
+if (!all(chk$ok)) guard_fail("guard_c", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons", sum(!chk$ok), nrow(chk)))
+```
+
+```{r write}
+f17 <- function(x) ifelse(is.na(x), "", formatC(x, digits = 17, format = "g"))
+o <- res; for (nm in c("est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "Q", "I2")) o[[nm]] <- f17(o[[nm]]); o$k <- as.character(o$k)
+con <- file(file.path(OUT_DIR, "AT14_R_RESULTS_v01.csv"), open = "wb"); writeLines(c(paste(names(o), collapse = ","), apply(o, 1, function(r) paste(trimws(r), collapse = ","))), con, sep = "\n", useBytes = TRUE); close(con)
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT14.txt"))
+fl <- list.files(OUT_DIR, pattern = "^(AT14_R_|AT14_REPRO|SESSION_INFO)", full.names = TRUE)
+writeLines(sprintf("%s | %s | %d | %s | %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(fl), file.size(fl), vapply(fl, sha_file, ""), R.version.string), file.path(OUT_DIR, "AT14_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat("AT14 outputs written:", basename(fl), sep = "\n")
+```

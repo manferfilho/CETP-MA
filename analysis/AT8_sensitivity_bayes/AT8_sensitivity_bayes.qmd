@@ -1,0 +1,317 @@
+---
+title: "AT8: sensitivity estimators, count-based RR synthesis and Bayesian synthesis"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Sensitivity estimators on the log hazard ratio scale (fixed effect, DerSimonian-Laird, Paule-Mandel, REML with Hartung-Knapp-Sidik-Jonkman intervals), count-based risk ratio synthesis, and Bayesian random-effects synthesis with bayesmeta (vague and sceptical priors on the effect; for the heterogeneity, the prior of Turner et al. 2015 for the outcome class and a half-normal sensitivity prior). Reads `inputs/AT8_INPUT_v03.csv`; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic (bayesmeta uses deterministic numerical integration); the seed is declared for the house standard (D4)
+```
+
+```{r paths}
+# The project root is never typed: it comes from the runner (CETP_PROJECT_DIR) or, failing that, from two levels above this file.
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR  <- file.path(PROJECT_DIR, "analysis", "AT8_sensitivity_bayes")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT")
+dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(bayesmeta); library(digest) })
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "| bayesmeta", as.character(packageVersion("bayesmeta")), "| R", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)   # hashes the bytes; independent of the path encoding
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT8_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  con <- file(f, open = "wb"); write.csv(diag, con, row.names = FALSE, eol = "\n"); close(con)   # binary mode: LF on Windows too
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+```
+
+```{r data}
+# Guard (a): read-and-count with hardcoded expectations.
+inp <- file.path(STEP_DIR, "inputs", "AT8_INPUT_v03.csv")
+INPUT_SHA <- "fbb22be2679ef7d1ff19c26febf4bccaad672b3e7e2efa0a916e519cf69f8e7e"
+if (sha_file(inp) != INPUT_SHA)
+  guard_fail("guard_a", data.frame(file = inp, expected = INPUT_SHA, found = sha_file(inp)), "input file sha256 differs from the one this QMD was written for")
+d <- read.csv(inp, colClasses = "character", na.strings = character(0), stringsAsFactors = FALSE)
+cnt_ok <- c(nrow(d) == 18L, sum(d$usable == "1") == 13L, length(unique(d$trial)) == 9L, setequal(unique(d$outcome), c("MACE", "DEATH")))
+if (!all(cnt_ok)) guard_fail("guard_a", data.frame(check = c("rows18", "usable13", "trials9", "outcomes"), ok = cnt_ok), "read-and-count guard failed")
+SETS <- list(main = c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL"),
+             S1   = c("ILLUMINATE", "dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL", "BROADWAY", "BROOKLYN", "DEFINE", "REALIZE"),
+             S2   = c("dal-OUTCOMES", "dal-GenE", "ACCELERATE", "REVEAL"),
+             S3   = c("ILLUMINATE", "dal-OUTCOMES", "ACCELERATE", "REVEAL"),
+             S4   = c("dal-GenE", "REVEAL"))
+OUTCOMES <- c("MACE", "DEATH")
+get_set <- function(s, oc) {
+  roster <- SETS[[s]]
+  d1 <- d[d$outcome == oc & d$trial %in% roster, , drop = FALSE]
+  d1 <- d1[match(roster, d1$trial), , drop = FALSE]
+  stopifnot(nrow(d1) == length(roster), !anyNA(d1$trial))
+  d1
+}
+zc <- qnorm(0.975)
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)   # as in AT7
+ctl_pm   <- list(tol = 1e-12, maxiter = 1000)         # tight uniroot tolerance for the Paule-Mandel root (metafor default is eps^0.25)
+```
+
+```{r sens}
+# (1) DP-05 sensitivity estimators on the log HR scale (yi = log HR, sei from the reported CI), sets with at least two usable HR.
+# FE: method "FE" (Wald z). DL: method "DL" (Wald z). PM: method "PM" with Wald z (decision AT8-PM) and, as information, with test = "knha".
+# REML + HKSJ is the AT7 model and is refitted here only to obtain tau2, I2 (model-based, metafor i2def "1") and the cross-check against AT7.
+# Q, its p and I2 (Q-based) come from the FE fit.
+sens_rows <- list()
+for (s in names(SETS)) for (oc in OUTCOMES) {
+  d1 <- get_set(s, oc); use <- d1$usable == "1"; k <- sum(use)
+  if (k < 2) next
+  hr <- as.numeric(d1$hr[use]); lo <- as.numeric(d1$ci_lo[use]); hi <- as.numeric(d1$ci_hi[use])
+  yi <- log(hr); sei <- (log(hi) - log(lo)) / (2 * zc)
+  fe  <- rma(yi = yi, sei = sei, method = "FE")
+  dl  <- rma(yi = yi, sei = sei, method = "DL")
+  pm  <- rma(yi = yi, sei = sei, method = "PM", control = ctl_pm)
+  pmk <- rma(yi = yi, sei = sei, method = "PM", test = "knha", control = ctl_pm)
+  rk  <- rma(yi = yi, sei = sei, method = "REML", test = "knha", control = ctl_reml)
+  sens_rows[[length(sens_rows) + 1]] <- data.frame(set = s, outcome = oc, k = k, trials = paste(d1$trial[use], collapse = ";"),
+    REML_KNHA_hr = exp(as.numeric(rk$beta)), REML_KNHA_lo = exp(rk$ci.lb), REML_KNHA_hi = exp(rk$ci.ub),
+    FE_hr = exp(as.numeric(fe$beta)), FE_lo = exp(fe$ci.lb), FE_hi = exp(fe$ci.ub),
+    DL_WALD_hr = exp(as.numeric(dl$beta)), DL_WALD_lo = exp(dl$ci.lb), DL_WALD_hi = exp(dl$ci.ub),
+    PM_WALD_hr = exp(as.numeric(pm$beta)), PM_WALD_lo = exp(pm$ci.lb), PM_WALD_hi = exp(pm$ci.ub),
+    PM_KNHA_hr = exp(as.numeric(pmk$beta)), PM_KNHA_lo = exp(pmk$ci.lb), PM_KNHA_hi = exp(pmk$ci.ub),
+    tau2_REML = rk$tau2, tau2_DL = dl$tau2, tau2_PM = pm$tau2, Q = fe$QE, Qp = fe$QEp, I2_Q = fe$I2, I2_model = rk$I2, stringsAsFactors = FALSE)
+}
+sens_tab <- do.call(rbind, sens_rows)
+print(sens_tab[, c("set", "outcome", "k", "REML_KNHA_hr", "FE_hr", "DL_WALD_hr", "PM_WALD_hr", "tau2_REML", "tau2_DL", "tau2_PM", "Q", "Qp", "I2_Q", "I2_model")], digits = 5, row.names = FALSE)
+```
+
+```{r countrr}
+# (2) SAP 3.2a: count-based risk ratio synthesis. Same rule as AT7: escalc RR, 0.5 added to all four cells of a trial with a zero cell, double-zero trials give no log RR.
+# REML + HKSJ, CI with t(k-1), PI with t(k-2) and sqrt(tau2 + se^2) (project-wide PI, decision AT7-PI).
+crr_rows <- list()
+for (s in names(SETS)) for (oc in OUTCOMES) {
+  d1 <- get_set(s, oc)
+  has <- d1$events_cetp != "" & d1$events_control != "" & d1$n_cetp != "" & d1$n_control != ""
+  c1 <- d1[has, , drop = FALSE]
+  if (nrow(c1) == 0) next
+  ev1 <- as.numeric(c1$events_cetp); n1 <- as.numeric(c1$n_cetp); ev0 <- as.numeric(c1$events_control); n0 <- as.numeric(c1$n_control)
+  es <- escalc(measure = "RR", ai = ev1, n1i = n1, ci = ev0, n2i = n0, add = 1/2, to = "only0", drop00 = TRUE)
+  ok <- is.finite(es$yi) & is.finite(es$vi)
+  if (sum(ok) < 2) next
+  res <- rma(yi = as.numeric(es$yi[ok]), vi = as.numeric(es$vi[ok]), method = "REML", test = "knha", control = ctl_reml)
+  k <- sum(ok); mu <- as.numeric(res$beta)
+  if (k >= 3) { tp <- qt(0.975, k - 2); sp <- sqrt(res$tau2 + res$se^2); pil <- exp(mu - tp * sp); pih <- exp(mu + tp * sp) } else { pil <- NA_real_; pih <- NA_real_ }
+  crr_rows[[length(crr_rows) + 1]] <- data.frame(set = s, outcome = oc, k_rr = k, trials_rr = paste(c1$trial[ok], collapse = ";"), rr = exp(mu), rr_lo = exp(res$ci.lb), rr_hi = exp(res$ci.ub),
+                                                 rr_pi_lo = pil, rr_pi_hi = pih, tau2_rr = res$tau2, stringsAsFactors = FALSE)
+}
+crr_tab <- do.call(rbind, crr_rows)
+print(crr_tab[, c("set", "outcome", "k_rr", "rr", "rr_lo", "rr_hi", "rr_pi_lo", "rr_pi_hi", "tau2_rr")], digits = 5, row.names = FALSE)
+```
+
+```{r bayes}
+# (3) DP-08 Bayesian synthesis with bayesmeta (deterministic numerical integration). Data: log HR and SE of the usable trials, sets with at least two usable HR.
+# Priors on mu (log HR): vague N(0, 2^2); sceptical N(0, sd^2) with sd = log(0.80)/qnorm(0.05), so that P(HR < 0.80) = 0.05 (the SAP prints 0.1357, the rounded value).
+# Priors on tau: (a) Turner et al. 2015, class 'cause-specific mortality / major morbidity event / composite', pharmacological vs placebo/control, as transcribed in the installed bayesmeta
+# (the heterogeneity in that paper refers to log odds ratios, applied here to log HR); (b) half-normal with scale 0.5 (sensitivity prior, SAP 6.2).
+# Accuracy: delta = 1e-4 and epsilon = 1e-6 (tighter than the bayesmeta defaults 0.01 and 1e-4). Central intervals. Outputs per SAP 6.3: posterior median and 95% CrI of HR, P(HR < 1.00), P(HR < 0.90), P(HR < 0.85),
+# posterior predictive distribution for a new trial (median, 95% interval, P(HR_new < 1.00), P(HR_new < 0.90)), and the posterior of tau.
+# The predictive quantities (predict = TRUE) refer to the TRUE effect of a new trial (theta); they do not include that trial's own sampling error (bayesmeta: sd = sqrt(sd_mu^2 + tau^2)).
+# Run time: 40 fits with the tight accuracy settings; the render console shows nothing until the end, progress is appended to R_OUT/AT8_PROGRESS.txt (one line per fit).
+SCEPT_SD <- log(0.80) / qnorm(0.05)
+MU_PRIORS <- c(vague = 2, sceptical = SCEPT_SD)
+TP <- TurnerEtAlPrior(outcome = "cause-specific mortality / major morbidity event / composite (mortality or morbidity)", comparator1 = "pharmacological", comparator2 = "placebo / control")
+tp_chk <- data.frame(item = c("tau2_mu", "tau2_sigma", "tau_mu", "tau_sigma"), got = c(TP$parameters["tau^2", "mu"], TP$parameters["tau^2", "sigma"], TP$parameters["tau", "mu"], TP$parameters["tau", "sigma"]),
+                     target = c(-3.71, 1.74, -1.855, 0.87), stringsAsFactors = FALSE)
+tp_chk$ok <- abs(tp_chk$got - tp_chk$target) < 1e-12
+if (!all(tp_chk$ok)) guard_fail("guard_prior", tp_chk, "the Turner prior parameters in the installed bayesmeta differ from those this QMD was written for")
+cat("Turner prior class:", TP$outcome.type, "|", TP$comparison.type, "| log-normal on tau:", attr(TP$dprior, "bayesmeta.label"), "\n")
+TAU_PRIORS <- list(turner_class = TP$dprior, `halfnormal_0.5` = function(t) dhalfnormal(t, scale = 0.5))
+HR_CUTS <- c(1.00, 0.90, 0.85)
+bay_one <- function(yi, sei, labs, s0, tpf) {
+  bm <- bayesmeta(y = yi, sigma = sei, labels = labs, mu.prior.mean = 0, mu.prior.sd = s0, tau.prior = tpf, interval.type = "central", delta = 1e-4, epsilon = 1e-6)
+  q_mu  <- bm$qposterior(mu.p = c(0.025, 0.5, 0.975))
+  q_prd <- bm$qposterior(theta.p = c(0.025, 0.5, 0.975), predict = TRUE)
+  q_tau <- bm$qposterior(tau.p = c(0.025, 0.5, 0.975))
+  p_mu  <- vapply(HR_CUTS, function(cc) as.numeric(bm$pposterior(mu = log(cc))), numeric(1))
+  p_prd <- vapply(c(1.00, 0.90), function(cc) as.numeric(bm$pposterior(theta = log(cc), predict = TRUE)), numeric(1))
+  data.frame(hr_median = exp(q_mu[2]), cri_lo = exp(q_mu[1]), cri_hi = exp(q_mu[3]), P_lt_1.00 = p_mu[1], P_lt_0.90 = p_mu[2], P_lt_0.85 = p_mu[3],
+             pred_median = exp(q_prd[2]), pred_lo = exp(q_prd[1]), pred_hi = exp(q_prd[3]), Ppred_lt_1.00 = p_prd[1], Ppred_lt_0.90 = p_prd[2],
+             tau_median = q_tau[2], tau_lo = q_tau[1], tau_hi = q_tau[3], stringsAsFactors = FALSE, check.names = FALSE)
+}
+bay_rows <- list()
+for (s in names(SETS)) for (oc in OUTCOMES) {
+  d1 <- get_set(s, oc); use <- d1$usable == "1"; k <- sum(use)
+  if (k < 2) next
+  hr <- as.numeric(d1$hr[use]); lo <- as.numeric(d1$ci_lo[use]); hi <- as.numeric(d1$ci_hi[use])
+  yi <- log(hr); sei <- (log(hi) - log(lo)) / (2 * zc)
+  for (mn in names(MU_PRIORS)) for (tn in names(TAU_PRIORS)) {
+    r <- bay_one(yi, sei, d1$trial[use], MU_PRIORS[[mn]], TAU_PRIORS[[tn]])
+    cat(sprintf("%s | fit %d of 40 done: %s %s %s %s\n", format(Sys.time(), "%H:%M:%S"), length(bay_rows) + 1L, s, oc, mn, tn), file = file.path(OUT_DIR, "AT8_PROGRESS.txt"), append = TRUE)   # the render console shows nothing until the end; this file shows progress
+    bay_rows[[length(bay_rows) + 1]] <- cbind(data.frame(set = s, outcome = oc, k = k, mu_prior = mn, tau_prior = tn, stringsAsFactors = FALSE), r)
+  }
+}
+bay_tab <- do.call(rbind, bay_rows)
+print(bay_tab[, c("set", "outcome", "k", "mu_prior", "tau_prior", "hr_median", "cri_lo", "cri_hi", "P_lt_1.00", "P_lt_0.90", "P_lt_0.85", "pred_lo", "pred_hi")], digits = 4, row.names = FALSE)
+prior_tab <- data.frame(item = c("sceptical_sd", "vague_sd", "turner_log_tau2_mu", "turner_log_tau2_sigma", "turner_log_tau_mu", "turner_log_tau_sigma", "turner_tau_prior_median", "halfnormal_scale", "halfnormal_tau_prior_median"),
+                        value = c(SCEPT_SD, 2, TP$parameters["tau^2", "mu"], TP$parameters["tau^2", "sigma"], TP$parameters["tau", "mu"], TP$parameters["tau", "sigma"], TP$qprior(0.5), 0.5, qhalfnormal(0.5, scale = 0.5)), stringsAsFactors = FALSE)
+print(prior_tab, digits = 8, row.names = FALSE)
+```
+
+```{r repro}
+# Guard (c): reproduction. Targets are hardcoded below: (i) the values printed by the R run of AT7 (REML + HKSJ HR, CI and tau2; same code path, tight tolerance);
+# (ii) the values of the independent Python reference (tools/REFERENCE_AT8_v01.py, 12 significant digits). Tolerances were fixed before the first R run and are not adjusted:
+# closed-form or root-finding estimators 1e-6 relative; Bayesian probabilities 2e-3 absolute and Bayesian HR quantiles 2e-3 relative (bayesmeta approximates the posterior with controlled divergence), tau quantiles 2e-3 absolute.
+# A mismatch stops the run and writes the comparison; nothing is adjusted. The comparison table is always written, also on success.
+TGT_POOLED <- read.csv(text = "set,outcome,REML_KNHA_hr,REML_KNHA_lo,REML_KNHA_hi,tau2_REML
+main,MACE,1.0074099693,0.8536806774,1.1888225576,0.0133420946
+main,DEATH,1.0104637604,0.7861036166,1.2988580507,0.0205676647
+S1,DEATH,1.0104637604,0.7861036166,1.2988580507,0.0205676647
+S2,MACE,0.9600321984,0.8506120496,1.0835278226,0.0029921145
+S2,DEATH,0.9565017757,0.8681777652,1.0538114238,0.0000000000
+S3,MACE,1.0356639923,0.8423198878,1.2733878428,0.0135548056
+S3,DEATH,1.0287247410,0.6925733914,1.5280324161,0.0412854957
+S4,MACE,0.9055056762,0.7785007583,1.0532302262,0.0000000000
+S4,DEATH,0.9740794994,0.8524345392,1.1130835595,0.0000000000", stringsAsFactors = FALSE)
+TGT_SENS   <- read.csv(text = "set,outcome,k,trials,REML_KNHA_hr,REML_KNHA_lo,REML_KNHA_hi,FE_hr,FE_lo,FE_hi,DL_WALD_hr,DL_WALD_lo,DL_WALD_hi,PM_WALD_hr,PM_WALD_lo,PM_WALD_hi,PM_KNHA_hr,PM_KNHA_lo,PM_KNHA_hi,tau2_REML,tau2_DL,tau2_PM,Q,Qp,I2_Q,I2_model
+main,MACE,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.00740996932,0.853680677414,1.1888225576,0.978446435388,0.935816831121,1.02301796151,1.0069644914,0.90456236688,1.12095917768,1.00760819536,0.896249564759,1.13280308886,1.00760819536,0.853572820548,1.18944072598,0.0133420946376,0.0115084301285,0.0143543992436,19.8021326719,0.000546374607857,79.8001555374,82.0787909272
+main,DEATH,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.01046376036,0.786103616667,1.29885805045,0.975505967941,0.914453254079,1.04063481566,1.00278739903,0.879143637869,1.14382055939,1.02028761204,0.846296843543,1.23004926608,1.02028761204,0.78288234241,1.32968487714,0.0205676646675,0.0133840986975,0.0352952561531,11.1818187053,0.0245948545174,64.2276439512,73.3980162716
+S1,MACE,8,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL;BROADWAY;BROOKLYN;DEFINE,0.9821986721,0.862068247444,1.11906944066,0.973943954322,0.931910207892,1.01787363002,0.98405533665,0.889553206485,1.08859694792,0.981906496319,0.880991315468,1.09438123916,0.981906496319,0.861484609387,1.11916145339,0.0130430339451,0.0110047701123,0.0133651197383,22.6412290683,0.00196785583562,69.0829504932,72.5901248627
+S1,DEATH,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.01046376036,0.786103616667,1.29885805045,0.975505967941,0.914453254079,1.04063481566,1.00278739903,0.879143637869,1.14382055939,1.02028761204,0.846296843543,1.23004926608,1.02028761204,0.78288234241,1.32968487714,0.0205676646675,0.0133840986975,0.0352952561531,11.1818187053,0.0245948545174,64.2276439512,73.3980162716
+S2,MACE,4,dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,0.960032198367,0.850612049565,1.08352782255,0.951495599164,0.907793937733,0.997301080782,0.96010082004,0.890115701378,1.0355885007,0.960020857316,0.891088480912,1.03428566997,0.960020857316,0.850623009984,1.08348826174,0.00299211450438,0.00313981144567,0.00296948768381,6.55852110841,0.0873829279778,54.2579805659,53.0599295948
+S2,DEATH,4,dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,0.956501775665,0.868177765215,1.05381142377,0.956501775665,0.895468925336,1.02169446752,0.956501775665,0.895468925336,1.02169446752,0.956501775665,0.895468925336,1.02169446752,0.956501775665,0.868177765215,1.05381142377,0,0,0,2.45688607508,0.483133145578,0,0
+S3,MACE,4,ILLUMINATE;dal-OUTCOMES;ACCELERATE;REVEAL,1.03566399225,0.842319887797,1.27338784277,0.987370852822,0.942590115497,1.03427904131,1.03507437296,0.916332157265,1.16920370967,1.03592438841,0.912078508011,1.17658658667,1.03592438841,0.842447256941,1.27383563739,0.0135548056114,0.0126028747695,0.0140127652892,17.9382023766,0.000452948092723,83.275916187,84.2656191157
+S3,DEATH,4,ILLUMINATE;dal-OUTCOMES;ACCELERATE;REVEAL,1.02872474093,0.692573391436,1.52803241604,0.972890373734,0.908897914133,1.0413883282,1.01180415759,0.85677090454,1.19489077873,1.03421462249,0.806628818259,1.32601248697,1.03421462249,0.690797182549,1.5483558885,0.0412854956844,0.0195673963639,0.0538927652738,11.1205855911,0.0110913778423,73.0230033713,85.0996281107
+S4,MACE,2,dal-GenE;REVEAL,0.905505676242,0.778500758268,1.05323022617,0.905505676242,0.851955632303,0.962421631618,0.905505676242,0.851955632303,0.962421631618,0.905505676242,0.851955632303,0.962421631618,0.905505676242,0.778500758268,1.05323022617,0,0,0,0.146235202032,0.702159413275,0,0
+S4,DEATH,2,dal-GenE;REVEAL,0.9740794994,0.852434539183,1.11308355954,0.9740794994,0.902110241829,1.05179037678,0.9740794994,0.902110241829,1.05179037678,0.9740794994,0.902110241829,1.05179037678,0.9740794994,0.852434539183,1.11308355954,0,0,0,0.0718665096091,0.788638281177,0,0", stringsAsFactors = FALSE)
+TGT_CRR    <- read.csv(text = "set,outcome,k_rr,trials_rr,rr,rr_lo,rr_hi,rr_pi_lo,rr_pi_hi,tau2_rr
+main,MACE,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.00761655118,0.859404424603,1.18138920996,0.675532287892,1.50294979591,0.0125015386096
+main,DEATH,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.01046262627,0.78686523985,1.29759794609,0.588079271984,1.73621953319,0.0208158647694
+S1,MACE,8,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL;BROADWAY;BROOKLYN;DEFINE,0.983771095561,0.868838105539,1.11390782965,0.729388295373,1.32687290789,0.012189852136
+S1,DEATH,7,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL;BROADWAY;DEFINE,1.00561745993,0.838150130828,1.20654574702,0.682686639155,1.48130403865,0.0171607738673
+S2,MACE,4,dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,0.960589086322,0.858724195858,1.07453754909,0.733910747322,1.25728012041,0.00267258756149
+S2,DEATH,4,dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,0.957329201075,0.867500695257,1.05645932533,0.8379294023,1.09374273861,0
+S3,MACE,4,ILLUMINATE;dal-OUTCOMES;ACCELERATE;REVEAL,1.03313347708,0.842364868079,1.26710505377,0.58436710305,1.82653126073,0.0134244611926
+S3,DEATH,4,ILLUMINATE;dal-OUTCOMES;ACCELERATE;REVEAL,1.02696294904,0.692221443745,1.52357732954,0.368736451497,2.86018074543,0.0413084954101
+S4,MACE,2,dal-GenE;REVEAL,0.90724470121,0.840738752648,0.979011548213,,,0
+S4,DEATH,2,dal-GenE;REVEAL,0.976100644573,0.834284752035,1.14202311143,,,0", stringsAsFactors = FALSE)
+TGT_BAYES  <- read.csv(text = "hr_median,cri_lo,cri_hi,P_lt_1.00,P_lt_0.90,P_lt_0.85,pred_median,pred_lo,pred_hi,Ppred_lt_1.00,Ppred_lt_0.90,tau_median,tau_lo,tau_hi,set,outcome,k,mu_prior,tau_prior
+1.00589641203,0.869161037725,1.17098391057,0.460911621608,0.0532569779625,0.0157906841836,1.00553282791,0.711677591427,1.430411679,0.482859333546,0.207424683841,0.124850221963,0.0508354597836,0.310979713853,main,MACE,5,vague,turner_class
+1.00621554967,0.837681407638,1.21627800007,0.463293357046,0.0789510442162,0.0311475914788,1.00569356702,0.646692634457,1.57562366284,0.484413754918,0.23716357317,0.146498195563,0.0511506664688,0.434457261408,main,MACE,5,vague,halfnormal_0.5
+1.00466967453,0.892146835321,1.13447851928,0.465181011605,0.032625400836,0.0055617903325,1.00430542894,0.727729418165,1.3909579125,0.486046567741,0.19986776441,0.121106559282,0.0498041354518,0.289285625364,main,MACE,5,sceptical,turner_class
+1.0046508522,0.879406306135,1.15018891458,0.467873061086,0.0456929867178,0.010087889379,1.00413834225,0.678165248976,1.49101040618,0.487879516153,0.225765355448,0.138929513501,0.0492625065871,0.383471160242,main,MACE,5,sceptical,halfnormal_0.5
+1.00083450895,0.851270347062,1.23330291728,0.495382277274,0.075117361553,0.0243225110463,0.997860364261,0.677787865483,1.55555629426,0.506655085545,0.219473097642,0.131611692337,0.0292244225258,0.387299110783,main,DEATH,5,vague,turner_class
+1.00320930768,0.811414671432,1.31883276515,0.484401480887,0.100567476941,0.044727371336,0.997970599085,0.586281002274,1.82883611038,0.505778637864,0.244254566692,0.171091543249,0.0111132842519,0.552992860736,main,DEATH,5,vague,halfnormal_0.5
+0.998636769446,0.881017074497,1.15782539103,0.508902876578,0.0468751868015,0.00857067563597,0.995605425658,0.700674750876,1.46517382427,0.514818735331,0.209288756963,0.12338111725,0.0280199971112,0.350669054358,main,DEATH,5,sceptical,turner_class
+0.99901091777,0.869203963458,1.17984063825,0.506061017262,0.0586747521498,0.0143660078759,0.99392860808,0.629429208412,1.63493754635,0.519803454944,0.229933603074,0.151941858178,0.00931383959512,0.480113320128,main,DEATH,5,sceptical,halfnormal_0.5
+0.980116251232,0.845948955723,1.10584097352,0.640755784469,0.0970819744486,0.0277333039511,0.980853028267,0.69537749192,1.34064549372,0.562126646886,0.257459029124,0.121698261301,0.049456336679,0.283873246658,S1,MACE,8,vague,turner_class
+0.977092997525,0.819337246861,1.11972338208,0.648685080253,0.130823957169,0.0473015489947,0.97812998718,0.644437560155,1.41761881131,0.564625968834,0.285831637801,0.138936865025,0.0485299385135,0.363231240974,S1,MACE,8,vague,halfnormal_0.5
+0.983854595239,0.874417533568,1.09463302193,0.626642616506,0.0597948984189,0.0101563674836,0.984500879955,0.716578940112,1.33098225456,0.55216457278,0.239322610597,0.11848864816,0.0485430505861,0.269311673764,S1,MACE,8,sceptical,turner_class
+0.9823053023,0.862835344921,1.10292741129,0.630594736157,0.0774193656014,0.0163783264509,0.983138317232,0.677573169613,1.39848138104,0.55240288273,0.262258986184,0.13325725176,0.0469396714281,0.335328641984,S1,MACE,8,sceptical,halfnormal_0.5
+1.00083450895,0.851270347062,1.23330291728,0.495382277274,0.075117361553,0.0243225110463,0.997860364261,0.677787865483,1.55555629426,0.506655085545,0.219473097642,0.131611692337,0.0292244225258,0.387299110783,S1,DEATH,5,vague,turner_class
+1.00320930768,0.811414671432,1.31883276515,0.484401480887,0.100567476941,0.044727371336,0.997970599085,0.586281002274,1.82883611038,0.505778637864,0.244254566692,0.171091543249,0.0111132842519,0.552992860736,S1,DEATH,5,vague,halfnormal_0.5
+0.998636769446,0.881017074497,1.15782539103,0.508902876578,0.0468751868015,0.00857067563597,0.995605425658,0.700674750876,1.46517382427,0.514818735331,0.209288756963,0.12338111725,0.0280199971112,0.350669054358,S1,DEATH,5,sceptical,turner_class
+0.99901091777,0.869203963458,1.17984063825,0.506061017262,0.0586747521498,0.0143660078759,0.99392860808,0.629429208412,1.63493754635,0.519803454944,0.229933603074,0.151941858178,0.00931383959512,0.480113320128,S1,DEATH,5,sceptical,halfnormal_0.5
+0.959366111828,0.844628320029,1.08991065196,0.792156244497,0.115281783759,0.0287527043058,0.95916786297,0.734074666791,1.25385927414,0.67957225649,0.243426050856,0.0821984999546,0.0243423099403,0.258490822422,S2,MACE,4,vague,turner_class
+0.958195922599,0.821141540594,1.12002248874,0.793704473814,0.125379085021,0.0425257131251,0.957563933977,0.686085211251,1.34032773747,0.695145235329,0.237749812563,0.0823708464654,0.00667479423627,0.377965458743,S2,MACE,4,vague,halfnormal_0.5
+0.964052978404,0.871926610007,1.07663814755,0.782117073012,0.0739693892533,0.0104882507089,0.963344155479,0.758281907597,1.24055714558,0.667831120378,0.218861216594,0.0797151840771,0.0239661403931,0.237126918435,S2,MACE,4,sceptical,turner_class
+0.962829483104,0.867695752859,1.08788095805,0.788433387708,0.0754100319174,0.0137337591209,0.961277668759,0.73123466439,1.29503742381,0.688266906948,0.208923539531,0.0773758824931,0.00626228665999,0.317935699414,S2,MACE,4,sceptical,halfnormal_0.5
+0.950785351182,0.826419199442,1.08844885642,0.810165699992,0.176449387092,0.0466132383258,0.951199434509,0.723110938792,1.24325115312,0.711012855624,0.274699331551,0.0774678115956,0.0197308868575,0.262646673553,S2,DEATH,4,vague,turner_class
+0.952154010764,0.809456708829,1.11061144179,0.812557666605,0.16752050493,0.0544345825867,0.952874991097,0.684059541527,1.31387224358,0.731321854416,0.247184622393,0.0683390846396,0.00304622063662,0.375309164142,S2,DEATH,4,vague,halfnormal_0.5
+0.958049098742,0.858373086988,1.07644159482,0.794992969473,0.115787136139,0.0179035553255,0.957698504858,0.752352708157,1.23229082772,0.69359724237,0.238720908781,0.0745371748564,0.0192540493434,0.240627487822,S2,DEATH,4,sceptical,turner_class
+0.95872018482,0.858623098031,1.08242151377,0.802815407602,0.104421444733,0.0184737659008,0.958280129162,0.734213142297,1.27260108762,0.720974514772,0.208489645453,0.0625256075469,0.00279147781656,0.315321918222,S2,DEATH,4,sceptical,halfnormal_0.5
+1.03281360678,0.87224589926,1.24261336778,0.316728273819,0.0432488826809,0.016390553727,1.03209499277,0.70915836005,1.52906606806,0.407762051975,0.173301908136,0.129141958986,0.0516013802864,0.353414618941,S3,MACE,4,vague,turner_class
+1.034230479,0.8199067348,1.32688516025,0.335593933703,0.0745464333622,0.037146384835,1.03329804237,0.61274821802,1.77573879152,0.418765465902,0.212910475362,0.159488597003,0.0533221859209,0.536548387057,S3,MACE,4,vague,halfnormal_0.5
+1.025430533,0.89890816405,1.17081590166,0.333260247341,0.0258247501527,0.00546629510637,1.02502277458,0.727148049834,1.44563812405,0.422865688873,0.171378124012,0.12342074319,0.0500433941768,0.317599135173,S3,MACE,4,sceptical,turner_class
+1.02471063367,0.88024657082,1.18855332749,0.351566207105,0.0410915452875,0.0111755052315,1.02438086666,0.657154706649,1.58597619811,0.433745227681,0.205926498429,0.146496015396,0.0504251907003,0.45103933915,S3,MACE,4,sceptical,halfnormal_0.5
+1.00848109809,0.808030592217,1.33777133717,0.463697518753,0.112227156187,0.0486404392738,1.00503877872,0.610237084914,1.77661050001,0.487665610698,0.252371788504,0.167448588036,0.0365948989583,0.496108162695,S3,DEATH,4,vague,turner_class
+1.01607986591,0.737589185847,1.49423607663,0.445469768867,0.152233263994,0.0860428579028,1.01043261264,0.484758518679,2.27591355249,0.479890554232,0.289941600368,0.240378122963,0.0248802926469,0.718292435065,S3,DEATH,4,vague,halfnormal_0.5
+1.00244721333,0.864088016746,1.1888723099,0.486458242501,0.0681808301939,0.0164482310377,0.998959580819,0.649203502675,1.59024727064,0.502892614822,0.241499659811,0.151986810878,0.0339594360124,0.430354298012,S3,DEATH,4,sceptical,turner_class
+1.00459693525,0.847136849327,1.21554865922,0.47714909318,0.0867714251745,0.0268792220777,0.99921916895,0.550079537125,1.8719073876,0.501858639017,0.276556381039,0.205899866166,0.0184048451332,0.610589096421,S3,DEATH,4,sceptical,halfnormal_0.5
+0.900101536021,0.693033327155,1.1607337205,0.8812596122,0.499394733791,0.239643428757,0.900409947837,0.579080302632,1.38906320892,0.801254045867,0.498303495405,0.0962617581189,0.0213731028741,0.456059017093,S4,MACE,2,vague,turner_class
+0.901289204475,0.577147640496,1.39953649724,0.836008571034,0.49264755262,0.261769509112,0.901861995415,0.415586959323,1.94374351775,0.769879737833,0.492001456687,0.126016383953,0.00461316821654,0.790099484923,S4,MACE,2,vague,halfnormal_0.5
+0.922147972896,0.808149788849,1.10006630323,0.861587399456,0.345907766778,0.0970201273633,0.91947463173,0.67999302935,1.32981613776,0.770835158734,0.411514986924,0.0878318111571,0.0203867054993,0.361999125488,S4,MACE,2,sceptical,turner_class
+0.923243395931,0.805448622544,1.13944959116,0.83358229289,0.331940045057,0.0899068236447,0.918115919433,0.595077048545,1.58655020058,0.762166006562,0.406647821007,0.0937385392379,0.00365888281263,0.603551688665,S4,MACE,2,sceptical,halfnormal_0.5
+0.979055906512,0.749024845919,1.29213788267,0.598411596567,0.178312177206,0.0867925407398,0.978710605561,0.623025690439,1.55382312015,0.571896764278,0.254152362638,0.101055859343,0.0222712039917,0.469969061251,S4,DEATH,2,vague,turner_class
+0.978476760103,0.620125759504,1.56483059384,0.591675224733,0.216771067701,0.137045365736,0.977848962431,0.44123493033,2.19937503341,0.571749513738,0.278716342029,0.139348876931,0.00530709053485,0.806033315513,S4,DEATH,2,vague,halfnormal_0.5
+0.984039600316,0.848475621406,1.15494766086,0.594579229202,0.100026178615,0.026111469014,0.982965129833,0.71078538255,1.38470869757,0.566319558879,0.210720591353,0.0892024150626,0.0209506343129,0.355652819268,S4,DEATH,2,sceptical,turner_class
+0.983425379933,0.837583694756,1.17726366871,0.59918160217,0.105274827277,0.0336615803112,0.981443797021,0.614615987344,1.61309447799,0.576969563217,0.21596825896,0.0961997067089,0.00394431231756,0.592994437671,S4,DEATH,2,sceptical,halfnormal_0.5", stringsAsFactors = FALSE)
+TGT_PRIORS <- read.csv(text = "item,value
+sceptical_sd,0.135661646519
+vague_sd,2
+turner_log_tau2_mu,-3.71
+turner_log_tau2_sigma,1.74
+turner_log_tau_mu,-1.855
+turner_log_tau_sigma,0.87
+turner_tau_prior_median,0.156452942675
+halfnormal_scale,0.5
+halfnormal_tau_prior_median,0.337244875098", stringsAsFactors = FALSE)
+cmp_tab <- function(got, tgt, keys, spec, label) {
+  kg <- do.call(paste, c(got[keys], sep = "|")); kt <- do.call(paste, c(tgt[keys], sep = "|"))
+  out <- list()
+  for (i in seq_along(kt)) {
+    j <- match(kt[i], kg)
+    for (nm in names(spec)) {
+      tg <- as.numeric(tgt[[nm]][i]); sp <- spec[[nm]]
+      x <- if (is.na(j)) NA_real_ else as.numeric(got[[nm]][j])
+      ok <- if (is.na(j)) FALSE else if (is.na(tg)) is.na(x) else (!is.na(x) && (if (sp[2] == 1) abs(x - tg) <= sp[1] else abs(x - tg) <= sp[1] * abs(tg)))
+      out[[length(out) + 1]] <- data.frame(block = label, key = kt[i], item = nm, ok = ok, got = x, target = tg, tol = sp[1], absolute = sp[2], stringsAsFactors = FALSE)
+    }
+  }
+  do.call(rbind, out)
+}
+S_REL <- c(1e-6, 0); S_ABS <- c(1e-8, 1)
+spec_pooled <- list(REML_KNHA_hr = c(1e-8, 0), REML_KNHA_lo = c(1e-8, 0), REML_KNHA_hi = c(1e-8, 0), tau2_REML = c(1e-8, 1))
+spec_sens <- list(REML_KNHA_hr = S_REL, REML_KNHA_lo = S_REL, REML_KNHA_hi = S_REL, FE_hr = S_REL, FE_lo = S_REL, FE_hi = S_REL, DL_WALD_hr = S_REL, DL_WALD_lo = S_REL, DL_WALD_hi = S_REL,
+                  PM_WALD_hr = S_REL, PM_WALD_lo = S_REL, PM_WALD_hi = S_REL, PM_KNHA_hr = S_REL, PM_KNHA_lo = S_REL, PM_KNHA_hi = S_REL,
+                  tau2_REML = c(1e-7, 1), tau2_DL = S_ABS, tau2_PM = S_ABS, Q = S_REL, Qp = S_ABS, I2_Q = c(1e-6, 1), I2_model = c(1e-5, 1))
+spec_crr <- list(rr = S_REL, rr_lo = S_REL, rr_hi = S_REL, rr_pi_lo = S_REL, rr_pi_hi = S_REL, tau2_rr = c(1e-7, 1))
+P2 <- c(2e-3, 1); Q2 <- c(2e-3, 0); T2 <- c(2e-3, 1)
+spec_bay <- list(hr_median = Q2, cri_lo = Q2, cri_hi = Q2, P_lt_1.00 = P2, P_lt_0.90 = P2, P_lt_0.85 = P2, pred_median = Q2, pred_lo = Q2, pred_hi = Q2, Ppred_lt_1.00 = P2, Ppred_lt_0.90 = P2,
+                 tau_median = T2, tau_lo = T2, tau_hi = T2)
+if (nrow(sens_tab) != 10 || nrow(crr_tab) != 10 || nrow(bay_tab) != 40) guard_fail("guard_c", data.frame(block = c("sens", "crr", "bayes"), n = c(nrow(sens_tab), nrow(crr_tab), nrow(bay_tab)), expected = c(10, 10, 40)), "computed tables have an unexpected number of rows")
+chk <- rbind(cmp_tab(sens_tab, TGT_POOLED, c("set", "outcome"), spec_pooled, "AT7_R_values"),
+             cmp_tab(sens_tab, TGT_SENS, c("set", "outcome"), spec_sens, "py_sens"),
+             cmp_tab(crr_tab, TGT_CRR, c("set", "outcome"), spec_crr, "py_countRR"),
+             cmp_tab(bay_tab, TGT_BAYES, c("set", "outcome", "mu_prior", "tau_prior"), spec_bay, "py_bayes"))
+pri <- merge(data.frame(item = TGT_PRIORS$item, target = TGT_PRIORS$value), prior_tab, by = "item", sort = FALSE)
+pri_chk <- data.frame(block = "py_priors", key = pri$item, item = "value", ok = abs(pri$value - pri$target) <= 1e-9 * pmax(1, abs(pri$target)), got = pri$value, target = pri$target, tol = 1e-9, absolute = 0, stringsAsFactors = FALSE)
+chk <- rbind(chk, pri_chk)
+chk$diff <- chk$got - chk$target
+con <- file(file.path(OUT_DIR, "AT8_REPRO_COMPARISON_v03.csv"), open = "wb"); write.csv(chk, con, row.names = FALSE, eol = "\n"); close(con)   # binary mode: LF on Windows too
+if (nrow(TGT_POOLED) != 9 || nrow(TGT_SENS) != 10 || nrow(TGT_CRR) != 10 || nrow(TGT_BAYES) != 40 || nrow(pri) != 9) guard_fail("guard_c", data.frame(block = c("pooled", "sens", "crr", "bayes", "priors"), n = c(nrow(TGT_POOLED), nrow(TGT_SENS), nrow(TGT_CRR), nrow(TGT_BAYES), nrow(pri))), "target tables have an unexpected number of rows")
+if (!all(chk$ok)) guard_fail("guard_c", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons", sum(!chk$ok), nrow(chk)))
+cat(sprintf("[guard c] OK: %d comparisons (AT7 R values, Python reference)\n", nrow(chk)))
+```
+
+```{r write}
+# Output files (plain ASCII decimals, no scientific notation, 10 decimals): sensitivity, count-RR, Bayesian summaries and priors, plus a manifest with sha256 and the session information.
+f10 <- function(x) ifelse(is.na(x), "", sprintf("%.10f", x))
+write_csv_lf <- function(df, path) {
+  df[] <- lapply(df, function(x) trimws(as.character(x)))
+  lines <- c(paste(names(df), collapse = ","), apply(df, 1, function(r) paste(r, collapse = ",")))
+  con <- file(path, open = "wb"); writeLines(lines, con, sep = "\n", useBytes = TRUE); close(con)
+}
+NUM <- "^-?[0-9]{1,12}(\\.[0-9]{1,12})?$"
+assert_num <- function(v, what) { v <- v[nzchar(v)]; bad <- v[!grepl(NUM, v)]; if (length(bad)) guard_fail("format", data.frame(what = what, value = bad), "an output value is not a plain ASCII decimal") }
+fmt_df <- function(df, num_cols) { for (nm in num_cols) { df[[nm]] <- f10(df[[nm]]); assert_num(df[[nm]], nm) }; df }
+sens_out <- fmt_df(sens_tab, setdiff(names(sens_tab), c("set", "outcome", "k", "trials")))
+write_csv_lf(sens_out, file.path(OUT_DIR, "AT8_R_SENS_v03.csv"))
+crr_out <- fmt_df(crr_tab, setdiff(names(crr_tab), c("set", "outcome", "k_rr", "trials_rr")))
+write_csv_lf(crr_out, file.path(OUT_DIR, "AT8_R_COUNTRR_v03.csv"))
+bay_out <- fmt_df(bay_tab, setdiff(names(bay_tab), c("set", "outcome", "k", "mu_prior", "tau_prior")))
+bay_out$tau_prior_status <- ifelse(bay_out$tau_prior == "turner_class", "TURNER_2015_PRIOR", "SENSITIVITY_PRIOR_SAP_6.2")
+write_csv_lf(bay_out, file.path(OUT_DIR, "AT8_R_BAYES_v03.csv"))
+pri_out <- fmt_df(prior_tab, "value")
+write_csv_lf(pri_out, file.path(OUT_DIR, "AT8_R_PRIORS_v03.csv"))
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT8_SENS_BAYES.txt"))
+files <- list.files(OUT_DIR, pattern = "^AT8_R_.*\\.csv$|^AT8_REPRO_COMPARISON_v03\\.csv$", full.names = TRUE)
+man <- sprintf("%s | %s | %d bytes | sha256 %s | %s | metafor %s | bayesmeta %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(files), file.size(files), vapply(files, sha_file, ""), R.version.string,
+               as.character(packageVersion("metafor")), as.character(packageVersion("bayesmeta")))
+writeLines(man, file.path(OUT_DIR, "AT8_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat(man, sep = "\n")
+```

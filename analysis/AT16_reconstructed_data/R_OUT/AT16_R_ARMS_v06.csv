@@ -1,0 +1,11 @@
+trial,arm,cetp,n_points,n_ipd,events_rec,events_pub,nrisk_used
+ILLUMINATE,torcetrapib,1,54,7533,469,464,10
+ILLUMINATE,atorvastatin_only,0,84,7534,380,373,10
+dal-OUTCOMES,dalcetrapib,1,255,7938,627,656,4
+dal-OUTCOMES,placebo,0,255,7933,645,633,4
+dal-GenE,dalcetrapib,1,963,3071,299,292,5
+dal-GenE,placebo,0,280,3076,329,327,5
+ACCELERATE,evacetrapib,1,297,6038,783,779,5
+ACCELERATE,placebo,0,294,6054,802,776,5
+REVEAL,anacetrapib,1,550,15225,1649,1640,5
+REVEAL,placebo,0,551,15224,1810,1803,5

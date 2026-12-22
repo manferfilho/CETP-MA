@@ -1,0 +1,344 @@
+---
+title: "AT17: figures (sensitivity set S2 forest, secondary outcomes, Bayesian posteriors)"
+format:
+  html:
+    embed-resources: true
+editor: visual
+---
+
+Figures: forest plot of MACE in sensitivity set S2, secondary outcomes, and Bayesian posteriors. Reads `../AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv` and `../AT14_secondary_safety/inputs/AT14_INPUT_v01.csv`; writes figures to `FIGURES/` and tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts); guard (b) checks that no drawn text leaves the figure and re-reads the exported PNG; guard (c) compares every drawn or written value with the reproduction targets hardcoded in this file. A guard that fails stops the run and writes a diagnostic file to `RENDER_LOGS/`.
+
+```{r}
+#| label: seed
+set.seed(20260902)
+# No step is stochastic: REML, Knapp-Hartung, bayesmeta numerical integration and drawing are deterministic. Seed declared by DP-11 (D4).
+```
+
+```{r}
+#| label: house
+root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+if (!nzchar(root)) root <- Sys.getenv("AT17_PROJECT_DIR", unset = "")
+if (!nzchar(root)) { root <- normalizePath(getwd(), winslash = "/"); while (!file.exists(file.path(root, "CETP-MA.Rproj")) && dirname(root) != root) root <- dirname(root) }
+stopifnot(file.exists(file.path(root, "CETP-MA.Rproj")))
+Sys.setenv(CETP_PROJECT_DIR = root)
+source(file.path(root, "analysis", "common", "HOUSE_FUNCTIONS_v02.R"), encoding = "UTF-8")
+stopifnot(HOUSE_VERSION == "HOUSE_FUNCTIONS_v02")
+HOUSE_HR_SIDE <- c(left = "Favors CETP inhibitor", right = "Favors placebo")   # successor of 2026-12-22: American spelling in the drawn text; the house file itself is unchanged
+US_LAB <- function(x) { x <- sub("Ischaemic", "Ischemic", x, fixed = TRUE); x <- sub("revascularisation", "revascularization", x, fixed = TRUE); sub("Hospitalisation", "Hospitalization", x, fixed = TRUE) }   # drawn labels only; the outcome keys of the frozen inputs are unchanged
+suppressPackageStartupMessages({ library(metafor); library(bayesmeta) })
+ANALYSIS <- "AT17_FIGURES"
+STEP_DIR <- file.path(PROJECT_DIR, "analysis", "AT17_figures")
+stopifnot(dir.exists(STEP_DIR))
+FIG_DIR <- file.path(STEP_DIR, "FIGURES"); LOG_DIR <- file.path(STEP_DIR, "RENDER_LOGS"); ANALYSIS_DIR <- STEP_DIR   # figures, logs and session information go to the folder of this step
+for (dd in c(FIG_DIR, LOG_DIR, file.path(STEP_DIR, "R_OUT"))) dir.create(dd, showWarnings = FALSE)
+STEPS_DIR <- file.path(PROJECT_DIR, "analysis")
+zc <- 1.959964   # SAP 1.3 (as in AT12)
+ctl_reml <- list(threshold = 1e-10, maxiter = 1000)
+sha <- function(p) file_hash(p)
+EN <- "\u2013"
+cat("metafor", as.character(packageVersion("metafor")), "| bayesmeta", as.character(packageVersion("bayesmeta")), "|", R.version.string, "\n")
+```
+
+## Inputs and guard (a)
+
+```{r}
+#| label: data
+F_PAIR <- file.path(STEPS_DIR, "AT8_sensitivity_bayes", "inputs", "AT8_INPUT_v03.csv")
+F_SEC  <- file.path(STEPS_DIR, "AT14_secondary_safety", "inputs", "AT14_INPUT_v01.csv")
+SHAS <- c(pair = "fbb22be2679ef7d1ff19c26febf4bccaad672b3e7e2efa0a916e519cf69f8e7e", sec = "39b151e38f956dcfebd0743cb569c50b1ca61f8f6ed2da972897ffcc95f177c6")
+got <- c(pair = sha(F_PAIR), sec = sha(F_SEC))
+if (!all(got == SHAS)) guard_fail(ANALYSIS, "guard_a_sha", data.frame(file = names(SHAS), expected = SHAS, found = got), "an input file differs from the one this QMD was written for")
+pair <- read.csv(F_PAIR, colClasses = "character", na.strings = character(0))
+MAIN <- c("ILLUMINATE", "dal-OUTCOMES", "ACCELERATE", "REVEAL", "dal-GenE")   # chronological order of the primary publications (as in AT12)
+DRUG <- c("ILLUMINATE" = "torcetrapib", "dal-OUTCOMES" = "dalcetrapib", "ACCELERATE" = "evacetrapib", "REVEAL" = "anacetrapib", "dal-GenE" = "dalcetrapib")
+get_oc <- function(oc, roster = MAIN) {
+  x <- pair[pair$outcome == oc & pair$trial %in% roster & pair$usable == "1", ]
+  x <- x[match(roster, x$trial), ]; stopifnot(!anyNA(x$trial))
+  x$HR <- as.numeric(x$hr); x$lo <- as.numeric(x$ci_lo); x$hi <- as.numeric(x$ci_hi)
+  x$yi <- log(x$HR); x$sei <- (log(x$hi) - log(x$lo)) / (2 * zc); x$drug <- DRUG[x$trial]; x
+}
+S2 <- setdiff(MAIN, "ILLUMINATE")
+mace <- count_guard(get_oc("MACE"), key = "trial", expect_k = 5, expect_N = 79626, expect_events = 7743, n_cols = c("n_cetp", "n_control"),
+                    event_cols = c("events_cetp", "events_control"), analysis = ANALYSIS, label = "main set, MACE")
+death <- count_guard(get_oc("DEATH"), key = "trial", expect_k = 5, expect_N = 79626, expect_events = 3750, n_cols = c("n_cetp", "n_control"),
+                     event_cols = c("events_cetp", "events_control"), analysis = ANALYSIS, label = "main set, all-cause death")
+mace_s2 <- count_guard(get_oc("MACE", S2), key = "trial", expect_k = 4, expect_N = 64559, expect_events = 6906, n_cols = c("n_cetp", "n_control"),
+                       event_cols = c("events_cetp", "events_control"), analysis = ANALYSIS, label = "S2 (without torcetrapib), MACE")
+sec <- read.csv(F_SEC, colClasses = "character", na.strings = character(0))
+num <- function(x) suppressWarnings(ifelse(x == "", NA_real_, as.numeric(x)))
+SEC_OC <- c("Cardiovascular death", "Coronary heart disease death", "Myocardial infarction", "Ischaemic stroke", "Coronary revascularisation", "Hospitalisation for unstable angina")
+sec_ok <- c(rows = nrow(sec) == 70L, outcomes = all(SEC_OC %in% sec$outcome), estimates = sum(sec$est != "") == 31L)
+if (!all(sec_ok)) guard_fail(ANALYSIS, "guard_a_count", data.frame(check = names(sec_ok), ok = sec_ok), "AT14 input read-and-count guard failed")
+```
+
+## Models and guard (c) against the earlier R runs
+
+```{r}
+#| label: models
+fit_re <- function(yi, sei) rma(yi = yi, sei = sei, method = "REML", test = "knha", control = ctl_reml)
+pi_k2 <- function(res) { tp <- qt(0.975, res$k - 2); s <- sqrt(res$tau2 + res$se^2); exp(as.numeric(res$b) + c(-1, 1) * tp * s) }
+res_m <- rma(yi = yi, sei = sei, data = mace, method = "REML", test = "knha", slab = trial, control = ctl_reml)
+res_d <- rma(yi = yi, sei = sei, data = death, method = "REML", test = "knha", slab = trial, control = ctl_reml)
+res_s2 <- rma(yi = yi, sei = sei, data = mace_s2, method = "REML", test = "knha", slab = trial, control = ctl_reml)
+pis2 <- pi_k2(res_s2)
+# (i) AT7 v03 (R_OUT/AT7_R_POOLED_v03.csv). AT7 used qnorm(0.975) for the SE, this QMD 1.959964 (as AT12): tolerance 1e-7.
+T7 <- read.csv(text = "set,outcome,k,hr,ci_lo,ci_hi,pi_lo,pi_hi,tau2
+main,MACE,5,1.0074099693,0.8536806774,1.1888225576,0.6660969655,1.5236142766,0.0133420946
+main,DEATH,5,1.0104637604,0.7861036166,1.2988580507,0.5891011657,1.7332116632,0.0205676647
+S2,MACE,4,0.9600321984,0.8506120496,1.0835278226,0.7207787906,1.2787027503,0.0029921145", stringsAsFactors = FALSE)
+pick7 <- function(s, oc, nm) T7[[nm]][T7$set == s & T7$outcome == oc]
+for (z in list(list("main", "MACE", res_m), list("main", "DEATH", res_d), list("S2", "MACE", res_s2))) {
+  r <- z[[3]]; p <- pi_k2(r)
+  assert_repro(paste(z[[1]], z[[2]], "HR"), exp(as.numeric(r$b)), pick7(z[[1]], z[[2]], "hr"), tol = 1e-7, analysis = ANALYSIS)
+  assert_repro(paste(z[[1]], z[[2]], "CI lower"), exp(r$ci.lb), pick7(z[[1]], z[[2]], "ci_lo"), tol = 1e-7, analysis = ANALYSIS)
+  assert_repro(paste(z[[1]], z[[2]], "CI upper"), exp(r$ci.ub), pick7(z[[1]], z[[2]], "ci_hi"), tol = 1e-7, analysis = ANALYSIS)
+  assert_repro(paste(z[[1]], z[[2]], "tau2"), r$tau2, pick7(z[[1]], z[[2]], "tau2"), tol = 1e-7, analysis = ANALYSIS)
+  assert_repro(paste(z[[1]], z[[2]], "PI lower"), p[1], pick7(z[[1]], z[[2]], "pi_lo"), tol = 1e-7, analysis = ANALYSIS)
+  assert_repro(paste(z[[1]], z[[2]], "PI upper"), p[2], pick7(z[[1]], z[[2]], "pi_hi"), tol = 1e-7, analysis = ANALYSIS)
+}
+# (ii) AT14 v01 (R_OUT/AT14_R_RESULTS_v01.csv), HR rows. AT14 used qnorm(0.975): tolerance 1e-7.
+T14 <- read.csv(text = "outcome,k,trials,est,lo,hi
+Coronary heart disease death,3,ILLUMINATE;dal-OUTCOMES;REVEAL,0.94163782193495549,0.76554304059452671,1.1582389763608889
+Cardiovascular death,3,dal-GenE;ACCELERATE;REVEAL,0.95508744078516905,0.6552293663215969,1.3921720643666107
+Myocardial infarction,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,0.95534697220392062,0.79315122878424404,1.1507109920237815
+Ischaemic stroke,4,ILLUMINATE;dal-OUTCOMES;dal-GenE;REVEAL,1.0233796033569338,0.88039593031959706,1.1895850224873339
+Coronary revascularisation,5,ILLUMINATE;dal-OUTCOMES;dal-GenE;ACCELERATE;REVEAL,1.030801663338706,0.88081046705985477,1.2063345167645905
+Hospitalisation for unstable angina,3,ILLUMINATE;dal-OUTCOMES;ACCELERATE,1.1154787053145838,0.68097381058895046,1.8272255447447456", stringsAsFactors = FALSE)
+sec_rows <- list()
+for (oc in SEC_OC) {
+  h <- sec[sec$outcome == oc & sec$est_type %in% c("HR", "RATE_RATIO") & sec$est != "" & sec$lo != "" & sec$hi != "", ]
+  r <- fit_re(log(num(h$est)), (log(num(h$hi)) - log(num(h$lo))) / (2 * zc)); t <- T14[T14$outcome == oc, ]
+  stopifnot(nrow(t) == 1, t$k == nrow(h), identical(t$trials, paste(h$trial, collapse = ";")))
+  assert_repro(paste(oc, "HR"), exp(as.numeric(r$b)), t$est, tol = 1e-7, analysis = ANALYSIS)
+  assert_repro(paste(oc, "CI lower"), exp(r$ci.lb), t$lo, tol = 1e-7, analysis = ANALYSIS)
+  assert_repro(paste(oc, "CI upper"), exp(r$ci.ub), t$hi, tol = 1e-7, analysis = ANALYSIS)
+  sec_rows[[oc]] <- data.frame(outcome = oc, k = nrow(h), trials = paste(h$trial, collapse = ", "), est = exp(as.numeric(r$b)), lo = exp(r$ci.lb), hi = exp(r$ci.ub), tau2 = r$tau2, stringsAsFactors = FALSE)
+}
+f3 <- rbind(data.frame(outcome = "MACE (trial-defined)", k = 5L, trials = paste(MAIN, collapse = ", "), est = exp(as.numeric(res_m$b)), lo = exp(res_m$ci.lb), hi = exp(res_m$ci.ub), tau2 = res_m$tau2, stringsAsFactors = FALSE),
+            data.frame(outcome = "All-cause death", k = 5L, trials = paste(MAIN, collapse = ", "), est = exp(as.numeric(res_d$b)), lo = exp(res_d$ci.lb), hi = exp(res_d$ci.ub), tau2 = res_d$tau2, stringsAsFactors = FALSE),
+            do.call(rbind, sec_rows))
+rownames(f3) <- NULL; print(f3, digits = 4)
+# (iii) AT8 v03 (R_OUT/AT8_R_BAYES_v03.csv), main set: same code and accuracy settings, so a tight tolerance (1e-8).
+SCEPT_SD <- log(0.80) / qnorm(0.05)
+MU_PRIORS <- c(vague = 2, sceptical = SCEPT_SD)
+TP <- TurnerEtAlPrior(outcome = "cause-specific mortality / major morbidity event / composite (mortality or morbidity)", comparator1 = "pharmacological", comparator2 = "placebo / control")
+stopifnot(abs(TP$parameters["tau", "mu"] - (-1.855)) < 1e-12, abs(TP$parameters["tau", "sigma"] - 0.87) < 1e-12)
+TAU_PRIORS <- list(turner_class = TP$dprior, `halfnormal_0.5` = function(t) dhalfnormal(t, scale = 0.5))
+T8 <- read.csv(text = "outcome,mu_prior,tau_prior,hr_median,cri_lo,cri_hi,P_lt_1.00,P_lt_0.90
+MACE,vague,turner_class,1.0058963263,0.8691596467,1.1709859105,0.4609121330,0.0532579297
+MACE,vague,halfnormal_0.5,1.0062154639,0.8376798133,1.2162803777,0.4632937795,0.0789518103
+MACE,sceptical,turner_class,1.0046695947,0.8921460969,1.1344793877,0.4651815592,0.0326260639
+MACE,sceptical,halfnormal_0.5,1.0046507748,0.8794056162,1.1501897056,0.4678735331,0.0456935335
+DEATH,vague,turner_class,1.0008344038,0.8512698854,1.2333044515,0.4953828562,0.0751175757
+DEATH,vague,halfnormal_0.5,1.0032088740,0.8114135981,1.3188353167,0.4844035337,0.1005674838
+DEATH,sceptical,turner_class,0.9986366770,0.8810168828,1.1578257172,0.5089034848,0.0468753503
+DEATH,sceptical,halfnormal_0.5,0.9990105577,0.8692038079,1.1798406996,0.5060632431,0.0586747220", stringsAsFactors = FALSE)
+BM <- list()
+for (oc in c("MACE", "DEATH")) {
+  x <- if (oc == "MACE") mace else death
+  yi <- log(x$HR); sei <- (log(x$hi) - log(x$lo)) / (2 * qnorm(0.975))   # AT8 used qnorm(0.975)
+  for (mn in names(MU_PRIORS)) for (tn in names(TAU_PRIORS)) {
+    bm <- bayesmeta(y = yi, sigma = sei, labels = x$trial, mu.prior.mean = 0, mu.prior.sd = MU_PRIORS[[mn]], tau.prior = TAU_PRIORS[[tn]], interval.type = "central", delta = 1e-4, epsilon = 1e-6)
+    key <- paste(oc, mn, tn); BM[[key]] <- bm; t <- T8[T8$outcome == oc & T8$mu_prior == mn & T8$tau_prior == tn, ]; stopifnot(nrow(t) == 1)
+    q <- exp(bm$qposterior(mu.p = c(0.025, 0.5, 0.975)))
+    assert_repro(paste(key, "median"), q[2], t$hr_median, tol = 1e-8, analysis = ANALYSIS)
+    assert_repro(paste(key, "CrI lower"), q[1], t$cri_lo, tol = 1e-8, analysis = ANALYSIS)
+    assert_repro(paste(key, "CrI upper"), q[3], t$cri_hi, tol = 1e-8, analysis = ANALYSIS)
+    assert_repro(paste(key, "P(HR<1)"), as.numeric(bm$pposterior(mu = 0)), t$P_lt_1.00, tol = 1e-8, analysis = ANALYSIS)
+    assert_repro(paste(key, "P(HR<0.90)"), as.numeric(bm$pposterior(mu = log(0.90))), t$P_lt_0.90, tol = 1e-8, analysis = ANALYSIS)
+  }
+}
+rt <- repro_table(); con <- file(file.path(STEP_DIR, "R_OUT", "AT17_REPRO_v04.csv"), open = "wb"); write.csv(rt, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("[guard c] %d of %d reproduced\n", sum(rt$pass), nrow(rt)))
+```
+
+## F2: forest plot of S2 (the AT12 forest function, copied unchanged)
+
+```{r}
+#| label: forest-fun
+make_forest <- function(x, res, pi, title, foot_extra) {
+  force(x); force(res); force(pi)
+  function() {
+    k <- res$k; wi <- as.numeric(weights(res))
+    est_text <- sprintf("%.2f [%.2f; %.2f]", x$HR, x$lo, x$hi); wt_text <- sprintf("%.1f%%", wi)
+    en_cetp <- sprintf("%s/%s", x$events_cetp, x$n_cetp); en_ctrl <- sprintf("%s/%s", x$events_control, x$n_control)
+    est_overall <- sprintf("%.2f [%.2f; %.2f]", exp(as.numeric(res$b)), exp(res$ci.lb), exp(res$ci.ub))
+    w_sqrt <- sqrt(wi); w_range <- max(w_sqrt) - min(w_sqrt)
+    w_norm <- if (w_range > 0) (w_sqrt - min(w_sqrt)) / w_range else rep(0.5, length(w_sqrt))
+    psize_vec <- HOUSE_PSIZE[1] + diff(HOUSE_PSIZE) * w_norm
+    # D11 ticks from {0.5, 0.7, 1, 1.5, 2}; a CI beyond 2 (ILLUMINATE, all-cause death) is drawn by metafor as an arrow at the axis limit (decision AT12-D2)
+    ticks <- hr_ticks(pmax(c(x$lo, exp(res$ci.lb), pi[1]), 0.5), pmin(c(x$hi, exp(res$ci.ub), pi[2]), 2))
+    at_log <- log(ticks); alim <- range(at_log); graph_range <- diff(alim)
+    text_area <- max(graph_range * 2.0, 1.6)
+    xlim <- c(alim[1] - text_area, alim[2] + graph_range * 0.10)
+    x0 <- xlim[1] + 0.02 * text_area
+    x_trial <- x0; x_drug <- x0 + 0.193 * text_area; x_en_c <- x0 + 0.426 * text_area; x_en_p <- x0 + 0.555 * text_area; x_hr <- x0 + 0.635 * text_area; x_wt <- x0 + 0.892 * text_area
+    step <- HOUSE_ROW_STEP; rows <- seq(k, by = -step, length.out = k)
+    row_overall <- min(rows) - 0.20; row_pi <- row_overall - 0.09
+    ylim <- c(row_overall - 0.62, rows[1] + 0.95)
+    oldmar <- par("mar"); par(mar = c(5.0, 4, 1.8, 1.8)); oldxpd <- par("xpd"); par(xpd = NA)
+    forest(res, rows = rows, ylim = ylim, xlim = xlim, alim = alim, atransf = exp, annotate = FALSE, header = FALSE, addfit = FALSE, refline = NA,
+           lty = c(1, 0, 0), pch = HOUSE_PCH, psize = psize_vec, cex = HOUSE_CEX[["body"]], xaxt = "n", xlab = "", bty = "n", textpos = c(x_trial, xlim[2]))
+    usr <- par("usr")
+    axis(1, at = at_log, labels = as.character(ticks), cex.axis = HOUSE_CEX[["body"]], lwd = 0, lwd.ticks = 1, gap.axis = -1)
+    g_segments(min(at_log), usr[3], max(at_log), usr[3], label = "axis line", lwd = 1)
+    g_segments(0, usr[3], 0, rows[1] + 0.10, label = "reference line HR = 1", col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+    g_mtext(HOUSE_HR_XLAB, side = 1, line = 1.9, at = mean(alim), cex = HOUSE_CEX[["body"]])
+    gap <- 0.07 * graph_range
+    g_mtext(HOUSE_HR_SIDE[["left"]], side = 1, at = -gap, adj = 1, line = 3.1, cex = HOUSE_CEX[["subheader"]])
+    g_mtext(HOUSE_HR_SIDE[["right"]], side = 1, at = gap, adj = 0, line = 3.1, cex = HOUSE_CEX[["subheader"]])
+    for (i in seq_len(k)) {
+      g_text(x_drug, rows[i], x$drug[i], pos = 4, cex = HOUSE_CEX[["body"]])
+      g_text(x_en_c, rows[i], en_cetp[i], adj = c(0.5, 0.35), cex = HOUSE_CEX[["subheader"]])
+      g_text(x_en_p, rows[i], en_ctrl[i], adj = c(0.5, 0.35), cex = HOUSE_CEX[["subheader"]])
+      g_text(x_hr, rows[i], est_text[i], pos = 4, cex = HOUSE_CEX[["body"]])
+      g_text(x_wt, rows[i], wt_text[i], adj = c(0.5, 0.35), cex = HOUSE_CEX[["body"]])
+    }
+    top_y <- rows[1] + 0.20; top_y2 <- rows[1] + 0.35
+    g_text(x_trial, top_y, "Trial", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_drug, top_y, "Drug", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_en_c, top_y2, "CETP inhibitor", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_p, top_y2, "Placebo", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_c, top_y, "Events/N", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_p, top_y, "Events/N", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_hr, top_y, "HR [95% CI]", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_wt, top_y, "Weight", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(mean(xlim), rows[1] + 0.60, title, font = 2, cex = HOUSE_CEX[["title"]])
+    par(xpd = FALSE); clip(alim[1], alim[2], usr[3], usr[4])
+    addpoly(res, row = row_overall, col = HOUSE_COL_DIAMOND_FILL, border = HOUSE_COL_DIAMOND_BORDER, mlab = "", annotate = FALSE, cex = HOUSE_CEX[["body"]])
+    pl <- pmax(log(pi), alim[1]); pl[2] <- min(log(pi[2]), alim[2])
+    segments(pl[1], row_pi, pl[2], row_pi, lwd = 1.5, col = HOUSE_COL_DIAMOND_BORDER)   # D6: PI bar beneath the diamond
+    do.call("clip", as.list(usr)); par(xpd = NA)
+    g_text(pl[1], row_pi, "PI", pos = 2, cex = HOUSE_CEX[["subheader"]], col = HOUSE_COL_DIAMOND_BORDER)
+    g_text(x_trial, row_overall, "Total (95% CI)", pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_en_c, row_overall, sprintf("%d/%d", sum(as.integer(x$events_cetp)), sum(as.integer(x$n_cetp))), adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_en_p, row_overall, sprintf("%d/%d", sum(as.integer(x$events_control)), sum(as.integer(x$n_control))), adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["subheader"]])
+    g_text(x_hr, row_overall, est_overall, pos = 4, font = 2, cex = HOUSE_CEX[["body"]])
+    g_text(x_wt, row_overall, "100.0%", adj = c(0.5, 0.35), font = 2, cex = HOUSE_CEX[["body"]])
+    p_het <- ifelse(res$QEp < 0.0001, "P < 0.0001", sprintf("P = %.4f", res$QEp))
+    het_str <- sprintf("Heterogeneity: Tau\u00B2 = %.4f; Q = %.2f, df = %d (%s); I\u00B2 = %.1f%%", res$tau2, res$QE, res$k - 1, p_het, res$I2)
+    p_ov <- ifelse(res$pval < 0.0001, "P < 0.0001", sprintf("P = %.2f", res$pval))
+    test_str <- sprintf("Test for overall effect (HKSJ): t = %.2f, df = %d (%s)", res$zval, res$ddf, p_ov)
+    pi_str <- sprintf("Prediction interval (t, k - 2 df): %.2f to %.2f. %s", pi[1], pi[2], foot_extra)
+    g_text(x_trial, row_overall - 0.22, het_str, pos = 4, cex = HOUSE_CEX[["footnote"]])
+    g_text(x_trial, row_overall - 0.32, test_str, pos = 4, cex = HOUSE_CEX[["footnote"]])
+    g_text(x_trial, row_overall - 0.42, pi_str, pos = 4, cex = HOUSE_CEX[["footnote"]])
+    par(xpd = oldxpd); par(mar = oldmar); invisible(NULL)
+  }
+}
+FOOT <- "REVEAL: rate ratio."
+draw_f2 <- make_forest(mace_s2, res_s2, pis2, "Trial-defined MACE, sensitivity set S2 (without torcetrapib)", FOOT)
+```
+
+## F3 and F6: drawing functions
+
+```{r}
+#| label: draw
+.PG <- new.env(parent = emptyenv()); .PG$rows <- list()
+pg_text <- function(x, y, labels, cex = 1, font = 1, adj = c(0.5, 0.5), col = "black") {   # multi-panel registration (as in AT16): ndc boxes replayed in the last panel
+  graphics::text(x, y, labels, cex = cex, font = font, adj = adj, col = col, xpd = NA)
+  n <- max(length(x), length(y), length(labels)); x <- rep_len(x, n); y <- rep_len(y, n); labels <- rep_len(as.character(labels), n)
+  for (i in seq_len(n)) {
+    w <- graphics::strwidth(labels[i], cex = cex, font = font); h <- graphics::strheight(labels[i], cex = cex, font = font); x0 <- x[i] - adj[1] * w; y0 <- y[i] - adj[2] * h
+    .PG$rows[[length(.PG$rows) + 1]] <- data.frame(label = labels[i], nx0 = grconvertX(x0, "user", "ndc"), nx1 = grconvertX(x0 + w, "user", "ndc"), ny0 = grconvertY(y0, "user", "ndc"), ny1 = grconvertY(y0 + h, "user", "ndc"), stringsAsFactors = FALSE)
+  }
+  invisible(NULL)
+}
+pg_flush <- function() {
+  for (r in .PG$rows) geom_record("text", r$label, grconvertX(r$nx0, "ndc", "user"), grconvertX(r$nx1, "ndc", "user"), grconvertY(r$ny0, "ndc", "user"), grconvertY(r$ny1, "ndc", "user"))
+  .PG$rows <- list(); invisible(NULL)
+}
+hr3 <- function(e, l, h) sprintf("%.2f [%.2f; %.2f]", e, l, h)
+draw_f3 <- function() {
+  par(mfrow = c(1, 1), oma = c(0, 0, 0, 0), mar = c(0.4, 0.4, 0.4, 0.4), mgp = c(3, 1, 0), tcl = -0.5, las = 0, cex = 1)   # v02: every parameter set here, none restored on exit
+  plot(NA, xlim = c(0, 1), ylim = c(0, 1), xaxs = "i", yaxs = "i", axes = FALSE, xlab = "", ylab = "")
+  ticks <- hr_ticks(min(f3$lo), max(f3$hi)); FX <- c(0.42, 0.70); lr <- log(range(ticks)); mx <- function(v) FX[1] + (log(v) - lr[1]) / diff(lr) * diff(FX)
+  n <- nrow(f3); ytop <- 0.82; ybot <- 0.33; step <- (ytop - ybot) / (n - 1); yy <- ytop - (seq_len(n) - 1) * step
+  g_text(0.5, 0.955, "Figure F3. Primary and secondary outcomes, main set: pooled hazard ratios", cex = HOUSE_CEX[["title"]], font = 2)
+  g_text(0.015, 0.875, "Outcome", cex = HOUSE_CEX[["body"]], font = 2, adj = c(0, 0.5))
+  g_text(0.335, 0.875, "Trials (k)", cex = HOUSE_CEX[["body"]], font = 2)
+  g_text(0.72, 0.875, "HR [95% CI]", cex = HOUSE_CEX[["body"]], font = 2, adj = c(0, 0.5))
+  g_text(0.92, 0.875, "Tau\u00B2", cex = HOUSE_CEX[["body"]], font = 2)
+  g_segments(mx(1), ybot - 0.55 * step, mx(1), ytop + 0.45 * step, label = "reference line HR = 1", col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+  for (i in seq_len(n)) {
+    y <- yy[i]; prim <- i <= 2
+    g_text(0.015, y, US_LAB(f3$outcome[i]), cex = HOUSE_CEX[["body"]], font = if (prim) 2 else 1, adj = c(0, 0.5))
+    g_text(0.335, y, as.character(f3$k[i]), cex = HOUSE_CEX[["body"]])
+    g_text(0.72, y, hr3(f3$est[i], f3$lo[i], f3$hi[i]), cex = HOUSE_CEX[["body"]], font = if (prim) 2 else 1, adj = c(0, 0.5))
+    g_text(0.92, y, sprintf("%.4f", f3$tau2[i]), cex = 0.85)
+    h <- 0.30 * step; polygon(mx(c(f3$lo[i], f3$est[i], f3$hi[i], f3$est[i])), c(y, y + h, y, y - h), col = HOUSE_COL_DIAMOND_FILL, border = HOUSE_COL_DIAMOND_BORDER, lwd = 1.2)
+    geom_record("diamond", f3$outcome[i], mx(f3$lo[i]), mx(f3$hi[i]), y - h, y + h)
+  }
+  g_segments(0.015, (yy[2] + yy[3]) / 2, 0.985, (yy[2] + yy[3]) / 2, label = "separator", col = "grey70", lwd = 0.8)
+  ya <- ybot - 0.62 * step
+  g_segments(mx(min(ticks)), ya, mx(max(ticks)), ya, label = "axis"); for (v in ticks) g_segments(mx(v), ya, mx(v), ya - 0.012, label = "tick")
+  g_text(mx(ticks), ya - 0.034, as.character(ticks), cex = HOUSE_CEX[["body"]])
+  g_text(mx(1), ya - 0.080, HOUSE_HR_XLAB, cex = HOUSE_CEX[["body"]])
+  g_text(mx(1) - 0.012, ya - 0.122, HOUSE_HR_SIDE[["left"]], cex = HOUSE_CEX[["subheader"]], adj = c(1, 0.5)); g_text(mx(1) + 0.012, ya - 0.122, HOUSE_HR_SIDE[["right"]], cex = HOUSE_CEX[["subheader"]], adj = c(0, 0.5))
+  g_text(0.015, c(0.105, 0.075, 0.045), c("Random effects (REML, Hartung-Knapp-Sidik-Jonkman) on trial-reported hazard ratios (REVEAL: rate ratios).",
+                                          "k differs by outcome (reporting and definitions differ); prediction intervals are in the Supplemental Tables.",
+                                          "Cardiovascular death: dal-GenE, ACCELERATE and REVEAL."), cex = HOUSE_CEX[["footnote"]] * 0.86, adj = c(0, 0.5))
+}
+COLS6 <- c(turner_class = HOUSE_COL_DIAMOND_BORDER, `halfnormal_0.5` = "grey35"); LTY6 <- c(vague = 1, sceptical = 2)
+LAB6 <- c(turner_class = "Turner tau prior", `halfnormal_0.5` = "half-normal (0.5) tau prior")
+draw_f6 <- function() {
+  .PG$rows <- list()
+  par(mfrow = c(1, 2), mar = c(3.4, 3.6, 2.4, 0.8), oma = c(3.6, 0.2, 1.6, 0.2), mgp = c(2.1, 0.6, 0), tcl = -0.3, las = 1); par(cex = 1)   # v02: not restored on exit
+  ticks <- c(0.7, 1, 1.5); xr <- log(c(0.62, 1.62)); g <- seq(xr[1], xr[2], length.out = 801)
+  for (ip in 1:2) {
+    oc <- c("MACE", "DEATH")[ip]
+    dens <- lapply(names(BM)[startsWith(names(BM), paste0(oc, " "))], function(k) list(key = k, y = BM[[k]]$dposterior(mu = g)))
+    ymax <- max(sapply(dens, function(z) max(z$y))); ytop <- ymax * 1.45
+    plot(NA, xlim = xr, ylim = c(0, ytop), xaxs = "i", yaxs = "i", xaxt = "n", yaxt = "n", xlab = "", ylab = "", bty = "l")
+    axis(1, at = log(ticks), labels = as.character(ticks), cex.axis = 0.85); axis(2, at = pretty(c(0, ytop)), cex.axis = 0.80)
+    title(xlab = "Pooled hazard ratio (log scale)", cex.lab = 0.85); title(ylab = "Posterior density (log HR)", cex.lab = 0.85)
+    abline(v = 0, col = HOUSE_REFLINE$col, lty = HOUSE_REFLINE$lty, lwd = HOUSE_REFLINE$lwd)
+    for (z in dens) { p <- strsplit(z$key, " ")[[1]]; lines(g, z$y, col = COLS6[[p[3]]], lty = LTY6[[p[2]]], lwd = if (p[2] == "vague" && p[3] == "turner_class") 2.2 else 1.4) }
+    u <- par("usr"); x0 <- u[1] + 0.03 * diff(u[1:2]); lh <- 0.075 * diff(u[3:4]); y0 <- u[4] - 0.07 * diff(u[3:4])
+    b <- BM[[paste(oc, "vague turner_class")]]; q <- exp(b$qposterior(mu.p = c(0.025, 0.5, 0.975)))
+    pg_text(u[1], u[4] + 0.05 * diff(u[3:4]), c("A  Trial-defined MACE", "B  All-cause death")[ip], cex = 0.95, font = 2, adj = c(0, 0))
+    txt <- c(sprintf("Vague mu, Turner tau: HR %.2f (95%% CrI %.2f%s%.2f)", q[2], q[1], EN, q[3]),
+             sprintf("P(HR < 1) = %.2f; P(HR < 0.90) = %.2f", as.numeric(b$pposterior(mu = 0)), as.numeric(b$pposterior(mu = log(0.90)))))
+    rect(x0 - 0.01 * diff(u[1:2]), y0 - 1.5 * lh, x0 + max(strwidth(txt, cex = 0.76)) * 1.04, y0 + 0.55 * lh, col = "white", border = NA)
+    pg_text(x0, y0 - (0:1) * lh, txt, cex = 0.76, adj = c(0, 0.5))
+  }
+  u <- par("usr"); xl <- grconvertX(c(0.05, 0.11, 0.53, 0.59), "ndc", "user"); yl <- grconvertY(c(0.113, 0.076), "ndc", "user")
+  for (j in 1:2) for (i in 1:2) {
+    mn <- names(LTY6)[i]; tn <- names(COLS6)[j]; xs <- xl[(2 * j - 1):(2 * j)]
+    segments(xs[1], yl[i], xs[2], yl[i], col = COLS6[[tn]], lty = LTY6[[mn]], lwd = if (i == 1 && j == 1) 2.2 else 1.4, xpd = NA)
+    pg_text(xs[2] + diff(grconvertX(c(0, 0.008), "ndc", "user")), yl[i], sprintf("%s mu prior, %s", c(vague = "Vague N(0, 2\u00B2)", sceptical = "Skeptical N(0, 0.136\u00B2)")[[mn]], LAB6[[tn]]), cex = 0.74, adj = c(0, 0.5))
+  }
+  pg_text(grconvertX(0.012, "ndc", "user"), grconvertY(1 - 0.03, "ndc", "user"), "Figure F6. Bayesian random-effects meta-analysis (bayesmeta), main set: posterior of the pooled hazard ratio", cex = HOUSE_CEX[["title"]] * 0.92, font = 2, adj = c(0, 1))
+  pg_text(grconvertX(0.012, "ndc", "user"), grconvertY(0.036, "ndc", "user"), "Skeptical prior: P(HR < 0.80) = 0.05. Turner et al. 2015 prior for tau (composite or morbidity outcomes, pharmacological vs placebo).", cex = 0.72, adj = c(0, 0.5))
+  pg_flush()
+}
+```
+
+```{r}
+#| label: preview
+#| fig-width: 10
+#| fig-height: 6
+geom_reset("AT17_F2"); draw_f2(); invisible(check_geometry(0.10, ANALYSIS))
+geom_reset("AT17_F3"); draw_f3(); invisible(check_geometry(0.10, ANALYSIS))
+geom_reset("AT17_F6"); draw_f6(); invisible(check_geometry(0.10, ANALYSIS))
+```
+
+## Export (byte-identical export_all) and guard (b) on the PNGs
+
+```{r}
+#| label: export
+p2 <- export_with_guards(draw_f2, stub = "AT17_F2_Forest_MACE_S2_v04", width = 10, height = 5, analysis = ANALYSIS)
+p3 <- export_with_guards(draw_f3, stub = "AT17_F3_Secondary_outcomes_v04", width = 10, height = 6, analysis = ANALYSIS)
+p6 <- export_with_guards(draw_f6, stub = "AT17_F6_Bayesian_posteriors_v04", width = 10, height = 5.5, analysis = ANALYSIS)
+print(c(p2, p3, p6))
+f10 <- function(v) ifelse(is.na(v), "", sprintf("%.10f", v))
+fo <- f3; for (nm in c("est", "lo", "hi", "tau2")) fo[[nm]] <- f10(fo[[nm]])
+con <- file(file.path(STEP_DIR, "R_OUT", "AT17_R_F3_VALUES_v04.csv"), open = "wb"); writeLines(c(paste(names(fo), collapse = ","), apply(fo, 1, function(r) paste(gsub(",", ";", trimws(r)), collapse = ","))), con, sep = "\n"); close(con)
+```
+
+## Session info (D5)
+
+```{r}
+#| label: session
+write_session_info(ANALYSIS)
+```
