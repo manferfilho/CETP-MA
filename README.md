@@ -16,7 +16,7 @@ The protocol is registered in PROSPERO (CRD420261498000). The reference of the a
 
 Not in this repository: the figure files, the HTML reports and the render logs, which the code writes when it is run; the risk-of-bias and GRADE working tables. The full texts of the trial reports and the files exported from the bibliographic databases are not redistributed.
 
-The code is the code used for the article. For this repository the file paths and the names of files and folders were changed to this layout, and internal working notes were removed from titles, comments and labels. The tables in `R_OUT/` come from a run of this repository's code on 22 December 2026; all 51 are identical, byte for byte, to the tables of the analysis runs behind the article, except one text label in `AT8_R_BAYES_v03.csv`.
+The code is the code used for the article. For this repository the file paths and the names of files and folders were changed to this layout, and internal working notes were removed from titles, comments and labels. The tables in `R_OUT/` come from runs of this repository's code on 22 December 2026. Of the 53 tables, 51 are identical, byte for byte, to the tables of the analysis runs behind the article; `AT8_R_BAYES_v03.csv` differs in one text label, and `AT20_REPRO_COMPARISON_v01.csv` is written only by the code of this repository.
 
 ## How to run
 
@@ -24,9 +24,9 @@ The code is the code used for the article. For this repository the file paths an
 2. Open `CETP-MA.Rproj` in RStudio, or start R in the folder that holds `run_all.R`.
 3. Run `source("run_all.R", encoding = "UTF-8")`.
 
-The run of 22 December 2026 took 21 minutes, of which the Bayesian step took 11.5. Each step writes its tables to `analysis/<step>/R_OUT/`, its figures (4 steps) to `analysis/<step>/FIGURES/` as TIFF, PNG and PDF, and an HTML report beside its Quarto file. The input files are read and never changed. A step that fails does not stop the others; the summary at the end lists each result.
+The runs of 22 December 2026 took 21 minutes in all, of which the Bayesian step took 11.5. Each step writes its tables to `analysis/<step>/R_OUT/`, its figures (4 steps) to `analysis/<step>/FIGURES/` as TIFF, PNG and PDF, and an HTML report beside its Quarto file. The input files are read and never changed. A step that fails does not stop the others; the summary at the end lists each result.
 
-That run used R 4.5.2 on Windows 11 with metafor 5.0-1, bayesmeta 3.5, RTSA 0.2.2, survival 3.8-3, survRM2 1.0-4, IPDfromKM 0.1.10, digest 0.6.39 and png 0.1-9. Each step records its own session information (`SESSION_INFO_*.txt`).
+Those runs used R 4.5.2 on Windows 11 with metafor 5.0-1, bayesmeta 3.5, RTSA 0.2.2, survival 3.8-3, survRM2 1.0-4, IPDfromKM 0.1.10, digest 0.6.39 and png 0.1-9. Each step records its own session information (`SESSION_INFO_*.txt`).
 
 ### What the code checks before it reports anything
 

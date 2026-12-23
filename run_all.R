@@ -20,7 +20,7 @@ local({
   if (is.null(quarto_bin) || !nzchar(quarto_bin)) stop("quarto binary not found by quarto::quarto_path(); install Quarto or set QUARTO_PATH")
   # Order: a step that reads files of another step comes after it.
   steps <- c("AT7_pairwise", "AT8_sensitivity_bayes", "AT9_trial_sequential", "AT4S_set_S5", "AT11_metaregression", "AT14_secondary_safety", "AT15_covariates",
-             "AT16_reconstructed_data", "AT19_robustness", "AT18_s1_counts_central", "AT12_figures", "AT17_figures")
+             "AT16_reconstructed_data", "AT19_robustness", "AT20_added_outcomes", "AT18_s1_counts_central", "AT12_figures", "AT17_figures")
   for (st in steps) if (!file.exists(file.path(PROJECT_DIR, "analysis", st, paste0(st, ".qmd")))) stop(st, ".qmd not found in analysis/", st, ". Nothing was run.")
   .owd <- getwd(); on.exit(setwd(.owd), add = TRUE)
   result <- character(0)

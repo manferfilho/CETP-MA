@@ -1,0 +1,147 @@
+---
+title: "AT20: post hoc analyses of outcomes and trial data added after the other steps"
+format:
+  html:
+    embed-resources: true
+editor: visual
+execute:
+  warning: true
+  message: true
+---
+
+Post hoc analyses of outcomes and trial data that the other steps do not use: (1) the harmonized 3-point MACE (cardiovascular death, myocardial infarction, or stroke); (2) new-onset diabetes, which the 5 outcome trials report, 3 of them in secondary reports; (3) the change in systolic blood pressure, with every trial that prints a difference and its precision; (4) all-cause death in sensitivity set S1 with BROOKLYN. Reads the 3 files of `inputs/`, where each value stands beside the report, page and table in which it was read; writes its tables to `R_OUT/`. Guard (a) checks each input file (sha256 and hardcoded counts) before anything is computed; guard (c) compares the results with the reproduction targets hardcoded in this file and stops the run if one differs.
+
+```{r seed}
+set.seed(20260902)  # no step in this QMD is stochastic (REML); the seed is declared for the house standard
+```
+
+```{r paths}
+env_root <- Sys.getenv("CETP_PROJECT_DIR", unset = "")
+PROJECT_DIR <- if (nzchar(env_root)) env_root else file.path(getwd(), "..", "..")
+PROJECT_DIR <- normalizePath(PROJECT_DIR, winslash = "/", mustWork = TRUE)
+stopifnot(file.exists(file.path(PROJECT_DIR, "CETP-MA.Rproj")), dir.exists(file.path(PROJECT_DIR, "analysis")))
+STEP_DIR <- file.path(PROJECT_DIR, "analysis", "AT20_added_outcomes")
+stopifnot(dir.exists(STEP_DIR))
+OUT_DIR <- file.path(STEP_DIR, "R_OUT"); dir.create(OUT_DIR, showWarnings = FALSE)
+suppressPackageStartupMessages({ library(metafor); library(digest) })
+cat("PROJECT_DIR =", PROJECT_DIR, "\nmetafor", as.character(packageVersion("metafor")), "|", R.version.string, "\n")
+sha_file <- function(p) digest(readBin(p, "raw", file.size(p)), algo = "sha256", serialize = FALSE)
+guard_fail <- function(guard, diag, msg) {
+  f <- file.path(OUT_DIR, sprintf("AT20_%s_FAIL_%s.csv", guard, format(Sys.time(), "%Y%m%d_%H%M%S")))
+  con <- file(f, open = "wb"); write.csv(diag, con, row.names = FALSE, eol = "\n"); close(con)
+  stop(msg, " | diagnostic written to ", basename(f), call. = FALSE)
+}
+zc <- qnorm(0.975)
+```
+
+```{r data}
+# Guard (a): the three input files exist, have the sha256 this QMD was written for, and give the hardcoded counts.
+files <- file.path(STEP_DIR, "inputs", c("AT20_INPUT_RATIOS_v01.csv", "AT20_INPUT_COUNTS_v01.csv", "AT20_INPUT_SBP_v01.csv"))
+if (!all(file.exists(files))) guard_fail("guard_a", data.frame(file = files, exists = file.exists(files)), "an input file is missing")
+SHA <- c("a7bfd6e09972cc96fe0e79c32149dea7a407b73816e9b35e9e7ae0e28fdc6a6c", "c56fcdc5e20806cc04be7b08035b75276ab5142946c29251ce5b30947953636a", "5b8ef89288601d99df6abe4c7ab4626ab278af3aadce60a4cb9531d23d18b145")
+found <- vapply(files, sha_file, "")
+if (!identical(unname(found), SHA)) guard_fail("guard_a", data.frame(file = files, expected = SHA, found = unname(found)), "an input file differs from the one this QMD was written for (sha256)")
+# Blocks: MACE3, 3-point MACE as reported (ACCELERATE, REVEAL); MACE3x, the ILLUMINATE composite, which counts coronary and not cardiovascular death; MACE3b, BROADWAY, a lipid trial of set S1;
+# NOD, new-onset diabetes in participants without diabetes at baseline; NODi, the same in ILLUMINATE (torcetrapib); S1, all-cause death in set S1 as in step AT8; S1x, BROOKLYN.
+hr <- read.csv(files[1], stringsAsFactors = FALSE)   # hazard ratios, and the rate ratios of REVEAL, as printed
+cn <- read.csv(files[2], stringsAsFactors = FALSE)   # events and participants
+sb <- read.csv(files[3], stringsAsFactors = FALSE)   # systolic blood pressure, mm Hg
+cnt_ok <- c(nrow(hr) == 5L, nrow(cn) == 17L, nrow(sb) == 4L, abs(sum(hr$est) - 4.72) < 1e-9, sum(cn$events_cetp) == 5360L, sum(cn$events_control) == 5713L, sum(cn$n_cetp) == 95921L, sum(cn$n_control) == 94040L)
+if (!all(cnt_ok)) guard_fail("guard_a", data.frame(check = c("ratios5", "counts17", "sbp4", "sum_ratios", "sum_events_cetp", "sum_events_control", "sum_n_cetp", "sum_n_control"), ok = cnt_ok), "read-and-count guard failed")
+# Blood pressure: difference between the groups (CETP inhibitor minus control) and its standard error, from the mean changes with their standard deviations (ILLUMINATE, ACCELERATE), as printed (REVEAL),
+# or from the adjusted mean changes with their 95% confidence intervals (dal-GenE).
+i <- which(sb$given_as == "MEAN_SD"); j <- which(sb$given_as == "MEAN_CI")
+stopifnot(length(i) == 2L, length(j) == 1L, sum(sb$given_as == "DIFFERENCE_SE") == 1L)
+sb$md[i] <- sb$mean_cetp[i] - sb$mean_control[i]
+sb$se[i] <- sqrt(sb$sd_cetp[i]^2 / sb$n_cetp[i] + sb$sd_control[i]^2 / sb$n_control[i])
+sb$md[j] <- sb$mean_cetp[j] - sb$mean_control[j]
+sb$se[j] <- sqrt(((sb$hi_cetp[j] - sb$lo_cetp[j]) / (2 * zc))^2 + ((sb$hi_control[j] - sb$lo_control[j]) / (2 * zc))^2)
+stopifnot(all(is.finite(sb$md)), all(is.finite(sb$se)), all(sb$se > 0))
+print(sb[, c("trial", "given_as", "md", "se")], digits = 4, row.names = FALSE)
+```
+
+```{r pooled}
+# Models of the other steps: metafor REML with the Hartung-Knapp-Sidik-Jonkman interval; prediction interval with t(k-2) and sqrt(tau2 + se^2); fixed effect. I2 is computed from Q.
+pool <- function(label, yi, vi, ratio = TRUE) {
+  k <- length(yi)
+  stopifnot(k >= 2L, all(is.finite(yi)), all(is.finite(vi)), all(vi > 0))
+  fe <- rma(yi = yi, vi = vi, method = "FE")
+  re <- tryCatch(rma(yi = yi, vi = vi, method = "REML", test = "knha", control = list(threshold = 1e-10, maxiter = 1000)),
+                 error = function(e) rma(yi = yi, vi = vi, method = "REML", test = "knha", control = list(threshold = 1e-10, maxiter = 10000, stepadj = 0.5)))
+  g <- if (ratio) exp else identity
+  mu <- as.numeric(re$beta)
+  pl <- NA_real_
+  ph <- NA_real_
+  if (k >= 3L) {
+    s <- qt(0.975, k - 2) * sqrt(re$tau2 + re$se^2)
+    pl <- g(mu - s)
+    ph <- g(mu + s)
+  }
+  data.frame(analysis = label, k = k, est = g(mu), lo = g(re$ci.lb), hi = g(re$ci.ub), pi_lo = pl, pi_hi = ph, tau2 = re$tau2,
+             fe = g(as.numeric(fe$beta)), fe_lo = g(fe$ci.lb), fe_hi = g(fe$ci.ub), I2 = 100 * max(0, (fe$QE - (k - 1)) / fe$QE), stringsAsFactors = FALSE)
+}
+by_hr <- function(label, blocks) {
+  x <- hr[hr$block %in% blocks, ]
+  pool(label, log(x$est), ((log(x$hi) - log(x$lo)) / (2 * zc))^2)
+}
+by_rr <- function(label, blocks) {
+  x <- cn[cn$block %in% blocks, ]
+  es <- escalc(measure = "RR", ai = x$events_cetp, n1i = x$n_cetp, ci = x$events_control, n2i = x$n_control, add = 1/2, to = "only0", drop00 = TRUE)
+  pool(label, as.numeric(es$yi), as.numeric(es$vi))
+}
+by_md <- function(label, trials) {
+  x <- sb[sb$trial %in% trials, ]
+  pool(label, x$md, x$se^2, ratio = FALSE)
+}
+res <- rbind(
+  by_hr("MACE3_HR_2_trials", "MACE3"),
+  by_hr("MACE3_HR_with_ILLUMINATE", c("MACE3", "MACE3x")),
+  by_rr("MACE3_RR_2_trials", "MACE3"),
+  by_rr("MACE3_RR_with_ILLUMINATE", c("MACE3", "MACE3x")),
+  by_rr("MACE3_RR_with_BROADWAY", c("MACE3", "MACE3b")),
+  by_rr("NOD_RR_5_trials", c("NOD", "NODi")),
+  by_rr("NOD_RR_without_ILLUMINATE", "NOD"),
+  by_hr("NOD_HR_2_trials", "NOD"),
+  by_md("SBP_MD_frozen", c("ILLUMINATE", "ACCELERATE")),
+  by_md("SBP_MD_4_trials", sb$trial),
+  by_md("SBP_MD_without_ILLUMINATE", c("ACCELERATE", "REVEAL", "dal-GenE")),
+  by_rr("DEATH_S1_RR_frozen", "S1"),
+  by_rr("DEATH_S1_RR_with_BROOKLYN", c("S1", "S1x")))
+print(res, digits = 4, row.names = FALSE)
+```
+
+The rows named `frozen` repeat the pools of steps AT14 (systolic blood pressure) and AT8 (all-cause death in set S1), for comparison.
+
+```{r repro}
+# Guard (c). Reproduction targets: an independent implementation with 2 algorithms for the REML estimate, printed with 6 decimals. Tolerance 1e-5, relative for targets above 1 in size and absolute below.
+T20 <- read.csv(text = "analysis,k,est,lo,hi,pi_lo,pi_hi,tau2,fe,fe_lo,fe_hi,I2
+MACE3_HR_2_trials,2,0.938887,0.750663,1.174308,NA,NA,0,0.938887,0.883093,0.998207,0
+MACE3_HR_with_ILLUMINATE,3,0.983938,0.764630,1.266146,0.313871,3.084493,0.004651,0.956489,0.902128,1.014126,53.889487
+MACE3_RR_2_trials,2,0.940535,0.779560,1.134750,NA,NA,0,0.940535,0.886615,0.997735,0
+MACE3_RR_with_ILLUMINATE,3,0.982810,0.770259,1.254014,0.330693,2.920884,0.004141,0.957164,0.904597,1.012785,52.828792
+MACE3_RR_with_BROADWAY,3,0.941320,0.895728,0.989233,0.812952,1.089959,0,0.941320,0.887709,0.998169,0
+NOD_RR_5_trials,5,0.838600,0.765984,0.918100,0.727133,0.967153,0.000944,0.839354,0.781370,0.901641,0
+NOD_RR_without_ILLUMINATE,4,0.843486,0.750617,0.947844,0.676088,1.052331,0.001300,0.843632,0.783664,0.908188,0
+NOD_HR_2_trials,2,0.832502,0.332651,2.083442,NA,NA,0.006056,0.838933,0.766202,0.918567,57.746437
+SBP_MD_frozen,2,2.854157,-18.111014,23.819328,NA,NA,5.390598,3.266066,2.953260,3.578872,99.000880
+SBP_MD_4_trials,4,1.660987,-1.469928,4.791903,-7.716168,11.038142,3.781860,2.355499,2.102543,2.608454,98.464062
+SBP_MD_without_ILLUMINATE,3,0.820880,-0.340827,1.982586,-4.230313,5.872072,0.085137,0.868820,0.539662,1.197979,48.934430
+DEATH_S1_RR_frozen,7,1.005617,0.838150,1.206546,0.682687,1.481304,0.017161,0.975021,0.916632,1.037130,51.420476
+DEATH_S1_RR_with_BROOKLYN,8,1.003264,0.852448,1.180763,0.702327,1.433148,0.016494,0.974712,0.916375,1.036763,43.705815", stringsAsFactors = FALSE)
+stopifnot(nrow(res) == 13L, nrow(T20) == 13L, identical(res$analysis, T20$analysis))
+num <- c("k", "est", "lo", "hi", "pi_lo", "pi_hi", "tau2", "fe", "fe_lo", "fe_hi", "I2")
+chk <- do.call(rbind, lapply(seq_len(nrow(T20)), function(r) data.frame(analysis = T20$analysis[r], item = num, target = as.numeric(unlist(T20[r, num])), got = as.numeric(unlist(res[r, num])), stringsAsFactors = FALSE)))
+chk$tol <- 1e-5 * pmax(1, abs(chk$target))
+chk$ok <- ifelse(is.na(chk$target), is.na(chk$got), !is.na(chk$got) & abs(chk$got - chk$target) <= chk$tol)
+con <- file(file.path(OUT_DIR, "AT20_REPRO_COMPARISON_v01.csv"), open = "wb"); write.csv(chk, con, row.names = FALSE, eol = "\n"); close(con)
+cat(sprintf("[guard c] %d of %d comparisons within tolerance\n", sum(chk$ok), nrow(chk)))
+if (!all(chk$ok)) guard_fail("guard_c", chk[!chk$ok, ], sprintf("reproduction guard failed for %d of %d comparisons. STOP and report; never adjust the data.", sum(!chk$ok), nrow(chk)))
+```
+
+```{r write}
+con <- file(file.path(OUT_DIR, "AT20_R_RESULTS_v01.csv"), open = "wb"); write.csv(res, con, row.names = FALSE, eol = "\n"); close(con)
+writeLines(capture.output(sessionInfo()), file.path(OUT_DIR, "SESSION_INFO_AT20.txt"))
+fl <- list.files(OUT_DIR, pattern = "^(AT20_R_|AT20_REPRO|SESSION_INFO)", full.names = TRUE); fl <- fl[basename(fl) != "AT20_R_OUT_MANIFEST.txt"]
+writeLines(sprintf("%s | %s | %d | %s | %s", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), basename(fl), file.size(fl), vapply(fl, sha_file, ""), R.version.string), file.path(OUT_DIR, "AT20_R_OUT_MANIFEST.txt"), useBytes = TRUE)
+cat("AT20 outputs written:", basename(fl), sep = "\n")
+```

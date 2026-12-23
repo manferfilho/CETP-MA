@@ -1,0 +1,18 @@
+block,trial,events_cetp,n_cetp,events_control,n_control,source
+MACE3,ACCELERATE,437,6038,453,6054,ACCELERATE_28514624_primary.pdf page 7 (printed 1939) Table 2: secondary composite end point
+MACE3,REVEAL,1497,15225,1604,15224,"REVEAL_28847206_supplement1.pdf page 44 (printed 43) Table S3: CV death, MI or stroke"
+MACE3x,ILLUMINATE,214,7533,185,7534,"ILLUMINATE_17984165_primary.pdf page 9 (printed 2117) Table 3: composite of death from coronary heart disease, nonfatal myocardial infarction, and stroke"
+MACE3b,BROADWAY,44,1685,22,843,"BROADWAY_40337982_supplement.pdf page 32 (printed 31) Table S7: CV death, non-fatal MI or non-fatal stroke (exploratory end point)"
+NODi,ILLUMINATE,76,4126,95,3983,Barter PJ et al. Circulation. 2011;124:555-562: 1.84% and 2.39% of the participants without diabetes at baseline
+NOD,dal-OUTCOMES,403,5326,516,5319,Schwartz GG et al. Diabetes Care. 2020;43:1077-1084: Table 2
+NOD,ACCELERATE,176,1911,200,1945,events quoted by Schwartz GG et al. Diabetes Care. 2020;43:1077-1084; 9.2% and 10.3% and the denominators in Menon V et al. BMJ Open Diabetes Res Care. 2020;8:e000943
+NOD,REVEAL,510,9571,571,9558,events quoted by Schwartz GG et al. Diabetes Care. 2020;43:1077-1084; 5.3% and 6.0% in REVEAL_28847206_primary.pdf; denominators: participants without diabetes in its Table 1
+NOD,dal-GenE,118,1971,147,1993,dal-GenE_35856777_supplement.pdf page 16 Supplementary Table 7
+S1,ILLUMINATE,93,7533,59,7534,analysis/AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv (outcome DEATH)
+S1,dal-OUTCOMES,226,7938,229,7933,analysis/AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv (outcome DEATH)
+S1,dal-GenE,180,3071,179,3076,analysis/AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv (outcome DEATH)
+S1,ACCELERATE,231,6038,276,6054,analysis/AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv (outcome DEATH)
+S1,REVEAL,1122,15225,1155,15224,analysis/AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv (outcome DEATH)
+S1,DEFINE,11,808,8,804,analysis/AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv (outcome DEATH)
+S1,BROADWAY,19,1686,12,844,analysis/AT8_sensitivity_bayes/inputs/AT8_INPUT_v03.csv (outcome DEATH)
+S1x,BROOKLYN,3,236,2,118,"BROOKLYN_41760952_primary.pdf pages 3 and 4 (printed 1054 and 1055), text, and Figure 1: adverse events leading to death"

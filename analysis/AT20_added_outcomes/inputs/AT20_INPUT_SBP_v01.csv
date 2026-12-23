@@ -1,0 +1,5 @@
+trial,given_as,mean_cetp,sd_cetp,n_cetp,mean_control,sd_control,n_control,lo_cetp,hi_cetp,lo_control,hi_control,md,se,source
+ILLUMINATE,MEAN_SD,5.4,13.2,7533,0.9,11.5,7534,,,,,,,"ILLUMINATE_17984165_primary.pdf page 6 (printed 2114) Table 2: change at 12 months, mean and SD"
+ACCELERATE,MEAN_SD,1.2,14.4,6038,0,14.3,6054,,,,,,,"ACCELERATE_28514624_primary.pdf page 7 (printed 1939) Table 3: change from baseline, mean and SD"
+REVEAL,DIFFERENCE_SE,,,,,,,,,,,0.74,0.24,REVEAL_28847206_supplement1.pdf page 47 (printed 46) Table S6: difference and its standard error
+dal-GenE,MEAN_CI,1.5,,2843,1.4,,2892,0.7,2.2,0.6,2.1,,,dal-GenE_35856777_supplement.pdf page 16 Supplementary Table 7: adjusted mean change to 6 months with its 95% confidence interval

@@ -1,0 +1,6 @@
+block,trial,est_type,est,lo,hi,source
+MACE3,ACCELERATE,HR,0.97,0.85,1.10,"ACCELERATE_28514624_primary.pdf page 7 (printed 1939) Table 2: secondary composite end point (cardiovascular death, myocardial infarction, or stroke)"
+MACE3,REVEAL,RATE_RATIO,0.93,0.87,1.00,"REVEAL_28847206_supplement1.pdf page 44 (printed 43) Table S3: CV death, MI or stroke"
+MACE3x,ILLUMINATE,HR,1.16,0.95,1.41,"ILLUMINATE_17984165_primary.pdf page 9 (printed 2117) Table 3: composite of death from coronary heart disease, nonfatal myocardial infarction, and stroke"
+NOD,dal-OUTCOMES,HR,0.77,0.67,0.89,Schwartz GG et al. Diabetes Care. 2020;43:1077-1084: Table 2 and text (its abstract prints 0.68 to 0.88)
+NOD,REVEAL,RATE_RATIO,0.89,0.79,1.00,"REVEAL_28847206_primary.pdf page 9 (printed 1225), text"
